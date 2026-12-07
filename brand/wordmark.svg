@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 160" role="img" aria-label="Nova Thalen">
+  <text x="360" y="88"
+        text-anchor="middle"
+        font-family="Cinzel, 'Palatino Linotype', Palatino, serif"
+        font-size="52"
+        font-weight="600"
+        letter-spacing="10"
+        fill="#E8C15A">NOVA THALEN</text>
+  <g transform="translate(360,128)" fill="none" stroke="#E8C15A" stroke-width="2">
+    <circle r="8"/>
+    <circle r="3" fill="#E8C15A" stroke="none"/>
+  </g>
+</svg>
