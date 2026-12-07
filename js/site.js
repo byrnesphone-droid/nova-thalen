@@ -1,0 +1,406 @@
+/* Catalogue-driven pages. A new series is one object in data/catalogue.json. */
+(function () {
+  "use strict";
+
+  var ALLOWED = {
+    uk: "https://www.amazon.co.uk/dp/{asin}",
+    us: "https://www.amazon.com/dp/{asin}"
+  };
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch];
+    });
+  }
+
+  function safeAsset(path) {
+    if (typeof path !== "string") return "";
+    if (!/^(covers|videos)\/[a-z0-9._-]+$/i.test(path)) return "";
+    return path;
+  }
+
+  function validAccent(value) {
+    return /^#[0-9A-Fa-f]{6}$/.test(value || "") ? value : "#E8C15A";
+  }
+
+  function accentStyle(value) {
+    return "--accent:" + validAccent(value);
+  }
+
+  function px(value, fallback) {
+    var n = Number(value);
+    if (!isFinite(n) || n <= 0 || n > 4000) return fallback;
+    return Math.round(n);
+  }
+
+  function shopHref(site, kind, asin) {
+    var templates = (site && site.link_templates) || {};
+    if (templates[kind] !== ALLOWED[kind]) return "";
+    if (typeof asin !== "string" || !/^[A-Z0-9]{10}$/.test(asin)) return "";
+    return ALLOWED[kind].replace("{asin}", asin);
+  }
+
+  function isLive(site, book) {
+    return !!(book && book.status === "live" && shopHref(site, "uk", book.asin) && shopHref(site, "us", book.asin));
+  }
+
+  function seriesHref(id) {
+    return "series.html?s=" + encodeURIComponent(id);
+  }
+
+  function bookAnchor(book) {
+    var n = Number(book.number);
+    if (!isFinite(n) || Math.round(n) !== n || n < 1) return "book";
+    return "book-" + n;
+  }
+
+  function booksInOrder(series) {
+    return (series.books || []).slice().sort(function (a, b) {
+      return Number(a.number) - Number(b.number);
+    });
+  }
+
+  function coverAlt(series, book) {
+    return book.title + " by Nova Thalen, book " + book.number + " of " + series.name + " cover";
+  }
+
+  function countLine(site, series) {
+    var books = series.books || [];
+    var planned = series.book_count_planned || books.length;
+    var live = books.filter(function (book) { return isLive(site, book); }).length;
+    var total = planned === 1 ? "1 book" : planned + " books";
+    if (live === planned) return total;
+    var onKindle = live === 1 ? "1 on Kindle" : live + " on Kindle";
+    return total + " · " + onKindle;
+  }
+
+  function formatDuration(seconds) {
+    if (typeof seconds !== "number" || !isFinite(seconds)) return "";
+    var rounded = Math.round(seconds);
+    return rounded === 1 ? "1 second" : rounded + " seconds";
+  }
+
+  function setMeta(attr, key, value) {
+    var el = document.head.querySelector("meta[" + attr + '="' + key + '"]');
+    if (el && value) el.setAttribute("content", value);
+  }
+
+  function loadCatalogue() {
+    var url = new URL("data/catalogue.json", document.baseURI);
+    return fetch(url.href).then(function (response) {
+      if (!response.ok) throw new Error("catalogue");
+      return response.json();
+    });
+  }
+
+  function showError(message) {
+    var slot = document.getElementById("series-root")
+      || document.getElementById("series-list")
+      || document.getElementById("video-list");
+    var p = document.createElement("p");
+    p.className = "notice";
+    p.textContent = message;
+    if (slot) {
+      slot.textContent = "";
+      slot.appendChild(p);
+      return;
+    }
+    var main = document.getElementById("content");
+    if (main) main.appendChild(p);
+  }
+
+  function syncReadingLine(data) {
+    var line = data.site && data.site.reading_line;
+    if (!line) return;
+    document.querySelectorAll("[data-reading-line]").forEach(function (el) {
+      el.textContent = line;
+    });
+  }
+
+  function initNavToggle() {
+    var toggle = document.querySelector(".nav-toggle");
+    var panel = document.getElementById("site-nav");
+    if (!toggle || !panel) return;
+    var mq = window.matchMedia("(min-width: 1100px)");
+
+    function sync() {
+      if (mq.matches) {
+        panel.classList.remove("is-open");
+        toggle.hidden = true;
+        toggle.textContent = "Menu";
+        toggle.setAttribute("aria-expanded", "false");
+      } else {
+        toggle.hidden = false;
+        var open = panel.classList.contains("is-open");
+        toggle.textContent = open ? "Close" : "Menu";
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+    }
+
+    toggle.addEventListener("click", function () {
+      if (mq.matches) return;
+      var open = panel.classList.toggle("is-open");
+      toggle.textContent = open ? "Close" : "Menu";
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    panel.addEventListener("click", function (event) {
+      if (!mq.matches && event.target.closest("a")) {
+        panel.classList.remove("is-open");
+        toggle.textContent = "Menu";
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && panel.classList.contains("is-open")) {
+        panel.classList.remove("is-open");
+        toggle.textContent = "Menu";
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    });
+
+    if (typeof mq.addEventListener === "function") mq.addEventListener("change", sync);
+    sync();
+  }
+
+  function renderNav(data) {
+    var nav = document.getElementById("site-nav");
+    if (!nav) return;
+    var page = document.body.dataset.page;
+    var slug = new URLSearchParams(location.search).get("s");
+    var html = data.series.map(function (series) {
+      var current = page === "series" && slug === series.id;
+      return '<a href="' + esc(seriesHref(series.id)) + '"' + (current ? ' aria-current="page"' : "") + ">" + esc(series.name) + "</a>";
+    }).join("");
+    html += '<a href="videos.html"' + (page === "videos" ? ' aria-current="page"' : "") + ">Videos</a>";
+    html += '<a href="about.html"' + (page === "about" ? ' aria-current="page"' : "") + ">About</a>";
+    nav.innerHTML = html;
+    var brand = document.querySelector(".brand");
+    if (brand && page === "home") brand.setAttribute("aria-current", "page");
+  }
+
+  function placeholder(book, soon) {
+    return '<div class="placeholder" aria-hidden="true">'
+      + '<span class="placeholder-ring"></span>'
+      + '<p class="placeholder-kicker">Book ' + Number(book.number) + "</p>"
+      + '<p class="placeholder-title">' + esc(book.title) + "</p>"
+      + (soon ? '<p class="placeholder-soon">Coming soon</p>' : "")
+      + "</div>";
+  }
+
+  function thumb(site, series, book) {
+    var href = seriesHref(series.id) + "#" + bookAnchor(book);
+    var src = safeAsset(book.cover);
+    var live = isLive(site, book);
+    var visual;
+    if (src) {
+      visual = '<img src="' + esc(src) + '" width="' + px(book.cover_width, 600) + '" height="' + px(book.cover_height, 960) + '" alt="' + esc(coverAlt(series, book)) + '" loading="lazy" decoding="async">';
+      if (!live) visual += '<span class="thumb-soon" aria-hidden="true">Coming soon</span>';
+    } else {
+      visual = '<span class="visually-hidden">' + esc(coverAlt(series, book)) + "</span>" + placeholder(book, !live);
+    }
+    return '<li><a class="thumb" href="' + esc(href) + '">' + visual + "</a></li>";
+  }
+
+  function seriesCard(site, series) {
+    var books = booksInOrder(series);
+    var cta = series.cta ? '<p class="cta-badge">' + esc(series.cta) + "</p>" : "";
+    var intro = series.intro ? '<p class="intro">' + esc(series.intro) + "</p>" : "";
+    return '<article class="series-card" style="' + accentStyle(series.accent) + '" data-series-id="' + esc(series.id) + '">'
+      + '<p class="kicker">Series</p>'
+      + '<h2><a href="' + esc(seriesHref(series.id)) + '">' + esc(series.name) + "</a></h2>"
+      + intro
+      + cta
+      + '<p class="count">' + esc(countLine(site, series)) + "</p>"
+      + '<ul class="cover-strip" aria-label="' + esc("Covers in reading order for " + series.name) + '">'
+      + books.map(function (book) { return thumb(site, series, book); }).join("")
+      + "</ul>"
+      + '<p><a class="text-link" href="' + esc(seriesHref(series.id)) + '">View the series</a></p>'
+      + "</article>";
+  }
+
+  function storeLink(href, label, book) {
+    var name = label + " for " + book.title + " (opens in a new tab)";
+    return '<a class="store-link" href="' + esc(href) + '" target="_blank" rel="noopener" aria-label="' + esc(name) + '">' + esc(label) + "</a>";
+  }
+
+  function renderBook(site, series, book) {
+    var live = isLive(site, book);
+    var src = safeAsset(book.cover);
+    var visual = src
+      ? '<img src="' + esc(src) + '" width="' + px(book.cover_width, 600) + '" height="' + px(book.cover_height, 960) + '" alt="' + esc(coverAlt(series, book)) + '" loading="lazy" decoding="async">'
+      : placeholder(book, !live);
+    var planned = series.book_count_planned || (series.books || []).length;
+    var actions;
+    if (live) {
+      var cta = series.cta ? '<p class="cta-badge">' + esc(series.cta) + "</p>" : "";
+      actions = cta + '<div class="store-links">'
+        + storeLink(shopHref(site, "uk", book.asin), "Amazon UK", book)
+        + storeLink(shopHref(site, "us", book.asin), "Amazon US", book)
+        + "</div>";
+    } else {
+      actions = '<p class="soon-badge">Coming soon</p>';
+    }
+    return '<article class="book" id="' + bookAnchor(book) + '">'
+      + '<div class="book-cover">' + visual + "</div>"
+      + '<div class="book-copy">'
+      + '<p class="book-kicker">Book ' + Number(book.number) + " of " + Number(planned) + "</p>"
+      + "<h2>" + esc(book.title) + "</h2>"
+      + '<p class="blurb">' + esc(book.blurb || "") + "</p>"
+      + actions
+      + "</div></article>";
+  }
+
+  function videoFigure(video) {
+    var file = safeAsset(video.file);
+    if (!file) return "";
+    var poster = safeAsset(video.poster);
+    var caption = video.caption || "Clip";
+    var bits = [];
+    if (video.book) bits.push(video.book);
+    var duration = formatDuration(video.duration_seconds);
+    if (duration) bits.push(duration);
+    return '<figure class="clip">'
+      + '<video controls preload="none" muted playsinline'
+      + (poster ? ' poster="' + esc(poster) + '"' : "")
+      + ' width="' + px(video.width, 406) + '" height="' + px(video.height, 720) + '"'
+      + ' aria-label="' + esc(caption) + '">'
+      + '<source src="' + esc(file) + '" type="video/mp4">'
+      + "</video>"
+      + "<figcaption><p class=\"clip-caption\">" + esc(video.caption || "") + "</p>"
+      + (bits.length ? '<p class="clip-meta">' + esc(bits.join(" · ")) + "</p>" : "")
+      + "</figcaption></figure>";
+  }
+
+  function renderHome(data) {
+    var host = document.getElementById("series-list");
+    if (!host) return;
+    host.innerHTML = data.series.map(function (series) {
+      return seriesCard(data.site, series);
+    }).join("");
+  }
+
+  function renderSeries(data) {
+    var host = document.getElementById("series-root");
+    if (!host) return;
+    var slug = new URLSearchParams(location.search).get("s");
+    var series = data.series.find(function (item) { return item.id === slug; });
+    if (!series) {
+      document.title = "Series not found · Nova Thalen";
+      setMeta("property", "og:title", document.title);
+      setMeta("name", "twitter:title", document.title);
+      setMeta("name", "robots", "noindex");
+      var items = data.series.map(function (item) {
+        return '<li><a href="' + esc(seriesHref(item.id)) + '">' + esc(item.name) + "</a></li>";
+      }).join("");
+      host.innerHTML = '<div class="notice"><h1>This series is not in the catalogue</h1>'
+        + "<p>Choose a series from the list, or return to the home page.</p>"
+        + '<ul class="series-choices">' + items + "</ul>"
+        + '<p><a href="index.html">All series</a></p></div>';
+      return;
+    }
+
+    document.body.style.setProperty("--accent", validAccent(series.accent));
+    var title = series.name + " · Nova Thalen";
+    var description = series.name + " by Nova Thalen, in reading order. " + (data.site.reading_line || "");
+    document.title = title;
+    setMeta("name", "description", description);
+    setMeta("property", "og:title", title);
+    setMeta("property", "og:description", description);
+    setMeta("name", "twitter:title", title);
+    setMeta("name", "twitter:description", description);
+    var root = String(data.site.url || "").replace(/\/$/, "");
+    var pageUrl = root + "/series.html?s=" + encodeURIComponent(series.id);
+    setMeta("property", "og:url", pageUrl);
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", pageUrl);
+    var ordered = booksInOrder(series);
+    var first = ordered.filter(function (book) { return safeAsset(book.cover); })[0];
+    if (first && root) {
+      var image = root + "/" + safeAsset(first.cover);
+      setMeta("property", "og:image", image);
+      setMeta("name", "twitter:image", image);
+      var alt = coverAlt(series, first);
+      setMeta("property", "og:image:alt", alt);
+      setMeta("name", "twitter:image:alt", alt);
+    }
+
+    var clips = (data.videos || []).filter(function (video) { return video.series_id === series.id; });
+    var clipBlock = clips.length
+      ? '<section class="clip-group" aria-labelledby="clips-heading"><h2 id="clips-heading">Clips</h2><div class="clip-list">'
+        + clips.map(videoFigure).join("") + "</div></section>"
+      : "";
+    var intro = series.intro ? '<p class="intro">' + esc(series.intro) + "</p>" : "";
+    host.innerHTML = '<header class="series-intro"><p class="back"><a href="index.html">All series</a></p>'
+      + '<p class="kicker">Series</p><h1>' + esc(series.name) + "</h1>"
+      + intro
+      + '<p class="count">' + esc(countLine(data.site, series)) + "</p></header>"
+      + '<section class="books" aria-label="Books in reading order">'
+      + ordered.map(function (book) { return renderBook(data.site, series, book); }).join("")
+      + "</section>"
+      + clipBlock;
+  }
+
+  function renderVideos(data) {
+    var host = document.getElementById("video-list");
+    if (!host) return;
+    var groups = data.series.map(function (series) {
+      var list = (data.videos || []).filter(function (video) { return video.series_id === series.id; });
+      if (!list.length) return "";
+      var safe = /^[a-z0-9-]+$/i.test(series.id || "") ? ' id="' + esc(series.id) + '"' : "";
+      return "<section" + safe + ' class="clip-group" style="' + accentStyle(series.accent) + '">'
+        + '<h2><a href="' + esc(seriesHref(series.id)) + '">' + esc(series.name) + "</a></h2>"
+        + '<div class="clip-list">' + list.map(videoFigure).join("") + "</div></section>";
+    }).join("");
+    host.innerHTML = groups || '<p class="notice">No clips are in the catalogue yet.</p>';
+  }
+
+  function revealHash() {
+    if (!location.hash) return;
+    var id = "";
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch (error) {
+      return;
+    }
+    if (!/^[A-Za-z0-9_-]+$/.test(id)) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
+  function boot() {
+    initNavToggle();
+    loadCatalogue().then(function (data) {
+      if (!data || !Array.isArray(data.series)) {
+        showError("The catalogue could not be loaded.");
+        return;
+      }
+      try {
+        syncReadingLine(data);
+        renderNav(data);
+        var page = document.body.dataset.page;
+        if (page === "home") renderHome(data);
+        else if (page === "series") renderSeries(data);
+        else if (page === "videos") renderVideos(data);
+        revealHash();
+      } catch (error) {
+        showError("The catalogue could not be shown.");
+      }
+    }).catch(function () {
+      showError("The catalogue could not be loaded.");
+    });
+  }
+
+  boot();
+})();

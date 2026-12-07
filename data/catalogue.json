@@ -1,0 +1,225 @@
+{
+  "site": {
+    "author": "Nova Thalen",
+    "language": "en-GB",
+    "tagline": "Alien romance among distant stars.",
+    "reading_line": "Every book is free to read with Kindle+",
+    "url": "https://byrnesphone-droid.github.io/nova-thalen",
+    "link_templates": {
+      "uk": "https://www.amazon.co.uk/dp/{asin}",
+      "us": "https://www.amazon.com/dp/{asin}"
+    }
+  },
+  "series": [
+    {
+      "id": "starlit-mates-universe",
+      "name": "Starlit Mates Universe",
+      "accent": "#7BA3FF",
+      "cta": "Free to read with Kindle+",
+      "intro": "Nine novels of alien romance, in reading order.",
+      "book_count_planned": 9,
+      "books": [
+        {
+          "number": 1,
+          "title": "Claimed by The Alien Guardian",
+          "asin": "B0G4V97DR5",
+          "status": "live",
+          "cover": "covers/starlit-01.jpg",
+          "blurb": "Taken from Earth and brought before the ruling Houses, Ava refuses to become anyone's possession. A Guardian whose markings answer her touch is meant to protect her, not bond with her — and once the Houses see what she might be, she becomes more than a captive.",
+          "cover_width": 600,
+          "cover_height": 900
+        },
+        {
+          "number": 2,
+          "title": "Bound to the Alien Prince",
+          "asin": "B0G5LLJFM7",
+          "status": "live",
+          "cover": "covers/starlit-02.jpg",
+          "blurb": "A Detroit nurse is torn from Earth and placed in a royal court where a silver-eyed prince's blood answers hers — and his Council wants her gone. Confined with the prince as her only permitted access, Talia finds a mate-bond neither of them asked for, and laws old enough to decide her fate.",
+          "cover_width": 600,
+          "cover_height": 900
+        },
+        {
+          "number": 3,
+          "title": "Mated to the Alien Warlord",
+          "asin": "B0G6K477QR",
+          "status": "live",
+          "cover": "covers/starlit-03.jpg",
+          "blurb": "Kara survives the wreck of a refugee ship only to wake marked and scanned in an alien holding facility. Then Raekan, Warlord of the Red Veil Legion, arrives and drops to one knee — a bond neither of them can hide, and a command that will not thank him for choosing a human.",
+          "cover_width": 600,
+          "cover_height": 900
+        },
+        {
+          "number": 4,
+          "title": "Entwined with the Alien Warbringer",
+          "asin": "B0GCNSFJFH",
+          "status": "live",
+          "cover": "covers/starlit-04.jpg",
+          "blurb": "After defying the Throne and standing at the centre of a war that should have destroyed her, Kara is no longer invisible. Raekan was forged for duty, and the bond between them now draws hunters, rival powers and a truth the galaxy is not ready to face.",
+          "cover_width": 600,
+          "cover_height": 960
+        },
+        {
+          "number": 5,
+          "title": "The Alien Warlords Captive",
+          "asin": "B0GF1MP3MD",
+          "status": "live",
+          "cover": "covers/starlit-05.jpg",
+          "blurb": "When a civilian evacuation collapses, Elara Quinn should be dead — instead she becomes the responsibility of warlord Vaelor Khaen. She refuses to submit to his command, and the longer she remains on his ship, the more dangerous her presence becomes to the war itself.",
+          "cover_width": 600,
+          "cover_height": 960
+        },
+        {
+          "number": 6,
+          "title": "The Enemy Commanders Mate",
+          "asin": "B0GFKWZ614",
+          "status": "live",
+          "cover": "covers/starlit-06.jpg",
+          "blurb": "Commander Rhex Tal'Var is a cold strategic enforcer who treats mate-bonds as a flaw to be contained — until he takes custody of translator Lyra Voss. An unwanted bond upends his doctrine, and when High Command orders her removed, he does the one thing he was engineered never to do.",
+          "cover_width": 600,
+          "cover_height": 960
+        },
+        {
+          "number": 7,
+          "title": "The Fleet Lords Consort",
+          "asin": "B0GJ4B8R9K",
+          "status": "live",
+          "cover": "covers/starlit-07.jpg",
+          "blurb": "Fleet Lord Thane Korrin keeps thousands of ships alive through logistics and hard decisions, not glory. When the fleet brings openly bonded Mara Keene to command, she asks why bonded people are treated as anomalies instead of citizens — and the answer will reshape the old order.",
+          "cover_width": 600,
+          "cover_height": 960
+        },
+        {
+          "number": 8,
+          "title": "The Survivors Bond",
+          "asin": "B0GL1YPSPH",
+          "status": "live",
+          "cover": "covers/starlit-08.jpg",
+          "blurb": "Rhex Talorin survived the Fleet's wars by staying unaligned, and Nyra Cole no longer believes in rescue. When a containment corridor fails, they are stranded beyond governance, and a bond ignites that does not save them — it only makes abandoning each other impossible.",
+          "cover_width": 600,
+          "cover_height": 960
+        },
+        {
+          "number": 9,
+          "title": "The Last Mate",
+          "asin": "B0GN4RQGGN",
+          "status": "live",
+          "cover": "covers/starlit-09.jpg",
+          "blurb": "Exiled beyond the Fleet's protection, Rhex Talorin and Nyra Cole survive in the margins of governed space. The Last Mate asks who order protects — and who it permits to fall beyond its edges.",
+          "cover_width": 600,
+          "cover_height": 960
+        }
+      ]
+    },
+    {
+      "id": "the-exiled-bonds",
+      "name": "The Exiled Bonds Universe",
+      "accent": "#E08A4A",
+      "cta": "Free to read with Kindle+",
+      "intro": "Alien romance set in exile. Six books are planned, in reading order.",
+      "book_count_planned": 6,
+      "books": [
+        {
+          "number": 1,
+          "title": "Bound to the Exile Commander",
+          "asin": "B0HTXDCPRF",
+          "status": "live",
+          "cover": "covers/exiled-01.jpg",
+          "blurb": "Mira Halden's descent capsule is rerouted mid-fall, and she crash-lands alone on a scorching, heavy-gravity world. The exiled commander who saves her is the one her mark answers to, and to survive they must trust each other before either is ready.",
+          "cover_width": 600,
+          "cover_height": 960
+        },
+        {
+          "number": 2,
+          "title": "Taken by the Outcast Warlord",
+          "asin": "B0HTKDJTJX",
+          "status": "live",
+          "cover": "covers/exiled-02.jpg",
+          "blurb": "Wren has read the ground for years in an exile camp when a gold mark lights on her wrist and ancient stone answers it. Only Varn, the outcast the survivors call the Warlord, knows what that means — and she will walk the road with him only on her own terms.",
+          "cover_width": 600,
+          "cover_height": 960
+        },
+        {
+          "number": 3,
+          "title": "Chosen by the Rogue King",
+          "asin": "B0HTQKQ9FP",
+          "status": "live",
+          "cover": "covers/exiled-03.jpg",
+          "blurb": "He is mocked as the King of Nowhere, and the cold is killing him. Roz Adeyemi, an exiled ration auditor, walks three days to find him — and when her bond mark wakes at his touch, her warmth is the only thing that keeps him alive.",
+          "cover_width": 600,
+          "cover_height": 960
+        },
+        {
+          "number": 4,
+          "title": "Claimed by the Broken Sovereign",
+          "asin": null,
+          "status": "coming_soon",
+          "cover": null,
+          "blurb": "A broken sovereign is offered authority only on someone else's terms, and the woman beside him will not let those terms go unchallenged. The bond between them is tested from the outside, as power begins to carry a cost."
+        },
+        {
+          "number": 5,
+          "title": "Promised to the Silent Emperor",
+          "asin": null,
+          "status": "coming_soon",
+          "cover": null,
+          "blurb": "Promised to a silent emperor whose power begins to threaten the bond itself, she must decide what she will stand for. Silence here is restraint, not weakness, and the bond is pushed to its furthest strain."
+        },
+        {
+          "number": 6,
+          "title": "Sealed by the Last Alliance",
+          "asin": null,
+          "status": "coming_soon",
+          "cover": null,
+          "blurb": "The last alliance will either hold the exiles together or break them. Bonds become the foundation of what comes next, and the universe closes with no loose threads and no sequel bait."
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "starlit-short-01",
+      "file": "videos/starlit-short-01.mp4",
+      "poster": "videos/starlit-short-01.jpg",
+      "series_id": "starlit-mates-universe",
+      "caption": "She'd walked this road home a hundred times. Tonight, something was watching.",
+      "book": "Claimed by The Alien Guardian",
+      "duration_seconds": 48.4,
+      "width": 406,
+      "height": 720
+    },
+    {
+      "id": "starlit-short-05",
+      "file": "videos/starlit-short-05.mp4",
+      "poster": "videos/starlit-short-05.jpg",
+      "series_id": "starlit-mates-universe",
+      "caption": "She pressed her palm to the wall, and the wall dissolved.",
+      "book": "Claimed by The Alien Guardian",
+      "duration_seconds": 36.0,
+      "width": 406,
+      "height": 720
+    },
+    {
+      "id": "exiled-r01",
+      "file": "videos/exiled-r01.mp4",
+      "poster": "videos/exiled-r01.jpg",
+      "series_id": "the-exiled-bonds",
+      "caption": "The crash wasn't an accident.",
+      "book": "Bound to the Exile Commander",
+      "duration_seconds": 12.0,
+      "width": 406,
+      "height": 720
+    },
+    {
+      "id": "exiled-r04",
+      "file": "videos/exiled-r04.mp4",
+      "poster": "videos/exiled-r04.jpg",
+      "series_id": "the-exiled-bonds",
+      "caption": "A hunting ground for those who land.",
+      "book": "Bound to the Exile Commander",
+      "duration_seconds": 12.0,
+      "width": 406,
+      "height": 720
+    }
+  ]
+}
