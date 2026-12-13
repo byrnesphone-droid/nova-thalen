@@ -130,11 +130,31 @@
     });
     if (!first) first = books[0];
     if (!first) return "";
-    return seriesHref(series.id) + "#" + bookAnchor(first);
+    return "#" + bookAnchor(first);
   }
 
-  function seriesHref(id) {
-    return rootRel("series.html?s=" + encodeURIComponent(id));
+  function seriesFolder(series) {
+    if (series && /^[a-z0-9-]+$/.test(series.path || "")) return series.path;
+    return "";
+  }
+
+  function seriesHref(series) {
+    var folder = seriesFolder(series);
+    if (folder) return rootRel(folder + "/");
+    return rootRel("series.html?s=" + encodeURIComponent(series && series.id ? series.id : ""));
+  }
+
+  /* Keep in step with slugify() in scripts/build.js. */
+  function bookSlug(title) {
+    return String(title || "")
+      .toLowerCase()
+      .replace(/['’]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function bookHref(book) {
+    return rootRel("books/" + bookSlug(book.title) + "/");
   }
 
   function bookAnchor(book) {
@@ -186,6 +206,9 @@
     var slot = document.getElementById("series-root")
       || document.getElementById("series-list")
       || document.getElementById("video-list");
+    if (slot && slot.getAttribute("data-static") === "true") return;
+    var page = document.body && document.body.dataset.page;
+    if (!slot && (page === "book" || page === "series-page")) return;
     var p = document.createElement("p");
     p.className = "notice";
     p.textContent = message;
@@ -259,9 +282,14 @@
     if (!nav) return;
     var page = document.body.dataset.page;
     var slug = new URLSearchParams(location.search).get("s");
+    var seriesKey = document.body.dataset.series || "";
+    var pathName = location.pathname.replace(/index\.html$/i, "");
     var html = data.series.map(function (series) {
-      var current = page === "series" && slug === series.id;
-      return '<a href="' + esc(seriesHref(series.id)) + '"' + (current ? ' aria-current="page"' : "") + ">" + esc(series.name) + "</a>";
+      var folder = seriesFolder(series);
+      var current = (page === "series" && slug === series.id)
+        || seriesKey === series.id
+        || (folder && pathName.indexOf("/" + folder + "/") !== -1);
+      return '<a href="' + esc(seriesHref(series)) + '"' + (current ? ' aria-current="page"' : "") + ">" + esc(series.name) + "</a>";
     }).join("");
     html += '<a href="' + esc(rootRel("videos.html")) + '"' + (page === "videos" ? ' aria-current="page"' : "") + ">Videos</a>";
     html += '<a href="' + esc(rootRel("about.html")) + '"' + (page === "about" ? ' aria-current="page"' : "") + ">About</a>";
@@ -279,38 +307,44 @@
       + "</div>";
   }
 
-  function thumb(site, series, book) {
-    var href = seriesHref(series.id) + "#" + bookAnchor(book);
+  function bookCard(site, series, book, eager) {
     var src = assetSrc(book.cover);
     var live = isLive(site, book);
-    var visual;
-    if (src) {
-      visual = '<img src="' + esc(src) + '" width="' + px(book.cover_width, 600) + '" height="' + px(book.cover_height, 960) + '" alt="' + esc(coverAlt(series, book)) + '" loading="lazy" decoding="async">';
-      if (!live) visual += '<span class="thumb-soon">' + esc(SOON) + "</span>";
-    } else {
-      visual = '<span class="visually-hidden">' + esc(coverAlt(series, book)) + "</span>" + placeholder(book, !live);
-    }
-    return '<li><a class="thumb" href="' + esc(href) + '">' + visual + "</a></li>";
+    var visual = src
+      ? '<img src="' + esc(src) + '" width="' + px(book.cover_width, 600) + '" height="' + px(book.cover_height, 960) + '" alt="' + esc(coverAlt(series, book)) + '"' + (eager ? "" : ' loading="lazy"') + ' decoding="async">'
+      : placeholder(book, !live);
+    var tagline = book.tagline ? '<span class="book-card-tagline">' + esc(book.tagline) + "</span>" : "";
+    return '<li><a class="book-card" href="' + esc(bookHref(book)) + '">'
+      + visual
+      + '<span class="book-card-title">' + esc(book.title) + "</span>"
+      + tagline
+      + "</a></li>";
   }
 
-  function seriesCard(site, series) {
+  function seriesCard(site, series, seriesIndex) {
     var books = booksInOrder(series);
     var cta = series.cta ? '<p class="cta-badge">' + esc(series.cta) + "</p>" : "";
     var intro = series.intro ? '<p class="intro">' + esc(series.intro) + "</p>" : "";
     var note = series.reading_note ? '<p class="reading-note">' + esc(series.reading_note) + "</p>" : "";
-    var start = startHref(series);
+    var first = null;
+    books.forEach(function (book) {
+      if (!first && Number(book.number) === 1) first = book;
+    });
+    if (!first) first = books[0];
     var links = '<p class="card-links">'
-      + (start ? '<a class="text-link" href="' + esc(start) + '">Start here: Book 1</a>' : "")
-      + '<a class="text-link" href="' + esc(seriesHref(series.id)) + '">View the series</a></p>';
+      + (first ? '<a class="text-link" href="' + esc(bookHref(first)) + '">Start here: Book 1</a>' : "")
+      + '<a class="text-link" href="' + esc(seriesHref(series)) + '">View the series</a></p>';
     return '<article class="series-card" style="' + accentStyle(series.accent) + '" data-series-id="' + esc(series.id) + '">'
       + statusMarkup(site, series)
-      + '<h2><a href="' + esc(seriesHref(series.id)) + '">' + esc(series.name) + "</a></h2>"
+      + '<h2><a href="' + esc(seriesHref(series)) + '">' + esc(series.name) + "</a></h2>"
       + intro
       + seriesOverview(series)
       + note
       + cta
-      + '<ul class="cover-strip" aria-label="' + esc("Covers in reading order for " + series.name) + '">'
-      + books.map(function (book) { return thumb(site, series, book); }).join("")
+      + '<ul class="book-grid">'
+      + books.map(function (book, index) {
+        return bookCard(site, series, book, seriesIndex === 0 && index < 4);
+      }).join("")
       + "</ul>"
       + links
       + "</article>";
@@ -324,8 +358,9 @@
   function renderBook(site, series, book) {
     var live = isLive(site, book);
     var src = assetSrc(book.cover);
+    var pageHref = bookHref(book);
     var visual = src
-      ? '<img src="' + esc(src) + '" width="' + px(book.cover_width, 600) + '" height="' + px(book.cover_height, 960) + '" alt="' + esc(coverAlt(series, book)) + '" loading="lazy" decoding="async">'
+      ? '<a href="' + esc(pageHref) + '"><img src="' + esc(src) + '" width="' + px(book.cover_width, 600) + '" height="' + px(book.cover_height, 960) + '" alt="' + esc(coverAlt(series, book)) + '" loading="lazy" decoding="async"></a>'
       : placeholder(book, !live);
     var planned = series.book_count_planned || (series.books || []).length;
     var cta = series.cta ? '<p class="cta-badge">' + esc(series.cta) + "</p>" : "";
@@ -343,7 +378,7 @@
       + '<div class="book-cover">' + visual + "</div>"
       + '<div class="book-copy">'
       + '<p class="book-kicker">Book ' + Number(book.number) + " of " + Number(planned) + "</p>"
-      + "<h2>" + esc(book.title) + "</h2>"
+      + '<h2><a href="' + esc(pageHref) + '">' + esc(book.title) + "</a></h2>"
       + who
       + tagline
       + copy
@@ -395,8 +430,9 @@
     var host = document.getElementById("series-list");
     if (!host) return;
     renderLegend(data);
-    host.innerHTML = data.series.map(function (series) {
-      return seriesCard(data.site, series);
+    if (host.getAttribute("data-static") === "true") return;
+    host.innerHTML = data.series.map(function (series, index) {
+      return seriesCard(data.site, series, index);
     }).join("");
   }
 
@@ -411,7 +447,7 @@
       setMeta("name", "twitter:title", document.title);
       setMeta("name", "robots", "noindex");
       var items = data.series.map(function (item) {
-        return '<li><a href="' + esc(seriesHref(item.id)) + '">' + esc(item.name) + "</a></li>";
+        return '<li><a href="' + esc(seriesHref(item)) + '">' + esc(item.name) + "</a></li>";
       }).join("");
       host.innerHTML = '<div class="notice"><h1>This series is not in the catalogue</h1>'
         + "<p>Choose a series from the list, or return to the home page.</p>"
@@ -430,7 +466,10 @@
     setMeta("name", "twitter:title", title);
     setMeta("name", "twitter:description", description);
     var root = String(data.site.url || "").replace(/\/$/, "");
-    var pageUrl = root + "/series.html?s=" + encodeURIComponent(series.id);
+    var folder = seriesFolder(series);
+    var pageUrl = folder
+      ? root + "/" + folder + "/"
+      : root + "/series.html?s=" + encodeURIComponent(series.id);
     setMeta("property", "og:url", pageUrl);
     var canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute("href", pageUrl);
@@ -477,7 +516,7 @@
       if (!list.length) return "";
       var safe = /^[a-z0-9-]+$/i.test(series.id || "") ? ' id="' + esc(series.id) + '"' : "";
       return "<section" + safe + ' class="clip-group" style="' + accentStyle(series.accent) + '">'
-        + '<h2><a href="' + esc(seriesHref(series.id)) + '">' + esc(series.name) + "</a></h2>"
+        + '<h2><a href="' + esc(seriesHref(series)) + '">' + esc(series.name) + "</a></h2>"
         + '<div class="clip-list">' + list.map(videoFigure).join("") + "</div></section>";
     }).join("");
     host.innerHTML = groups || '<p class="notice">No clips are in the catalogue yet.</p>';

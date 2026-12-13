@@ -3,7 +3,7 @@
     "author": "Nova Thalen",
     "language": "en-GB",
     "tagline": "Alien romance among distant stars.",
-    "reading_line": "Every book is free to read with Kindle+",
+    "reading_line": "Every book can be read with Kindle+",
     "url": "https://novathalen.pages.dev",
     "link_templates": {
       "uk": "https://www.amazon.co.uk/dp/{asin}",
@@ -17,10 +17,11 @@
   "series": [
     {
       "id": "starlit-mates-universe",
+      "path": "starlit-mates",
       "name": "Starlit Mates Universe",
       "accent": "#7BA3FF",
       "accent_label": "blue",
-      "cta": "Free to read with Kindle+",
+      "cta": "Read with Kindle+",
       "status_label": "Complete · 9 books",
       "intro": "Nine books. One complete alien romance saga, from first capture to final reckoning.",
       "series_blurb": [
@@ -187,10 +188,11 @@
     },
     {
       "id": "the-exiled-bonds",
+      "path": "exiled-bonds",
       "name": "The Exiled Bonds Universe",
       "accent": "#E08A4A",
       "accent_label": "amber",
-      "cta": "Free to read with Kindle+",
+      "cta": "Read with Kindle+",
       "status_label": "Complete · 6 books",
       "intro": "Six books. Six couples. One complete alien romance saga, with no cliffhanger.",
       "series_blurb": [
