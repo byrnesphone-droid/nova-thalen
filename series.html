@@ -4,23 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="p:domain_verify" content="dbd2a5829ba622d18f3f0f6a228bacfb"/>
+  <meta name="google-site-verification" content="4rJYakTUr5Buo8Gz2JLIPSJkHgJexrd5lgK71B_ZRfs" />
   <title>Series · Nova Thalen</title>
-  <meta name="description" content="A Nova Thalen series in reading order. Every book is free to read with Kindle+.">
+  <meta name="description" content="A Nova Thalen series in reading order. Every book can be read with Kindle+.">
   <meta name="author" content="Nova Thalen">
   <meta name="theme-color" content="#0A0615">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://novathalen.pages.dev/series.html">
+  <link rel="canonical" href="https://novathalen.pages.dev/series.html" id="series-canonical">
+  <!-- canonical-series:start -->
+  <script>
+  (function () {
+    var pages = {
+      "starlit-mates-universe": "https://novathalen.pages.dev/starlit-mates/",
+      "the-exiled-bonds": "https://novathalen.pages.dev/exiled-bonds/"
+    };
+    var slug = new URLSearchParams(location.search).get("s");
+    var href = pages[slug];
+    if (!href) return;
+    var link = document.getElementById("series-canonical");
+    if (link) link.setAttribute("href", href);
+  })();
+  </script>
+        <!-- canonical-series:end -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nova Thalen">
   <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="Series · Nova Thalen">
-  <meta property="og:description" content="A Nova Thalen series in reading order. Every book is free to read with Kindle+.">
+  <meta property="og:description" content="A Nova Thalen series in reading order. Every book can be read with Kindle+.">
   <meta property="og:url" content="https://novathalen.pages.dev/series.html">
   <meta property="og:image" content="https://novathalen.pages.dev/covers/starlit-01.jpg">
   <meta property="og:image:alt" content="Claimed by The Alien Guardian by Nova Thalen, book 1 of Starlit Mates Universe cover">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Series · Nova Thalen">
-  <meta name="twitter:description" content="A Nova Thalen series in reading order. Every book is free to read with Kindle+.">
+  <meta name="twitter:description" content="A Nova Thalen series in reading order. Every book can be read with Kindle+.">
   <meta name="twitter:image" content="https://novathalen.pages.dev/covers/starlit-01.jpg">
   <meta name="twitter:image:alt" content="Claimed by The Alien Guardian by Nova Thalen, book 1 of Starlit Mates Universe cover">
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
@@ -36,7 +52,7 @@
   "name": "Nova Thalen",
   "url": "https://novathalen.pages.dev/",
   "jobTitle": "Author",
-  "description": "Nova Thalen writes alien romance. Every book is free to read with Kindle+.",
+  "description": "Nova Thalen writes alien romance. Every book can be read with Kindle+.",
   "sameAs": [
     "https://www.youtube.com/@NovaThalenAuthor",
     "https://www.instagram.com/novathalenauthor/",
@@ -57,9 +73,9 @@
 </header>
 <main id="content" tabindex="-1">
   <div class="wrap">
-    <p class="reading-line" data-reading-line>Every book is free to read with Kindle+</p>
+    <p class="reading-line" data-reading-line>Every book can be read with Kindle+</p>
     <div id="series-root"></div>
-    <noscript><p class="notice">This series page loads from the catalogue with JavaScript. Every book is free to read with Kindle+.</p></noscript>
+    <noscript><p class="notice">This series page loads from the catalogue with JavaScript. Every book can be read with Kindle+.</p></noscript>
     <aside class="newsletter newsletter-compact" id="newsletter" aria-labelledby="newsletter-heading">
       <h2 id="newsletter-heading">Release alerts</h2>
       <p>New Nova Thalen books and occasional reader news, by email.</p>
@@ -79,7 +95,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p class="reading-line" data-reading-line>Every book is free to read with Kindle+</p>
+    <p class="reading-line" data-reading-line>Every book can be read with Kindle+</p>
     <p class="footer-name">Nova Thalen</p>
     <ul class="social">
       <li><a href="https://www.youtube.com/@NovaThalenAuthor" target="_blank" rel="noopener">YouTube</a></li>
