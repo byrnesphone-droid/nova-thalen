@@ -19,6 +19,7 @@ The owner later confirmed Exiled Bonds book 2 and book 3 as live Kindle editions
 - Display type is Cinzel. Interface type is Source Sans 3.
 - Paths are page-relative so the site works under `/nova-thalen/`. The 404 page uses a base of `/nova-thalen/` and root-relative addresses for its stylesheet, script and icon, so a nested missing address still loads the page.
 - The sitemap is written by `node scripts/sitemap.js` from the catalogue.
+- `share/bound-to-the-exile-commander.pdf` is an unlisted direct-share PDF for friends (intentionally unlinked from the site).
 - Share cards on the series page use that series' first cover after the page script runs. A scraper that reads only the static tags sees the Starlit cover on `series.html`.
 
 ## Add a series
