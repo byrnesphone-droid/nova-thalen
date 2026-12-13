@@ -4,7 +4,7 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const data = JSON.parse(fs.readFileSync(path.join(root, "data", "catalogue.json"), "utf8"));
 const base = String(data.site.url || "").replace(/\/$/, "");
-const paths = ["/", "/videos.html", "/about.html"].concat(
+const paths = ["/", "/videos.html", "/about.html", "/privacy.html"].concat(
   data.series.map(function (series) {
     return "/series.html?s=" + encodeURIComponent(series.id);
   })

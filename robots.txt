@@ -3,4 +3,4 @@ Allow: /
 Disallow: /nova-thalen/share/
 Disallow: /share/
 
-Sitemap: https://byrnesphone-droid.github.io/nova-thalen/sitemap.xml
+Sitemap: https://novathalen.pages.dev/sitemap.xml
