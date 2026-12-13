@@ -293,6 +293,7 @@
     }).join("");
     html += '<a href="' + esc(rootRel("videos.html")) + '"' + (page === "videos" ? ' aria-current="page"' : "") + ">Videos</a>";
     html += '<a href="' + esc(rootRel("about.html")) + '"' + (page === "about" ? ' aria-current="page"' : "") + ">About</a>";
+    html += '<a href="' + esc(rootRel("newsletter/")) + '"' + (page === "newsletter" ? ' aria-current="page"' : "") + ">Newsletter</a>";
     nav.innerHTML = html;
     var brand = document.querySelector(".brand");
     if (brand && page === "home") brand.setAttribute("aria-current", "page");

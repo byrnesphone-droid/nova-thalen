@@ -497,6 +497,8 @@ function write(rel, contents) {
 function removeGenerated() {
   fs.rmSync(path.join(root, "books"), { recursive: true, force: true });
   fs.readdirSync(root).forEach(function (name) {
+    // Printed in the books. Handwritten, so a rebuild must not delete it.
+    if (name === "newsletter") return;
     const dir = path.join(root, name);
     const index = path.join(dir, "index.html");
     if (!fs.existsSync(index) || !fs.statSync(dir).isDirectory()) return;
@@ -540,7 +542,7 @@ function xml(value) {
 
 function writeSitemap() {
   const lastmod = new Date().toISOString().slice(0, 10);
-  const paths = ["/", "/about.html", "/videos.html", "/privacy.html"];
+  const paths = ["/", "/about.html", "/videos.html", "/privacy.html", "/newsletter/"];
   data.series.forEach(function (series) {
     paths.push("/" + series.path + "/");
   });
@@ -654,6 +656,15 @@ function assertSite() {
     if (sitemap.includes(banned)) throw new Error("Sitemap contains " + banned);
   });
   if (!sitemap.includes("<lastmod>")) throw new Error("Sitemap missing lastmod");
+  if (!sitemap.includes(siteUrl() + "/newsletter/")) throw new Error("Sitemap missing the permanent newsletter URL");
+  const newsletterPage = path.join(root, "newsletter", "index.html");
+  if (!fs.existsSync(newsletterPage)) throw new Error("Permanent newsletter page missing");
+  const newsletterHtml = fs.readFileSync(newsletterPage, "utf8");
+  if (newsletterHtml.includes(MARK)) throw new Error("Newsletter page must stay handwritten");
+  if (!newsletterHtml.includes(siteUrl() + "/newsletter/")) throw new Error("Newsletter canonical missing");
+  if (!newsletterHtml.includes("ck.5.js")) throw new Error("Kit script missing on newsletter page");
+  if (!newsletterHtml.includes('data-uid="7e925cb4a5"')) throw new Error("Kit form missing on newsletter page");
+  if (!newsletterHtml.includes('data-sv-form="10325725"')) throw new Error("Kit form id missing on newsletter page");
 }
 
 function checkCopyLengths() {

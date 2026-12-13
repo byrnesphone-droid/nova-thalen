@@ -18,11 +18,12 @@ Canonical, Open Graph and sitemap URLs use `https://novathalen.pages.dev/`. Link
 - All six Exiled Bonds books are live on Kindle, with covers, full descriptions, and Amazon UK and Amazon US buy links: books 1 to 3 (`B0HTXDCPRF`, `B0HTKDJTJX`, `B0HTQKQ9FP`) and books 4 to 6 (`B0HVVLGG8N`, `B0HVWC7BZP`, `B0HTK9LZMY`). The series header still links to the Nova Thalen author pages on Amazon UK and Amazon US.
 - Cover sizes stay on each book. Starlit books 1 to 3 are 600×900. Starlit books 4 to 9 and all six Exiled Bonds covers are 600×960.
 - The home page names both series and colours them from the catalogue accent. The book grid is real HTML. Each card links to that book's page, and "Start here: Book 1" opens the first book.
-- The release-alert form is the Kit form `10325725`. It is on the home page, with a shorter copy of the same form on each series page, each book page and the about page. The consent line links to `privacy.html`. Kit (`ck.5.js`) handles the submission. Do not strip the `data-*` attributes or the `formkit-*` classes.
+- The release-alert form is the Kit form `10325725`. It is on the home page, on the permanent page `newsletter/index.html`, and as a shorter copy on each series page, each book page and the about page. The consent line links to `privacy.html`. Kit (`ck.5.js`) handles the submission. Do not strip the `data-*` attributes or the `formkit-*` classes.
+- `https://novathalen.pages.dev/newsletter/` is printed in the back of the books. That URL must never change, and `newsletter/index.html` must never move. The page is handwritten. `scripts/build.js` does not generate it and does not delete it. The sitemap lists it. The home footer links to it.
 - `privacy.html` is linked from the footer and from the consent line, and it is in the sitemap.
 - Display type is Cinzel. Interface type is Source Sans 3.
 - The 404 page writes a base of `/nova-thalen/` when the address is under that path, and `/` otherwise, then uses relative asset paths. That keeps a missing address styled on both hosts.
-- The sitemap is written by `node scripts/build.js` from the catalogue. `site.url` is `https://novathalen.pages.dev`. Each URL has a `<lastmod>`. The social landing routes, `series.html?s=` and `/share/` are not in the sitemap.
+- The sitemap is written by `node scripts/build.js` from the catalogue, plus the handwritten `/newsletter/` URL. `site.url` is `https://novathalen.pages.dev`. Each URL has a `<lastmod>`. The social landing routes, `series.html?s=` and `/share/` are not in the sitemap. `/newsletter/` stays in the sitemap because that address is printed in the books and must never change.
 - Cloudflare Web Analytics drops query strings, so TikTok, Instagram, Pinterest and YouTube each have a static copy of the home page. See Social tracking routes.
 - `share/bound-to-the-exile-commander.pdf` is an unlisted direct-share PDF for friends (intentionally unlinked from the site). `robots.txt` keeps `Disallow: /nova-thalen/share/` and `Disallow: /share/`.
 - `series.html` still fills its share card from the catalogue after the page script runs, so a scraper that reads only the static tags on that legacy URL sees the Starlit cover. The new series pages and book pages put their own cover in the static Open Graph tags.
@@ -76,14 +77,15 @@ Exiled Bonds books 4, 5 and 6 are live: `Claimed by the Broken Sovereign` (`B0HV
 
 ## Pages
 
-Edit the catalogue, then run `node scripts/build.js`. Do not hand-edit files under `books/`, `starlit-mates/` or `exiled-bonds/`. The next run replaces them. The home grid is the block between `<!-- books:start -->` and `<!-- books:end -->` in `index.html`. The legacy canonical script is the block between `<!-- canonical-series:start -->` and `<!-- canonical-series:end -->` in `series.html`.
+Edit the catalogue, then run `node scripts/build.js`. Do not hand-edit files under `books/`, `starlit-mates/` or `exiled-bonds/`. The next run replaces them. `newsletter/index.html` is handwritten and the build leaves it alone. The home grid is the block between `<!-- books:start -->` and `<!-- books:end -->` in `index.html`. The legacy canonical script is the block between `<!-- canonical-series:start -->` and `<!-- canonical-series:end -->` in `series.html`.
 
 - `/` lists both series in reading order. Each book card links to its book page.
 - `/starlit-mates/` and `/exiled-bonds/` list that series in reading order. `path` on the series is the folder.
 - `/books/<slug>/` is one page per book: the title as the `h1`, the series name and book number, the cover, the tagline, the full description, Amazon UK and Amazon US buttons, previous and next book, and a link back to the series.
 - `series.html?s=starlit-mates-universe` and `series.html?s=the-exiled-bonds` still render for old links. The head script points `<link rel="canonical">` at the matching new series page. Site navigation links to the new series pages.
 - Links, styles, scripts and images inside the site stay relative (`../../covers/...` from a book page). Canonical and Open Graph URLs stay absolute on `https://novathalen.pages.dev/`.
-- `sitemap.xml` lists `/`, `/about.html`, `/videos.html`, `/privacy.html`, both series folders and every book page.
+- `/newsletter/` is the permanent signup page. The address `https://novathalen.pages.dev/newsletter/` is printed in the back of the books and must never change.
+- `sitemap.xml` lists `/`, `/about.html`, `/videos.html`, `/privacy.html`, `/newsletter/`, both series folders and every book page.
 
 Book pages set `data-base` to `../../` and series pages set it to `../`, so `js/site.js` can still prefix the catalogue and the navigation.
 
