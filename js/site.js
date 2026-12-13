@@ -32,6 +32,19 @@
     return path;
   }
 
+  /* Social landing copies set data-base="../". Root pages leave it unset.
+     Do not use a <base> element: it sends #section links to the site root. */
+  function rootRel(path) {
+    var raw = (document.body && document.body.getAttribute("data-base")) || "";
+    if (!/^(?:\.\.\/)+$/.test(raw)) return path;
+    return raw + path;
+  }
+
+  function assetSrc(path) {
+    var safe = safeAsset(path);
+    return safe ? rootRel(safe) : "";
+  }
+
   function validAccent(value) {
     return /^#[0-9A-Fa-f]{6}$/.test(value || "") ? value : "#E8C15A";
   }
@@ -121,7 +134,7 @@
   }
 
   function seriesHref(id) {
-    return "series.html?s=" + encodeURIComponent(id);
+    return rootRel("series.html?s=" + encodeURIComponent(id));
   }
 
   function bookAnchor(book) {
@@ -162,7 +175,7 @@
   }
 
   function loadCatalogue() {
-    var url = new URL("data/catalogue.json", document.baseURI);
+    var url = new URL(rootRel("data/catalogue.json"), document.baseURI);
     return fetch(url.href).then(function (response) {
       if (!response.ok) throw new Error("catalogue");
       return response.json();
@@ -250,8 +263,8 @@
       var current = page === "series" && slug === series.id;
       return '<a href="' + esc(seriesHref(series.id)) + '"' + (current ? ' aria-current="page"' : "") + ">" + esc(series.name) + "</a>";
     }).join("");
-    html += '<a href="videos.html"' + (page === "videos" ? ' aria-current="page"' : "") + ">Videos</a>";
-    html += '<a href="about.html"' + (page === "about" ? ' aria-current="page"' : "") + ">About</a>";
+    html += '<a href="' + esc(rootRel("videos.html")) + '"' + (page === "videos" ? ' aria-current="page"' : "") + ">Videos</a>";
+    html += '<a href="' + esc(rootRel("about.html")) + '"' + (page === "about" ? ' aria-current="page"' : "") + ">About</a>";
     nav.innerHTML = html;
     var brand = document.querySelector(".brand");
     if (brand && page === "home") brand.setAttribute("aria-current", "page");
@@ -268,7 +281,7 @@
 
   function thumb(site, series, book) {
     var href = seriesHref(series.id) + "#" + bookAnchor(book);
-    var src = safeAsset(book.cover);
+    var src = assetSrc(book.cover);
     var live = isLive(site, book);
     var visual;
     if (src) {
@@ -310,7 +323,7 @@
 
   function renderBook(site, series, book) {
     var live = isLive(site, book);
-    var src = safeAsset(book.cover);
+    var src = assetSrc(book.cover);
     var visual = src
       ? '<img src="' + esc(src) + '" width="' + px(book.cover_width, 600) + '" height="' + px(book.cover_height, 960) + '" alt="' + esc(coverAlt(series, book)) + '" loading="lazy" decoding="async">'
       : placeholder(book, !live);
@@ -339,9 +352,9 @@
   }
 
   function videoFigure(video) {
-    var file = safeAsset(video.file);
+    var file = assetSrc(video.file);
     if (!file) return "";
-    var poster = safeAsset(video.poster);
+    var poster = assetSrc(video.poster);
     var caption = video.caption || "Clip";
     var bits = [];
     if (video.book) bits.push(video.book);
@@ -403,7 +416,7 @@
       host.innerHTML = '<div class="notice"><h1>This series is not in the catalogue</h1>'
         + "<p>Choose a series from the list, or return to the home page.</p>"
         + '<ul class="series-choices">' + items + "</ul>"
-        + '<p><a href="index.html">All series</a></p></div>';
+        + '<p><a href="' + esc(rootRel("index.html")) + '">All series</a></p></div>';
       return;
     }
 
@@ -441,7 +454,7 @@
     var note = series.reading_note ? '<p class="reading-note">' + esc(series.reading_note) + "</p>" : "";
     var start = startHref(series);
     var startLink = start ? '<p class="card-links"><a class="text-link" href="' + esc(start) + '">Start here: Book 1</a></p>' : "";
-    host.innerHTML = '<header class="series-intro"><p class="back"><a href="index.html">All series</a></p>'
+    host.innerHTML = '<header class="series-intro"><p class="back"><a href="' + esc(rootRel("index.html")) + '">All series</a></p>'
       + statusMarkup(data.site, series)
       + "<h1>" + esc(series.name) + "</h1>"
       + intro
