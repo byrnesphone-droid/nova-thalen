@@ -15,7 +15,7 @@ Canonical, Open Graph and sitemap URLs use `https://novathalen.pages.dev/`. Link
 - Each book has a tagline, a short blurb and the description paragraphs from the catalogue (three paragraphs each, including the adult heat line for readers 18+). The series page shows the tagline, the characters and every description paragraph. Wording in `tagline`, `description` and `series_overview` is kept as supplied.
 - Each series has its own `cta`. Both are set to "Free to read with Kindle+". That line is shown on every book, including titles that are not on Kindle yet.
 - Live books show Amazon UK and Amazon US buttons. Shop URLs are accepted only when they match `https://www.amazon.co.uk/dp/{asin}` and `https://www.amazon.com/dp/{asin}`.
-- Exiled Bonds books 1 to 3 are live (`B0HTXDCPRF`, `B0HTKDJTJX`, `B0HTQKQ9FP`). Books 4 to 6 use `covers/exiled-04.jpg`, `covers/exiled-05.jpg` and `covers/exiled-06.jpg`, with full descriptions. The page marks them "Coming soon on Kindle" and links to the Nova Thalen author pages on Amazon UK and Amazon US. They have no ASIN and no book buy link. The series header links to those author pages as well.
+- All six Exiled Bonds books are live on Kindle, with covers, full descriptions, and Amazon UK and Amazon US buy links: books 1 to 3 (`B0HTXDCPRF`, `B0HTKDJTJX`, `B0HTQKQ9FP`) and books 4 to 6 (`B0HVVLGG8N`, `B0HVWC7BZP`, `B0HTK9LZMY`). The series header still links to the Nova Thalen author pages on Amazon UK and Amazon US.
 - Cover sizes stay on each book. Starlit books 1 to 3 are 600×900. Starlit books 4 to 9 and all six Exiled Bonds covers are 600×960.
 - The home page names both series and colours them from the catalogue accent. Each card links to "Start here: Book 1".
 - The release-alert form is the Kit form `10325725`. It is on the home page, with a shorter copy of the same form on the series page and the about page. The consent line links to `privacy.html`. Kit (`ck.5.js`) handles the submission. Do not strip the `data-*` attributes or the `formkit-*` classes.
@@ -66,12 +66,11 @@ Clips are optional objects in the `videos` array with a matching `series_id`.
 
 Set that book's `asin` to the ten-character Kindle ASIN and `status` to `live`. Open `https://www.amazon.co.uk/dp/<ASIN>` and `https://www.amazon.com/dp/<ASIN>` and confirm the Kindle edition and the title before changing the status. The Amazon UK and Amazon US buttons then replace "Coming soon on Kindle". Leave `status` as `coming_soon` if the ASIN is not known. Do not guess an ASIN.
 
-Exiled Bonds books 4, 5 and 6 (`Claimed by the Broken Sovereign`, `Promised to the Silent Emperor`, `Sealed by the Last Alliance`) are the titles waiting on this. Their covers are already `covers/exiled-04.jpg`, `covers/exiled-05.jpg` and `covers/exiled-06.jpg`.
+Exiled Bonds books 4, 5 and 6 are live: `Claimed by the Broken Sovereign` (`B0HVVLGG8N`), `Promised to the Silent Emperor` (`B0HVWC7BZP`) and `Sealed by the Last Alliance` (`B0HTK9LZMY`).
 
 ## Still pending
 
-- Exiled Bonds books 4 to 6 ASINs, once KDP review clears. Do not add buy links before the Kindle pages are confirmed.
-- The Exiled Bonds boxset, books 1 to 6, launches on 20 Dec. Do not add it to the site until an ASIN is confirmed.
+- The Exiled Bonds Complete Series Boxset (books 1 to 6) launches on 20 Dec. Do not add it to the site until an ASIN is confirmed.
 
 ## Pinterest
 
