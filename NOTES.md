@@ -22,7 +22,8 @@ Canonical, Open Graph and sitemap URLs use `https://novathalen.pages.dev/`. Link
 - `privacy.html` is linked from the footer and from the consent line, and it is in the sitemap.
 - Display type is Cinzel. Interface type is Source Sans 3.
 - The 404 page writes a base of `/nova-thalen/` when the address is under that path, and `/` otherwise, then uses relative asset paths. That keeps a missing address styled on both hosts.
-- The sitemap is written by `node scripts/sitemap.js` from the catalogue. `site.url` is `https://novathalen.pages.dev`.
+- The sitemap is written by `node scripts/sitemap.js` from the catalogue. `site.url` is `https://novathalen.pages.dev`. The social landing routes are not in the sitemap.
+- Cloudflare Web Analytics drops query strings, so TikTok, Instagram, Pinterest and YouTube each have a static copy of the home page. See Social tracking routes.
 - `share/bound-to-the-exile-commander.pdf` is an unlisted direct-share PDF for friends (intentionally unlinked from the site). `robots.txt` keeps `Disallow: /nova-thalen/share/` and `Disallow: /share/`.
 - Share cards on the series page use that series' first cover after the page script runs. A scraper that reads only the static tags sees the Starlit cover on `series.html`.
 
@@ -74,6 +75,21 @@ Exiled Bonds books 4, 5 and 6 are live: `Claimed by the Broken Sovereign` (`B0HV
 
 ## Pinterest
 
-The Pinterest domain verification tag is live. Every page `<head>` (`index.html`, `series.html`, `videos.html`, `about.html`, `privacy.html` and `404.html`) includes:
+The Pinterest domain verification tag is live. Every page `<head>` (`index.html`, `series.html`, `videos.html`, `about.html`, `privacy.html`, `404.html`, and the four social landing pages) includes:
 
 `<meta name="p:domain_verify" content="dbd2a5829ba622d18f3f0f6a228bacfb"/>`
+
+## Social tracking routes
+
+Cloudflare Web Analytics is enabled on `novathalen.pages.dev`. It drops query strings, so a visit from a social bio is counted by path. These four files are the home page again. They do not redirect. A redirect would send the visitor on before the beacon logs the path.
+
+- `tiktok/index.html` → `https://novathalen.pages.dev/tiktok`
+- `instagram/index.html` → `https://novathalen.pages.dev/instagram`
+- `pinterest/index.html` → `https://novathalen.pages.dev/pinterest`
+- `youtube/index.html` → `https://novathalen.pages.dev/youtube`
+
+The favicon, stylesheet, script, and links to `index.html`, `videos.html` and `privacy.html` use `../`. Each copy sets `data-base="../"` on `<body>`. `js/site.js` reads that and prefixes `data/catalogue.json`, cover and clip files, and links to `series.html`, `videos.html` and `about.html`. In-page links such as `#newsletter` stay as hashes, so they scroll on the landing page. Do not add `<base href="../">`. A `<base>` URL makes `#section` jump to the site root.
+
+The same `../` paths resolve on GitHub Pages at `/nova-thalen/tiktok/`, `/nova-thalen/instagram/`, `/nova-thalen/pinterest/` and `/nova-thalen/youtube/`, and on `novathalen.pages.dev` with or without a trailing slash.
+
+Each copy keeps `<link rel="canonical" href="https://novathalen.pages.dev/">` and the Kit form `10325725`. Each adds `<meta name="robots" content="noindex, follow">`. They are not written into `sitemap.xml`.
