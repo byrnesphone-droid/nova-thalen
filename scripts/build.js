@@ -12,13 +12,13 @@ const GOOGLE = '<meta name="google-site-verification" content="4rJYakTUr5Buo8Gz2
 const MARK = "Generated from data/catalogue.json by scripts/build.js";
 
 const AUTHOR = {
-  uk: "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C",
-  us: "https://www.amazon.com/stores/Nova-Thalen/author/B0G645351C"
+  uk: "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C?maas=maas_adg_C3FBB777977FA1781438AC08582E6F33_afap_abs&ref_=aa_maas&tag=maas",
+  us: "https://www.amazon.com/stores/Nova-Thalen/author/B0G645351C?maas=maas_adg_19099BBD6B39248608DC4DE913A08021_afap_abs&ref_=aa_maas&tag=maas"
 };
 
-const SHOP = {
-  uk: "https://www.amazon.co.uk/dp/{asin}",
-  us: "https://www.amazon.com/dp/{asin}"
+const SEND_TO_KINDLE = {
+  uk: "https://www.amazon.co.uk/sendtokindle",
+  us: "https://www.amazon.com/sendtokindle"
 };
 
 const COPY = {
@@ -149,15 +149,43 @@ function shortName(series) {
     .join(" ");
 }
 
-function shopHref(kind, asin) {
-  const templates = data.site.link_templates || {};
-  if (templates[kind] !== SHOP[kind]) return "";
+function attributionShopPattern(kind, asin) {
+  if (kind === "uk") return new RegExp("^https://www\\.amazon\\.co\\.uk/dp/" + asin + "\\?maas=maas_adg_");
+  if (kind === "us") return new RegExp("^https://www\\.amazon\\.com/dp/" + asin + "\\?maas=maas_adg_");
+  return null;
+}
+
+function shopHref(book, kind) {
+  if (!book) return "";
+  const asin = book.asin;
   if (typeof asin !== "string" || !/^[A-Z0-9]{10}$/.test(asin)) return "";
-  return SHOP[kind].replace("{asin}", asin);
+  const href = kind === "uk" ? book.amazon_uk : kind === "us" ? book.amazon_us : "";
+  const pattern = attributionShopPattern(kind, asin);
+  if (typeof href !== "string" || !pattern || !pattern.test(href)) return "";
+  if (!href.includes("maas=maas_adg_")) return "";
+  return href;
 }
 
 function isLive(book) {
-  return !!(book && book.status === "live" && shopHref("uk", book.asin) && shopHref("us", book.asin));
+  return !!(book && book.status === "live" && shopHref(book, "uk") && shopHref(book, "us"));
+}
+
+function amazonUrlsIn(text) {
+  const decoded = String(text || "").replace(/&amp;/g, "&");
+  return decoded.match(/https?:\/\/(?:www\.)?amazon\.(?:com|co\.uk)\/[^\s"'<>]*/gi) || [];
+}
+
+function isSendToKindle(url) {
+  return url === SEND_TO_KINDLE.uk || url === SEND_TO_KINDLE.us;
+}
+
+function assertTaggedAmazonUrls(text, rel) {
+  amazonUrlsIn(text).forEach(function (url) {
+    if (isSendToKindle(url)) return;
+    if (!url.includes("maas=maas_adg_")) {
+      throw new Error("Untagged Amazon URL in " + rel + ": " + url);
+    }
+  });
 }
 
 const LAUNCH_BADGE = "Launching soon on Amazon UK & Amazon US — Read with Kindle+";
@@ -282,7 +310,7 @@ function adultAudience() {
 }
 
 function bookNode(series, book) {
-  const sameAs = [shopHref("uk", book.asin), shopHref("us", book.asin)].filter(Boolean);
+  const sameAs = [shopHref(book, "uk"), shopHref(book, "us")].filter(Boolean);
   const entry = {
     "@type": "Book",
     "@id": bookId(book),
@@ -467,7 +495,7 @@ function storeAria(book, label) {
 }
 
 function storeButton(book, kind, label, className) {
-  const href = shopHref(kind, book.asin);
+  const href = shopHref(book, kind);
   return "<a class=\"" + className + "\" href=\"" + esc(href) + "\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"" + esc(storeAria(book, label)) + "\">" + esc(label) + "</a>";
 }
 
@@ -1096,6 +1124,13 @@ function assertSite() {
     if (!html.includes("\"image\": \"https://novathalen.pages.dev/brand/nova-thalen-portrait.jpg\"")) {
       throw new Error("Person portrait missing in JSON-LD for " + rel);
     }
+    assertTaggedAmazonUrls(html, rel);
+    if (!html.includes(AUTHOR.uk) && !html.includes(esc(AUTHOR.uk))) {
+      throw new Error("Amazon UK author Attribution URL missing in " + rel);
+    }
+    if (!html.includes(AUTHOR.us) && !html.includes(esc(AUTHOR.us))) {
+      throw new Error("Amazon US author Attribution URL missing in " + rel);
+    }
     const jsonBlocks = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
     jsonBlocks.forEach(function (block) {
       JSON.parse(block.replace(/<\/?script[^>]*>/g, ""));
@@ -1131,10 +1166,23 @@ function assertSite() {
       if (!isLive(book) && !html.includes(esc(LAUNCH_BADGE))) throw new Error("Launch badge missing " + book.title);
       if (!isLive(book) && !html.includes("href=\"#newsletter\"")) throw new Error("Newsletter launch link missing " + book.title);
       ["uk", "us"].forEach(function (kind) {
-        const href = shopHref(kind, book.asin);
-        if (href && !html.includes(href)) throw new Error("Shop link missing " + book.title);
-        if (href && !seriesHtml.includes(href)) throw new Error("Series shop link missing " + book.title);
+        const href = shopHref(book, kind);
+        const catalogueHref = kind === "uk" ? book.amazon_uk : book.amazon_us;
+        if (isLive(book)) {
+          if (!href || href !== catalogueHref) throw new Error("Catalogue Attribution URL mismatch " + book.title + " " + kind);
+          if (!href.includes(book.asin)) throw new Error("Shop URL ASIN mismatch " + book.title + " " + kind);
+          if (!html.includes("href=\"" + esc(href) + "\"")) throw new Error("Shop button missing " + book.title + " " + kind);
+          if (!html.includes(href)) throw new Error("JSON-LD shop link missing " + book.title + " " + kind);
+          if (!seriesHtml.includes("href=\"" + esc(href) + "\"")) throw new Error("Series shop button missing " + book.title + " " + kind);
+          if (!seriesHtml.includes(href)) throw new Error("Series JSON-LD shop link missing " + book.title + " " + kind);
+        } else if (href || catalogueHref) {
+          throw new Error("Launching book must not have a shop URL " + book.title);
+        }
       });
+      if (!isLive(book)) {
+        if (!html.includes("href=\"" + esc(AUTHOR.uk) + "\"")) throw new Error("Launching UK author page missing " + book.title);
+        if (!html.includes("href=\"" + esc(AUTHOR.us) + "\"")) throw new Error("Launching US author page missing " + book.title);
+      }
       if (!html.includes("data-sv-form=\"10325725\"")) throw new Error("Kit form missing " + book.title);
       if (!html.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing " + book.title);
       if (!html.includes("Stormbound to the Tidewarden")) throw new Error("Stormbound offer missing " + book.title);
@@ -1159,10 +1207,11 @@ function assertSite() {
       const slug = slugify(book.title);
       if (!homeHtml.includes("href=\"books/" + slug + "/\"")) throw new Error("Home book page link missing " + book.title);
       ["uk", "us"].forEach(function (kind) {
-        const href = shopHref(kind, book.asin);
+        const href = shopHref(book, kind);
         const label = kind === "uk" ? "Amazon UK" : "Amazon US";
         const aria = "Read " + book.title + " on " + label + " (Kindle+)";
-        if (!homeHtml.includes(href)) throw new Error("Home Amazon link missing " + book.title + " " + kind);
+        if (!homeHtml.includes("href=\"" + esc(href) + "\"")) throw new Error("Home Amazon link missing " + book.title + " " + kind);
+        if (!href.includes(book.asin)) throw new Error("Home Amazon ASIN mismatch " + book.title + " " + kind);
         if (!homeHtml.includes(aria) && !homeHtml.includes(esc(aria))) throw new Error("Home Amazon aria-label missing " + book.title + " " + kind);
       });
     });
@@ -1249,6 +1298,12 @@ function assertSite() {
   ].forEach(function (url) {
     if (!llms.includes(url)) throw new Error("llms.txt missing " + url);
   });
+  assertTaggedAmazonUrls(llms, "llms.txt");
+  if (!llms.includes(AUTHOR.uk) || !llms.includes(AUTHOR.us)) {
+    throw new Error("llms.txt missing Amazon Attribution author pages");
+  }
+  assertTaggedAmazonUrls(fs.readFileSync(path.join(root, "js", "site.js"), "utf8"), "js/site.js");
+  assertTaggedAmazonUrls(fs.readFileSync(path.join(root, "data", "catalogue.json"), "utf8"), "data/catalogue.json");
 
   const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
   if (!robots.includes("Disallow: /share/")) throw new Error("robots.txt must disallow /share/");
@@ -1505,10 +1560,43 @@ function stampHandwritten() {
 
 function generate() {
   const links = data.site.author_links || {};
+  const authorPage = data.site.author_page || {};
+  if (authorPage.uk !== AUTHOR.uk || authorPage.us !== AUTHOR.us) {
+    throw new Error("Author page Attribution URLs in the catalogue do not match the site footer.");
+  }
   if (links.uk !== AUTHOR.uk || links.us !== AUTHOR.us) {
     throw new Error("Author links in the catalogue do not match the site footer.");
   }
+  if (!AUTHOR.uk.includes("maas=maas_adg_") || !AUTHOR.us.includes("maas=maas_adg_")) {
+    throw new Error("Author Attribution URLs must include maas=maas_adg_.");
+  }
   if (!data.series.length) throw new Error("No series in the catalogue.");
+  const seenAsins = new Set();
+  const seenShop = new Set();
+  data.series.forEach(function (series) {
+    booksInOrder(series).forEach(function (book) {
+      if (book.status === "live") {
+        if (typeof book.asin !== "string" || !/^[A-Z0-9]{10}$/.test(book.asin)) {
+          throw new Error("Live book ASIN missing for " + book.title);
+        }
+        if (seenAsins.has(book.asin)) throw new Error("Duplicate ASIN " + book.asin);
+        seenAsins.add(book.asin);
+        ["uk", "us"].forEach(function (kind) {
+          const href = shopHref(book, kind);
+          const catalogueHref = kind === "uk" ? book.amazon_uk : book.amazon_us;
+          if (!href || href !== catalogueHref) {
+            throw new Error("Attribution shop URL invalid for " + book.title + " " + kind);
+          }
+          if (seenShop.has(href)) throw new Error("Duplicate Attribution shop URL " + href);
+          seenShop.add(href);
+        });
+      } else if (book.status === "launching") {
+        if (book.asin) throw new Error("Launching book must keep an empty ASIN: " + book.title);
+        if (book.amazon_uk || book.amazon_us) throw new Error("Launching book must not have shop URLs: " + book.title);
+      }
+    });
+  });
+  if (seenAsins.size !== 15) throw new Error("Expected 15 live Attribution ASINs, found " + seenAsins.size);
   if (!fs.existsSync(path.join(root, STORMBOUND_COVER))) throw new Error("Stormbound cover file missing");
   checkCopyLengths();
   const slugs = new Set();
