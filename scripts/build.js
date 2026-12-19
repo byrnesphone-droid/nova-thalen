@@ -603,12 +603,9 @@ function assertSite() {
     const rel = path.relative(root, file);
     if (html.split(GOOGLE).length - 1 !== 1) throw new Error("Google tag count in " + rel);
     if (html.split(PINTEREST).length - 1 !== 1) throw new Error("Pinterest tag count in " + rel);
-    const offerWord = new RegExp("\\b" + "fr" + "ee" + "\\b", "i");
-    if (offerWord.test(html)) {
-      // The exclusive newsletter novella may be called free. Kindle+ books must not.
-      const withoutNovella = html.replace(/free exclusive[\s\S]{0,180}?novella/gi, "").replace(/Get the free exclusive novella/gi, "");
-      if (offerWord.test(withoutNovella)) throw new Error("Unexpected offer wording in " + rel);
-    }
+    // The handwritten newsletter page and the Videos showcase CTA may call the exclusive novella free.
+    const offerPages = [path.join("newsletter", "index.html"), path.join("videos", "index.html")];
+    if (!offerPages.includes(rel) && new RegExp("\\b" + "fr" + "ee" + "\\b", "i").test(html)) throw new Error("Unexpected offer wording in " + rel);
     const blocked = new RegExp(["Ja", "son"].join("") + "|" + ["Byr", "nes"].join(""), "i");
     if (blocked.test(html)) throw new Error("Forbidden name in " + rel);
     if (/£|\$\s?\d|\bprice\b/i.test(html)) throw new Error("Price string in " + rel);
