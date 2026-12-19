@@ -305,6 +305,93 @@
         }
       ],
       "series_overview": "Exiled commanders, outcast warriors and stranded humans on a harsh, hostile world, with no fleet, no crown and no power left to lean on. The Exiled Bonds Universe is a complete six-book fated-mates alien romance saga, a universe all its own: a gold bond mark wakes on each heroine's wrist, every book follows a new couple to a guaranteed happy ending, and the couples cross paths as the story builds to a finale with no cliffhanger. High-heat alien romance with explicit, on-the-page love scenes for adult readers (18+)."
+    },
+    {
+      "id": "the-nocturne-covenant",
+      "path": "nocturne-covenant",
+      "name": "The Nocturne Covenant",
+      "accent": "#C45B6A",
+      "accent_label": "crimson",
+      "cta": "Read with Kindle+",
+      "status_label": "Launching · Books 1 to 3 of 12",
+      "intro": "Twelve books. Dark gothic alien romance. Books 1 to 3 launch first, each with a new couple.",
+      "series_blurb": [
+        "The Nocturne Covenant is Universe 3: a 12-book dark gothic alien romance of black rain, obsidian spires, white towers and bone catacombs. Each book follows a new couple to a guaranteed happy ending. Books 1 to 3 launch first: Claimed by the Ash Lord, Bound to the White Inquisitor and Oath of the Bone-Eater. Explicit love scenes, always the heroine's choice, for adult readers (18+)."
+      ],
+      "reading_note": "Start with Book 1, Claimed by the Ash Lord. Books 1 to 3 are launching on Amazon UK and Amazon US. Each book follows a new couple.",
+      "book_count_planned": 12,
+      "books": [
+        {
+          "number": 1,
+          "title": "Claimed by the Ash Lord",
+          "asin": null,
+          "amazon_uk": null,
+          "amazon_us": null,
+          "status": "launching",
+          "characters": "Rowan Harrow and Malrick Khorr",
+          "tagline": "She robbed his vault to save her sister. He caught her in the dark, and now his brand binds her to him.",
+          "blurb": "She robbed his vault to save her sister. He caught her in the dark, and now his brand binds her to him.",
+          "description": [
+            "She robbed his vault to save her sister. He caught her in the dark, and now his brand binds her to him. A dark alien romance.",
+            "Rowan Harrow has ten nights before her sister's debt defaults and House Vesperin takes nineteen-year-old Briony into its bone-cloisters. When her fence offers nine hundred crowns for one unmarked casket from the Obsidian Spire, she takes the job. Then the vault's darkness turns solid, and the Justiciar-Lord of House Malakor comes down the stair.",
+            "Malrick Khorr has trusted no one since his brother betrayed their House ten years ago, and his dark magic's freezing cost is eating him alive. He knows a trap when he holds one: that casket was never his, and it could have him named a traitor. So he keeps the thief.",
+            "His Vow-Brand binds her to his spire, and to within ten paces of him beyond it. It cannot make her want him. But as it sets, her blood drinks a spark of his magic, which no human should be able to do.",
+            "Wanting him is her own choice, and she says so plainly. Then she hears the fence she trusted for ten years sell her sister's debt to Malrick's oldest enemy. Rowan stops begging and names her own terms.",
+            "Captor and thief in forced proximity · A cold, cultured, horned alien antihero · A heroine who sets the terms and can always say no · A gothic world of black rain and obsidian spires.",
+            "Explicit love scenes, always her choice. For adult readers (18+). Claimed by the Ash Lord by Nova Thalen is a dark gothic alien romance for adults (18+) with a guaranteed happy ending, about a human relic thief and a horned alien Justiciar-Lord. It is Book 1 of 12 in The Nocturne Covenant. Read it with Kindle+."
+          ],
+          "cover": "covers/nocturne-01.jpg",
+          "cover_width": 600,
+          "cover_height": 960
+        },
+        {
+          "number": 2,
+          "title": "Bound to the White Inquisitor",
+          "asin": null,
+          "amazon_uk": null,
+          "amazon_us": null,
+          "status": "launching",
+          "characters": "Nerys Vance and Cassian Aurel",
+          "tagline": "His inquisitors welded her ward shut. His seal burns her throat if she lies. But she has seen the secret killing him.",
+          "blurb": "His inquisitors welded her ward shut. His seal burns her throat if she lies. But she has seen the secret killing him.",
+          "description": [
+            "His inquisitors welded her ward shut. His seal burns her throat if she lies. But she has seen the secret killing him. A dark alien romance.",
+            "Nerys Vance has watched the Blackvein plague kill sixty-three people in eleven nights, among them the woman who raised her. Then the Radiant Synod welds her ward shut and calls it divine penance. As she eases her mentor's last hour with a forbidden sedative, the Grand Confessor arrives in a blaze of white light.",
+            "Cassian Aurel has hidden his Gild-Rot for four years, and the Synod unmakes any Solari whose rot is seen. In twenty days he faces its examiners bare-chested. Her clinic keeps the dying alive longest, so he takes her to the Sun-Citadel to find his cure. Then he means to have her burned.",
+            "His Halo-Seal, a ring of living gold at her throat, keeps her within ten paces of him and burns if she lies. It cannot make her want him. But her warmth cracks the crystal on his ribs.",
+            "Nerys finds that someone high in the Synod made the plague on purpose. When she sees his rot laid bare, she sets her terms. Wanting him is her own choice, and she tells him so plainly.",
+            "Captor and heretic in forced proximity · A cold, priestly alien antihero · A heroine who bargains in truths and can always say no · A gothic world of white towers and stained glass.",
+            "Explicit love scenes, always her choice. For adult readers (18+). Bound to the White Inquisitor by Nova Thalen is a dark gothic alien romance for adults (18+) with a guaranteed happy ending, about a human apothecary and a Solari Grand Confessor. It is Book 2 of 12 in The Nocturne Covenant, and each book follows a new couple. Read it with Kindle+."
+          ],
+          "cover": "covers/nocturne-02.jpg",
+          "cover_width": 600,
+          "cover_height": 960
+        },
+        {
+          "number": 3,
+          "title": "Oath of the Bone-Eater",
+          "asin": null,
+          "amazon_uk": null,
+          "amazon_us": null,
+          "status": "launching",
+          "characters": "Brynna Locke and Voryn Drak",
+          "tagline": "She sold maps to both sides of a war. Now the Bone-Eater needs the one map she never sold.",
+          "blurb": "She sold maps to both sides of a war. Now the Bone-Eater needs the one map she never sold.",
+          "description": [
+            "She sold maps to both sides of a war. Now the Bone-Eater needs the one map she never sold. A dark alien romance.",
+            "Brynna Locke maps the drowned catacombs beneath the Ash-March for a syndicate that lets its scouts drown. She sells every map twice and is nineteen silver short of escape. Then a Solari strike buries her way out, and she swims into the one country no human enters.",
+            "General Voryn Drak, the Bone-Eater, survived betrayal by feeding on the echoes of his four thousand dead soldiers. Their frost never leaves his bones. Trapped below a Solari siege, he needs a road no enemy map shows to reach the convoy he wants.",
+            "He burns his Blood-Tether around her wrist. It keeps her within ten paces. It cannot make her want him. But when holding a wall of the dead against thirty Solari leaves him half-frozen, her warmth drives the frost out of him.",
+            "A dead scout's last memory reveals a traitor in his ranks, and Brynna finds a bounty on her head. She sets her terms: half the convoy's cargo, and her enemies in the ground. Wanting him is her own choice, and she tells him so plainly.",
+            "A cartographer spy and a necromancer general in forced proximity · A monstrous, morally grey alien antihero · A ruthless heroine who bargains hard and can always say no · A gothic world of bone catacombs, sunken churches and black rain.",
+            "Explicit love scenes, always her choice. For adult readers (18+). Oath of the Bone-Eater by Nova Thalen is a dark gothic alien romance for adults (18+) with a guaranteed happy ending, about a human cartographer and a Vesperi necromancer general. It is Book 3 of 12 in The Nocturne Covenant, and each book follows a new couple. Read it with Kindle+."
+          ],
+          "cover": "covers/nocturne-03.jpg",
+          "cover_width": 600,
+          "cover_height": 960
+        }
+      ],
+      "series_overview": "The Nocturne Covenant is Universe 3: a 12-book dark gothic alien romance of black rain, obsidian spires, white towers and bone catacombs. Each book follows a new couple to a guaranteed happy ending. Books 1 to 3 launch first: Claimed by the Ash Lord, Bound to the White Inquisitor and Oath of the Bone-Eater. Explicit love scenes, always the heroine's choice, for adult readers (18+)."
     }
   ],
   "videos": [

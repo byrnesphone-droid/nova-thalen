@@ -533,6 +533,15 @@ a:hover {
   border: 1px solid var(--accent);
   color: var(--paper);
   background: color-mix(in srgb, var(--accent) 16%, #0a0615);
+  max-width: 100%;
+}
+
+.launch-note {
+  margin: 0.15rem 0 0.4rem;
+}
+
+.launch-note .card-links {
+  margin: 0 0 0.75rem;
 }
 
 .thumb-soon {
@@ -625,7 +634,7 @@ a:hover {
 
 .universe-starlit { --u-accent: #7BA3FF; }
 .universe-exiled { --u-accent: #E08A4A; }
-.universe-nocturne { --u-accent: #e7a8b0; }
+.universe-nocturne { --u-accent: #C45B6A; }
 
 .universe-card .universe-kicker {
   margin: 0 0 0.35rem;

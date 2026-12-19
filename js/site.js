@@ -13,6 +13,7 @@
   };
 
   var SOON = "Coming soon on Kindle";
+  var LAUNCH = "Launching soon on Amazon UK & Amazon US — Read with Kindle+";
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
@@ -365,12 +366,15 @@
       : placeholder(book, !live);
     var planned = series.book_count_planned || (series.books || []).length;
     var cta = series.cta ? '<p class="cta-badge">' + esc(series.cta) + "</p>" : "";
+    var badge = book && book.status === "launching" ? LAUNCH : SOON;
     var actions = live
       ? cta + '<div class="store-links">'
         + storeLink(shopHref(site, "uk", book.asin), "Amazon UK", book)
         + storeLink(shopHref(site, "us", book.asin), "Amazon US", book)
         + "</div>"
-      : cta + '<p class="soon-badge">' + esc(SOON) + "</p>" + authorPageLinks(site);
+      : cta + '<div class="launch-note"><p class="soon-badge">' + esc(badge) + '</p>'
+        + '<p class="card-links"><a class="text-link" href="#newsletter">Join the newsletter</a></p>'
+        + authorPageLinks(site) + "</div>";
     var copy = paragraphs(book.description, "description");
     if (!copy && book.blurb) copy = '<p class="blurb">' + esc(book.blurb) + "</p>";
     var who = book.characters ? '<p class="characters">' + esc(book.characters) + "</p>" : "";
@@ -414,9 +418,13 @@
     var series = Array.isArray(data.series) ? data.series : [];
     if (heading) {
       var n = series.length;
-      if (n === 1) heading.textContent = "One complete series";
-      else if (n === 2) heading.textContent = "Two complete series";
-      else if (n > 2) heading.textContent = n + " complete series";
+      var complete = series.filter(function (item) {
+        return /complete/i.test(item.status_label || "");
+      }).length;
+      if (n === 1) heading.textContent = complete === 1 ? "One complete series" : "One series";
+      else if (complete === n && n === 2) heading.textContent = "Two complete series";
+      else if (complete === 2 && n === 3) heading.textContent = "Two complete series and one launching";
+      else heading.textContent = "Series in reading order";
     }
     if (!el) return;
     var bits = series.map(function (item) {
