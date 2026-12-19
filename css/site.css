@@ -1385,156 +1385,20 @@ body[data-page="newsletter"] .nl-signup .consent {
   line-height: 1.45;
 }
 
-body[data-page="newsletter"] .nl-novella {
-  margin: 0;
-  display: flex;
-  justify-content: center;
-}
-
-body[data-page="newsletter"] .nl-novella-card {
-  --nl-abyss: #050d1a;
-  --nl-sea: #1fa89a;
-  --nl-cyan: #2ce6e0;
-  --nl-pearl: #f0d9a8;
-  --nl-foam: #f2fafc;
-  --nl-mist: #b7e9ee;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  width: min(100%, 12.5rem);
+body[data-page="newsletter"] .nl-hero-grid > img[src$="stormbound-tidewarden.jpg"] {
+  display: block;
+  width: min(100%, 15.5rem);
+  max-width: 100%;
+  height: auto;
   aspect-ratio: 5 / 8;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.35rem;
-  padding: 0.95rem 0.7rem 0.85rem;
-  text-align: center;
-  color: var(--nl-foam);
-  background:
-    radial-gradient(90% 42% at 50% 108%, rgba(44, 230, 224, 0.42), transparent 58%),
-    radial-gradient(70% 36% at 50% 78%, rgba(31, 168, 154, 0.34), transparent 62%),
-    radial-gradient(80% 28% at 50% 0%, rgba(28, 46, 66, 0.95), transparent 70%),
-    linear-gradient(180deg, #0b131e 0%, #050d1a 38%, #071820 74%, #050d1a 100%);
+  object-fit: contain;
+  object-position: center;
+  margin: 0 auto;
+  background: #050d1a;
   border: 1px solid rgba(183, 233, 238, 0.28);
   box-shadow:
     0 16px 32px rgba(5, 13, 26, 0.58),
-    0 0 26px rgba(44, 230, 224, 0.2),
-    inset 0 0 0 1px rgba(44, 230, 224, 0.14);
-}
-
-body[data-page="newsletter"] .nl-novella-card::before,
-body[data-page="newsletter"] .nl-novella-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-
-body[data-page="newsletter"] .nl-novella-card::before {
-  background:
-    linear-gradient(180deg, rgba(5, 13, 26, 0.55) 0%, transparent 22%, transparent 68%, rgba(5, 13, 26, 0.62) 100%),
-    repeating-linear-gradient(180deg, transparent 0 11px, rgba(44, 230, 224, 0.035) 11px 12px);
-}
-
-body[data-page="newsletter"] .nl-novella-card::after {
-  inset: auto 12% 8% 12%;
-  height: 28%;
-  background:
-    radial-gradient(circle at 20% 70%, rgba(44, 230, 224, 0.55) 0 1px, transparent 2px),
-    radial-gradient(circle at 48% 40%, rgba(240, 217, 168, 0.45) 0 1.5px, transparent 3px),
-    radial-gradient(circle at 76% 62%, rgba(31, 168, 154, 0.7) 0 1px, transparent 2.5px),
-    radial-gradient(80% 70% at 50% 100%, rgba(44, 230, 224, 0.28), transparent 70%);
-  filter: blur(0.2px);
-}
-
-body[data-page="newsletter"] .nl-novella-kicker,
-body[data-page="newsletter"] .nl-novella-title,
-body[data-page="newsletter"] .nl-novella-author,
-body[data-page="newsletter"] .nl-novella-heat {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-}
-
-body[data-page="newsletter"] .nl-novella-kicker {
-  color: var(--nl-mist);
-  font-family: "Josefin Sans", var(--sans);
-  font-size: 0.52rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.35;
-  text-transform: uppercase;
-}
-
-body[data-page="newsletter"] .nl-novella-title {
-  display: flex;
-  flex-direction: column;
-  gap: 0.18rem;
-  margin-top: auto;
-  font-family: "Playfair Display SC", var(--serif);
-  line-height: 0.95;
-}
-
-body[data-page="newsletter"] .nl-novella-title-main {
-  display: block;
-  color: #f2fafc;
-  font-size: clamp(1.05rem, 4.6vw, 1.55rem);
-  font-weight: 900;
-  letter-spacing: 0.02em;
-  text-shadow: 0 2px 10px rgba(5, 13, 26, 0.85);
-}
-
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  body[data-page="newsletter"] .nl-novella-title-main {
-    background: linear-gradient(180deg, #f2fafc 0%, #b7e9ee 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-
-body[data-page="newsletter"] .nl-novella-title-join {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  color: var(--nl-pearl);
-  font-family: "Josefin Sans", var(--sans);
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
-
-body[data-page="newsletter"] .nl-novella-title-join::before,
-body[data-page="newsletter"] .nl-novella-title-join::after {
-  content: "";
-  width: 1.4rem;
-  height: 1px;
-  background: rgba(44, 230, 224, 0.6);
-}
-
-body[data-page="newsletter"] .nl-novella-author {
-  margin-top: auto;
-  color: var(--nl-foam);
-  font-family: "Josefin Sans", var(--sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-}
-
-body[data-page="newsletter"] .nl-novella-heat {
-  display: inline-block;
-  align-self: center;
-  padding: 0.22rem 0.45rem;
-  border: 1px solid rgba(240, 217, 168, 0.78);
-  color: var(--nl-pearl);
-  font-family: "Josefin Sans", var(--sans);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+    0 0 26px rgba(44, 230, 224, 0.2);
 }
 
 body[data-page="newsletter"] .nl-inside,
@@ -1767,23 +1631,13 @@ body[data-page="newsletter"] #newsletter-email {
   }
 
   body[data-page="newsletter"] .nl-hero-copy,
-  body[data-page="newsletter"] .nl-novella,
+  body[data-page="newsletter"] .nl-hero-grid > img[src$="stormbound-tidewarden.jpg"],
   body[data-page="newsletter"] .nl-signup {
     grid-column: 1;
   }
 
-  body[data-page="newsletter"] .nl-novella-card {
-    width: min(100%, 12.25rem);
-    padding: 0.85rem 0.65rem 0.8rem;
-  }
-
-  body[data-page="newsletter"] .nl-novella-kicker {
-    font-size: 0.5rem;
-    letter-spacing: 0.07em;
-  }
-
-  body[data-page="newsletter"] .nl-novella-title-main {
-    font-size: 1.34rem;
+  body[data-page="newsletter"] .nl-hero-grid > img[src$="stormbound-tidewarden.jpg"] {
+    width: min(100%, 16rem);
   }
 
   body[data-page="newsletter"] .nl-hero h1 {
@@ -1814,39 +1668,16 @@ body[data-page="newsletter"] #newsletter-email {
     grid-column: 1;
   }
 
-  body[data-page="newsletter"] .nl-novella {
+  body[data-page="newsletter"] .nl-hero-grid > img[src$="stormbound-tidewarden.jpg"] {
     grid-column: 2;
     grid-row: 1 / span 2;
+    width: min(100%, 16.75rem);
+    justify-self: center;
+    align-self: center;
   }
 
   body[data-page="newsletter"] .nl-signup {
     grid-column: 1;
-  }
-
-  body[data-page="newsletter"] .nl-novella-card {
-    width: min(100%, 16.75rem);
-    padding: 1.25rem 0.95rem 1.15rem;
-  }
-
-  body[data-page="newsletter"] .nl-novella-kicker {
-    font-size: 0.64rem;
-    letter-spacing: 0.1em;
-  }
-
-  body[data-page="newsletter"] .nl-novella-title-main {
-    font-size: 1.88rem;
-  }
-
-  body[data-page="newsletter"] .nl-novella-title-join {
-    font-size: 0.7rem;
-  }
-
-  body[data-page="newsletter"] .nl-novella-author {
-    font-size: 0.86rem;
-  }
-
-  body[data-page="newsletter"] .nl-novella-heat {
-    font-size: 0.68rem;
   }
 
   body[data-page="newsletter"] .nl-blurb {
@@ -1956,156 +1787,20 @@ body[data-page="gift"] .gift-download-meta {
   line-height: 1.35;
 }
 
-body[data-page="gift"] .gift-novella {
-  margin: 0;
-  display: flex;
-  justify-content: center;
-}
-
-body[data-page="gift"] .gift-novella-card {
-  --nl-abyss: #050D1A;
-  --nl-sea: #1FA89A;
-  --nl-cyan: #2CE6E0;
-  --nl-pearl: #F0D9A8;
-  --nl-foam: #f2fafc;
-  --nl-mist: #b7e9ee;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  width: min(100%, 12.5rem);
+body[data-page="gift"] .gift-hero-grid > img[src$="stormbound-tidewarden.jpg"] {
+  display: block;
+  width: min(100%, 15.5rem);
+  max-width: 100%;
+  height: auto;
   aspect-ratio: 5 / 8;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.35rem;
-  padding: 0.95rem 0.7rem 0.85rem;
-  text-align: center;
-  color: var(--nl-foam);
-  background:
-    radial-gradient(90% 42% at 50% 108%, rgba(44, 230, 224, 0.42), transparent 58%),
-    radial-gradient(70% 36% at 50% 78%, rgba(31, 168, 154, 0.34), transparent 62%),
-    radial-gradient(80% 28% at 50% 0%, rgba(28, 46, 66, 0.95), transparent 70%),
-    linear-gradient(180deg, #0b131e 0%, #050D1A 38%, #071820 74%, #050D1A 100%);
+  object-fit: contain;
+  object-position: center;
+  margin: 0 auto;
+  background: #050D1A;
   border: 1px solid rgba(183, 233, 238, 0.28);
   box-shadow:
     0 16px 32px rgba(5, 13, 26, 0.58),
-    0 0 26px rgba(44, 230, 224, 0.2),
-    inset 0 0 0 1px rgba(44, 230, 224, 0.14);
-}
-
-body[data-page="gift"] .gift-novella-card::before,
-body[data-page="gift"] .gift-novella-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-
-body[data-page="gift"] .gift-novella-card::before {
-  background:
-    linear-gradient(180deg, rgba(5, 13, 26, 0.55) 0%, transparent 22%, transparent 68%, rgba(5, 13, 26, 0.62) 100%),
-    repeating-linear-gradient(180deg, transparent 0 11px, rgba(44, 230, 224, 0.035) 11px 12px);
-}
-
-body[data-page="gift"] .gift-novella-card::after {
-  inset: auto 12% 8% 12%;
-  height: 28%;
-  background:
-    radial-gradient(circle at 20% 70%, rgba(44, 230, 224, 0.55) 0 1px, transparent 2px),
-    radial-gradient(circle at 48% 40%, rgba(240, 217, 168, 0.45) 0 1.5px, transparent 3px),
-    radial-gradient(circle at 76% 62%, rgba(31, 168, 154, 0.7) 0 1px, transparent 2.5px),
-    radial-gradient(80% 70% at 50% 100%, rgba(44, 230, 224, 0.28), transparent 70%);
-  filter: blur(0.2px);
-}
-
-body[data-page="gift"] .gift-novella-kicker,
-body[data-page="gift"] .gift-novella-title,
-body[data-page="gift"] .gift-novella-author,
-body[data-page="gift"] .gift-novella-heat {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-}
-
-body[data-page="gift"] .gift-novella-kicker {
-  color: var(--nl-mist);
-  font-family: "Josefin Sans", var(--sans);
-  font-size: 0.52rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.35;
-  text-transform: uppercase;
-}
-
-body[data-page="gift"] .gift-novella-title {
-  display: flex;
-  flex-direction: column;
-  gap: 0.18rem;
-  margin-top: auto;
-  font-family: "Playfair Display SC", var(--serif);
-  line-height: 0.95;
-}
-
-body[data-page="gift"] .gift-novella-title-main {
-  display: block;
-  color: #f2fafc;
-  font-size: clamp(1.05rem, 4.6vw, 1.55rem);
-  font-weight: 900;
-  letter-spacing: 0.02em;
-  text-shadow: 0 2px 10px rgba(5, 13, 26, 0.85);
-}
-
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  body[data-page="gift"] .gift-novella-title-main {
-    background: linear-gradient(180deg, #f2fafc 0%, #b7e9ee 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-
-body[data-page="gift"] .gift-novella-title-join {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  color: var(--nl-pearl);
-  font-family: "Josefin Sans", var(--sans);
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
-
-body[data-page="gift"] .gift-novella-title-join::before,
-body[data-page="gift"] .gift-novella-title-join::after {
-  content: "";
-  width: 1.4rem;
-  height: 1px;
-  background: rgba(44, 230, 224, 0.6);
-}
-
-body[data-page="gift"] .gift-novella-author {
-  margin-top: auto;
-  color: var(--nl-foam);
-  font-family: "Josefin Sans", var(--sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-}
-
-body[data-page="gift"] .gift-novella-heat {
-  display: inline-block;
-  align-self: center;
-  padding: 0.22rem 0.45rem;
-  border: 1px solid rgba(240, 217, 168, 0.78);
-  color: var(--nl-pearl);
-  font-family: "Josefin Sans", var(--sans);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+    0 0 26px rgba(44, 230, 224, 0.2);
 }
 
 body[data-page="gift"] .gift-howto,
@@ -2206,18 +1901,8 @@ body[data-page="gift"] .gift-universe-links a:focus-visible {
     justify-items: stretch;
   }
 
-  body[data-page="gift"] .gift-novella-card {
-    width: min(100%, 12.25rem);
-    padding: 0.85rem 0.65rem 0.8rem;
-  }
-
-  body[data-page="gift"] .gift-novella-kicker {
-    font-size: 0.5rem;
-    letter-spacing: 0.07em;
-  }
-
-  body[data-page="gift"] .gift-novella-title-main {
-    font-size: 1.34rem;
+  body[data-page="gift"] .gift-hero-grid > img[src$="stormbound-tidewarden.jpg"] {
+    width: min(100%, 16rem);
   }
 
   body[data-page="gift"] .gift-hero h1 {
@@ -2243,30 +1928,9 @@ body[data-page="gift"] .gift-universe-links a:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  body[data-page="gift"] .gift-novella-card {
+  body[data-page="gift"] .gift-hero-grid > img[src$="stormbound-tidewarden.jpg"] {
     width: min(100%, 16.75rem);
-    padding: 1.25rem 0.95rem 1.15rem;
-  }
-
-  body[data-page="gift"] .gift-novella-kicker {
-    font-size: 0.64rem;
-    letter-spacing: 0.1em;
-  }
-
-  body[data-page="gift"] .gift-novella-title-main {
-    font-size: 1.88rem;
-  }
-
-  body[data-page="gift"] .gift-novella-title-join {
-    font-size: 0.7rem;
-  }
-
-  body[data-page="gift"] .gift-novella-author {
-    font-size: 0.86rem;
-  }
-
-  body[data-page="gift"] .gift-novella-heat {
-    font-size: 0.68rem;
+    justify-self: center;
   }
 
   body[data-page="gift"] .gift-card {
@@ -2304,12 +1968,12 @@ body[data-page="gift"] .gift-universe-links a:focus-visible {
   .newsletter,
   .newsletter .formkit-input,
   .newsletter .formkit-submit,
-  .nl-novella-card,
+  .nl-hero-grid > img[src$="stormbound-tidewarden.jpg"],
   .nl-universe,
   .nl-jump,
   .nl-blurb,
   .nl-tropes li,
-  .gift-novella-card,
+  .gift-hero-grid > img[src$="stormbound-tidewarden.jpg"],
   .gift-download,
   .gift-card,
   .gift-universe-links a {
