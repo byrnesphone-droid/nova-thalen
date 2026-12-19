@@ -881,6 +881,8 @@ function removeGenerated() {
     if (name === "newsletter") return;
     // Handwritten Videos showcase. A rebuild must not delete it.
     if (name === "videos") return;
+    // Unlisted subscriber download. Handwritten, so a rebuild must not delete or overwrite it.
+    if (name === "gift") return;
     const dir = path.join(root, name);
     const index = path.join(dir, "index.html");
     if (!fs.existsSync(index) || !fs.statSync(dir).isDirectory()) return;
@@ -995,8 +997,9 @@ function assertOfferWording(html, rel) {
   if (/>\s*Subscribe\s*</.test(html)) throw new Error("Old Subscribe button in " + rel);
 
   const newsletterPage = path.join("newsletter", "index.html");
+  const giftPage = path.join("gift", "stormbound-to-the-tidewarden", "index.html");
   const freeRe = new RegExp("\\b" + "fr" + "ee" + "\\b", "gi");
-  if (rel === newsletterPage) {
+  if (rel === newsletterPage || rel === giftPage) {
     if (!/Stormbound to the Tidewarden/.test(html)) throw new Error("Stormbound offer missing in " + rel);
     return;
   }
@@ -1038,8 +1041,11 @@ function assertSite() {
     assertNoNestedAnchors(html, rel);
     if (html.split(GOOGLE).length - 1 !== 1) throw new Error("Google tag count in " + rel);
     if (html.split(PINTEREST).length - 1 !== 1) throw new Error("Pinterest tag count in " + rel);
-    // "free" is allowed only inside the Stormbound to the Tidewarden newsletter novella offer.
+    // "free" is allowed only for the Stormbound to the Tidewarden newsletter offer and the unlisted subscriber gift page.
     assertOfferWording(html, rel);
+    if (rel !== path.join("gift", "stormbound-to-the-tidewarden", "index.html") && /(?:href|src)="[^"]*gift\/stormbound-to-the-tidewarden/.test(html)) {
+      throw new Error("Unlisted gift page linked in " + rel);
+    }
     const blocked = new RegExp(["Ja", "son"].join("") + "|" + ["Byr", "nes"].join(""), "i");
     if (blocked.test(html)) throw new Error("Forbidden name in " + rel);
     if (/£|\$\s?\d|\bprice\b/i.test(html)) throw new Error("Price string in " + rel);
@@ -1134,7 +1140,7 @@ function assertSite() {
   if (/<a class="book-card"/.test(homeHtml)) throw new Error("Home book cards still wrap the whole card in a link");
 
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
-  ["series.html?s=", "/tiktok", "/instagram", "/pinterest", "/youtube", "/share/"].forEach(function (banned) {
+  ["series.html?s=", "/tiktok", "/instagram", "/pinterest", "/youtube", "/share/", "/gift/"].forEach(function (banned) {
     if (sitemap.includes(banned)) throw new Error("Sitemap contains " + banned);
   });
   if (!sitemap.includes("<lastmod>")) throw new Error("Sitemap missing lastmod");
@@ -1157,6 +1163,24 @@ function assertSite() {
   if (!newsletterHtml.includes("ck.5.js")) throw new Error("Kit script missing on newsletter page");
   if (!newsletterHtml.includes('data-uid="7e925cb4a5"')) throw new Error("Kit form missing on newsletter page");
   if (!newsletterHtml.includes('data-sv-form="10325725"')) throw new Error("Kit form id missing on newsletter page");
+  const giftDir = path.join(root, "gift", "stormbound-to-the-tidewarden");
+  const giftPage = path.join(giftDir, "index.html");
+  if (!fs.existsSync(giftPage)) throw new Error("Unlisted subscriber gift page missing");
+  const giftHtml = fs.readFileSync(giftPage, "utf8");
+  if (giftHtml.includes(MARK)) throw new Error("Gift page must stay handwritten");
+  if (!giftHtml.includes(siteUrl() + "/gift/stormbound-to-the-tidewarden/")) throw new Error("Gift canonical missing");
+  if (!giftHtml.includes('<meta name="robots" content="noindex, nofollow">')) throw new Error("Gift page must stay noindex, nofollow");
+  if (!giftHtml.includes("<!-- NOVELLA_COVER_SLOT_START -->") || !giftHtml.includes("<!-- NOVELLA_COVER_SLOT_END -->")) {
+    throw new Error("Gift cover slot missing");
+  }
+  if (!giftHtml.includes('href="Stormbound_to_the_Tidewarden.epub" download')) throw new Error("Gift EPUB download missing");
+  if (!giftHtml.includes('href="Stormbound_to_the_Tidewarden_A5.pdf" download')) throw new Error("Gift PDF download missing");
+  if (!fs.existsSync(path.join(giftDir, "Stormbound_to_the_Tidewarden.epub"))) throw new Error("Gift EPUB file missing");
+  if (!fs.existsSync(path.join(giftDir, "Stormbound_to_the_Tidewarden_A5.pdf"))) throw new Error("Gift PDF file missing");
+  ["index.html", "about.html", path.join("newsletter", "index.html")].forEach(function (rel) {
+    const html = fs.readFileSync(path.join(root, rel), "utf8");
+    if (html.includes("gift/stormbound-to-the-tidewarden")) throw new Error("Unlisted gift page linked in " + rel);
+  });
   if (!videosHtml.includes("Stormbound to the Tidewarden")) throw new Error("Stormbound offer missing on videos page");
   if (!videosHtml.includes('data-sv-form="10325725"')) throw new Error("Kit form missing on videos page");
   if (!videosHtml.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing on videos page");
@@ -1179,7 +1203,7 @@ function assertSite() {
 
   const llms = fs.readFileSync(path.join(root, "llms.txt"), "utf8");
   if (!/^# Nova Thalen/m.test(llms)) throw new Error("llms.txt missing H1");
-  if (llms.includes("share/") || llms.includes("bound-to-the-exile-commander.pdf")) {
+  if (llms.includes("share/") || llms.includes("bound-to-the-exile-commander.pdf") || llms.includes("gift/")) {
     throw new Error("llms.txt mentions unlisted share material");
   }
   if (/kindle unlimited|\bKU\b/i.test(llms)) throw new Error("llms.txt uses forbidden Kindle wording");
@@ -1196,9 +1220,19 @@ function assertSite() {
 
   const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
   if (!robots.includes("Disallow: /share/")) throw new Error("robots.txt must disallow /share/");
+  if (!robots.includes("Disallow: /gift/")) throw new Error("robots.txt must disallow /gift/");
+  if (!robots.includes("Disallow: /nova-thalen/gift/")) throw new Error("robots.txt must disallow /nova-thalen/gift/");
   if (!robots.includes("Sitemap: https://novathalen.pages.dev/sitemap.xml")) throw new Error("robots.txt sitemap missing");
-  ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "PerplexityBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "Applebot-Extended", "GrokBot", "xAI-Grok"].forEach(function (agent) {
+  ["*", "GPTBot", "ChatGPT-User", "OAI-SearchBot", "PerplexityBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "Applebot-Extended", "GrokBot", "xAI-Grok"].forEach(function (agent) {
     if (!robots.includes("User-agent: " + agent)) throw new Error("robots.txt missing " + agent);
+    const block = robots.split("User-agent: " + agent)[1] || "";
+    const next = block.split("User-agent:")[0];
+    if (!next.includes("Disallow: /share/") || !next.includes("Disallow: /nova-thalen/share/")) {
+      throw new Error("robots.txt share disallow missing for " + agent);
+    }
+    if (!next.includes("Disallow: /gift/") || !next.includes("Disallow: /nova-thalen/gift/")) {
+      throw new Error("robots.txt gift disallow missing for " + agent);
+    }
   });
 }
 
