@@ -2,14 +2,9 @@
 (function () {
   "use strict";
 
-  var ALLOWED = {
-    uk: "https://www.amazon.co.uk/dp/{asin}",
-    us: "https://www.amazon.com/dp/{asin}"
-  };
-
   var AUTHOR = {
-    uk: "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C",
-    us: "https://www.amazon.com/stores/Nova-Thalen/author/B0G645351C"
+    uk: "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C?maas=maas_adg_C3FBB777977FA1781438AC08582E6F33_afap_abs&ref_=aa_maas&tag=maas",
+    us: "https://www.amazon.com/stores/Nova-Thalen/author/B0G645351C?maas=maas_adg_19099BBD6B39248608DC4DE913A08021_afap_abs&ref_=aa_maas&tag=maas"
   };
 
   var SOON = "Coming soon on Kindle";
@@ -60,20 +55,32 @@
     return Math.round(n);
   }
 
-  function shopHref(site, kind, asin) {
-    var templates = (site && site.link_templates) || {};
-    if (templates[kind] !== ALLOWED[kind]) return "";
+  function attributionShopPattern(kind, asin) {
+    if (kind === "uk") return new RegExp("^https://www\\.amazon\\.co\\.uk/dp/" + asin + "\\?maas=maas_adg_");
+    if (kind === "us") return new RegExp("^https://www\\.amazon\\.com/dp/" + asin + "\\?maas=maas_adg_");
+    return null;
+  }
+
+  function shopHref(book, kind) {
+    if (!book) return "";
+    var asin = book.asin;
     if (typeof asin !== "string" || !/^[A-Z0-9]{10}$/.test(asin)) return "";
-    return ALLOWED[kind].replace("{asin}", asin);
+    var href = kind === "uk" ? book.amazon_uk : kind === "us" ? book.amazon_us : "";
+    var pattern = attributionShopPattern(kind, asin);
+    if (typeof href !== "string" || !pattern || !pattern.test(href)) return "";
+    if (href.indexOf("maas=maas_adg_") === -1) return "";
+    return href;
   }
 
   function isLive(site, book) {
-    return !!(book && book.status === "live" && shopHref(site, "uk", book.asin) && shopHref(site, "us", book.asin));
+    return !!(book && book.status === "live" && shopHref(book, "uk") && shopHref(book, "us"));
   }
 
   function authorHref(site, kind) {
+    var page = (site && site.author_page) || {};
     var links = (site && site.author_links) || {};
-    if (links[kind] !== AUTHOR[kind]) return "";
+    var href = page[kind] || links[kind] || "";
+    if (href !== AUTHOR[kind]) return "";
     return AUTHOR[kind];
   }
 
@@ -317,7 +324,7 @@
   }
 
   function cardStoreButton(site, book, kind, label) {
-    var href = shopHref(site, kind, book.asin);
+    var href = shopHref(book, kind);
     return '<a class="book-card-store" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(storeAria(book, label)) + '">' + esc(label) + "</a>";
   }
 
@@ -392,8 +399,8 @@
     var badge = book && book.status === "launching" ? LAUNCH : SOON;
     var actions = live
       ? cta + '<div class="store-links">'
-        + storeLink(shopHref(site, "uk", book.asin), "Amazon UK", book)
-        + storeLink(shopHref(site, "us", book.asin), "Amazon US", book)
+        + storeLink(shopHref(book, "uk"), "Amazon UK", book)
+        + storeLink(shopHref(book, "us"), "Amazon US", book)
         + "</div>"
       : cta + '<div class="launch-note"><p class="soon-badge">' + esc(badge) + '</p>'
         + '<p class="card-links"><a class="text-link" href="#newsletter">Join the newsletter</a></p>'

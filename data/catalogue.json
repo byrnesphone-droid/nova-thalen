@@ -5,13 +5,13 @@
     "tagline": "Alien romance among distant stars.",
     "reading_line": "Every book can be read with Kindle+",
     "url": "https://novathalen.pages.dev",
-    "link_templates": {
-      "uk": "https://www.amazon.co.uk/dp/{asin}",
-      "us": "https://www.amazon.com/dp/{asin}"
-    },
     "author_links": {
-      "uk": "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C",
-      "us": "https://www.amazon.com/stores/Nova-Thalen/author/B0G645351C"
+      "uk": "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C?maas=maas_adg_C3FBB777977FA1781438AC08582E6F33_afap_abs&ref_=aa_maas&tag=maas",
+      "us": "https://www.amazon.com/stores/Nova-Thalen/author/B0G645351C?maas=maas_adg_19099BBD6B39248608DC4DE913A08021_afap_abs&ref_=aa_maas&tag=maas"
+    },
+    "author_page": {
+      "us": "https://www.amazon.com/stores/Nova-Thalen/author/B0G645351C?maas=maas_adg_19099BBD6B39248608DC4DE913A08021_afap_abs&ref_=aa_maas&tag=maas",
+      "uk": "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C?maas=maas_adg_C3FBB777977FA1781438AC08582E6F33_afap_abs&ref_=aa_maas&tag=maas"
     }
   },
   "series": [
@@ -45,7 +45,9 @@
           ],
           "cover": "covers/starlit-01.jpg",
           "cover_width": 600,
-          "cover_height": 900
+          "cover_height": 900,
+          "amazon_us": "https://www.amazon.com/dp/B0G4V97DR5?maas=maas_adg_7B2EB821DD107B05DE472B16589A74F7_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0G4V97DR5?maas=maas_adg_C43232953EB835AFA19A935DDCF8F4CA_afap_abs&ref_=aa_maas&tag=maas"
         },
         {
           "number": 2,
@@ -62,7 +64,9 @@
           ],
           "cover": "covers/starlit-02.jpg",
           "cover_width": 600,
-          "cover_height": 900
+          "cover_height": 900,
+          "amazon_us": "https://www.amazon.com/dp/B0G5LLJFM7?maas=maas_adg_72B98B0D5F95D7C966130790C346D6D4_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0G5LLJFM7?maas=maas_adg_AC9E0532DE65F58A946952770200C5F4_afap_abs&ref_=aa_maas&tag=maas"
         },
         {
           "number": 3,
@@ -79,7 +83,9 @@
           ],
           "cover": "covers/starlit-03.jpg",
           "cover_width": 600,
-          "cover_height": 900
+          "cover_height": 900,
+          "amazon_us": "https://www.amazon.com/dp/B0G6K477QR?maas=maas_adg_5520E73FA86F437E13814E638984AC75_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0G6K477QR?maas=maas_adg_C887CA81679BDE48A2D39F8B249F9775_afap_abs&ref_=aa_maas&tag=maas"
         },
         {
           "number": 4,
@@ -96,7 +102,9 @@
           ],
           "cover": "covers/starlit-04.jpg",
           "cover_width": 600,
-          "cover_height": 960
+          "cover_height": 960,
+          "amazon_us": "https://www.amazon.com/dp/B0GCNSFJFH?maas=maas_adg_15FAFF2E99A810E1BB03C5527AC93D4E_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0GCNSFJFH?maas=maas_adg_82136679B9A5F769C9856C90B7744564_afap_abs&ref_=aa_maas&tag=maas"
         },
         {
           "number": 5,
@@ -113,7 +121,9 @@
           ],
           "cover": "covers/starlit-05.jpg",
           "cover_width": 600,
-          "cover_height": 960
+          "cover_height": 960,
+          "amazon_us": "https://www.amazon.com/dp/B0GF1MP3MD?maas=maas_adg_B6CED7974B5C94C684905D7AC8E755AE_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0GF1MP3MD?maas=maas_adg_22EB91E4DC659C8C8E7FC0F25E3C5DA1_afap_abs&ref_=aa_maas&tag=maas"
         },
         {
           "number": 6,
@@ -130,7 +140,9 @@
           ],
           "cover": "covers/starlit-06.jpg",
           "cover_width": 600,
-          "cover_height": 960
+          "cover_height": 960,
+          "amazon_us": "https://www.amazon.com/dp/B0GFKWZ614?maas=maas_adg_99508B19B9AF1928C6C9B4AC2E5991B2_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0GFKWZ614?maas=maas_adg_8A2D7FBBDDB52292CD69CF6209B841C0_afap_abs&ref_=aa_maas&tag=maas"
         },
         {
           "number": 7,
@@ -147,7 +159,9 @@
           ],
           "cover": "covers/starlit-07.jpg",
           "cover_width": 600,
-          "cover_height": 960
+          "cover_height": 960,
+          "amazon_us": "https://www.amazon.com/dp/B0GJ4B8R9K?maas=maas_adg_9DD1E9F8CD9EDDCD0541ECDE4F4D0FD0_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0GJ4B8R9K?maas=maas_adg_315589D2F1F67402AAA629603FCCADF5_afap_abs&ref_=aa_maas&tag=maas"
         },
         {
           "number": 8,
@@ -164,7 +178,9 @@
           ],
           "cover": "covers/starlit-08.jpg",
           "cover_width": 600,
-          "cover_height": 960
+          "cover_height": 960,
+          "amazon_us": "https://www.amazon.com/dp/B0GL1YPSPH?maas=maas_adg_A3FA356267BDD5DCBA5C604E8B32D3FF_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0GL1YPSPH?maas=maas_adg_A99FEFA020DD93A8FE7C0496AD2DB32E_afap_abs&ref_=aa_maas&tag=maas"
         },
         {
           "number": 9,
@@ -181,7 +197,9 @@
           ],
           "cover": "covers/starlit-09.jpg",
           "cover_width": 600,
-          "cover_height": 960
+          "cover_height": 960,
+          "amazon_us": "https://www.amazon.com/dp/B0GN4RQGGN?maas=maas_adg_FB4F8C03E973812F0DCD0A1D0FFCE858_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0GN4RQGGN?maas=maas_adg_A612F126450EF37D2D9CBC1457441E83_afap_abs&ref_=aa_maas&tag=maas"
         }
       ],
       "series_overview": "Human women taken from Earth. Alien Guardians, princes, warlords and commanders who were never meant to love them. The Starlit Mates Universe is a complete nine-book alien romance saga, a universe all its own, where ruling Houses, war and ancient bond lore collide with forbidden desire, and every bond becomes a fight over who has the right to choose. High-heat alien romance with explicit, on-the-page love scenes for adult readers (18+), from first capture to final reckoning."
@@ -216,7 +234,9 @@
           ],
           "cover": "covers/exiled-01.jpg",
           "cover_width": 600,
-          "cover_height": 960
+          "cover_height": 960,
+          "amazon_us": "https://www.amazon.com/dp/B0HTXDCPRF?maas=maas_adg_7B36FC453BDD73B57C2D8D064A9EF2C8_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0HTXDCPRF?maas=maas_adg_A5D3C96D5CA4903D15A4109A50465D18_afap_abs&ref_=aa_maas&tag=maas"
         },
         {
           "number": 2,
@@ -233,7 +253,9 @@
           ],
           "cover": "covers/exiled-02.jpg",
           "cover_width": 600,
-          "cover_height": 960
+          "cover_height": 960,
+          "amazon_us": "https://www.amazon.com/dp/B0HTKDJTJX?maas=maas_adg_C519D04830FD7CC2B0814CEF1BAC7093_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0HTKDJTJX?maas=maas_adg_F44BAF478EC02689618F71EE05CCB3FD_afap_abs&ref_=aa_maas&tag=maas"
         },
         {
           "number": 3,
@@ -250,7 +272,9 @@
           ],
           "cover": "covers/exiled-03.jpg",
           "cover_width": 600,
-          "cover_height": 960
+          "cover_height": 960,
+          "amazon_us": "https://www.amazon.com/dp/B0HTQKQ9FP?maas=maas_adg_A18372D3C5BD92427AFC03377795DD26_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0HTQKQ9FP?maas=maas_adg_3B59623CAE3AE619D036A3C666225DCD_afap_abs&ref_=aa_maas&tag=maas"
         },
         {
           "number": 4,
@@ -267,7 +291,9 @@
           ],
           "cover": "covers/exiled-04.jpg",
           "cover_width": 600,
-          "cover_height": 960
+          "cover_height": 960,
+          "amazon_us": "https://www.amazon.com/dp/B0HVVLGG8N?maas=maas_adg_DB6B9899470A30C800BCCF429C8C1BF8_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0HVVLGG8N?maas=maas_adg_7039B970D922F3BFE6AEF95C6D968FB4_afap_abs&ref_=aa_maas&tag=maas"
         },
         {
           "number": 5,
@@ -284,7 +310,9 @@
           ],
           "cover": "covers/exiled-05.jpg",
           "cover_width": 600,
-          "cover_height": 960
+          "cover_height": 960,
+          "amazon_us": "https://www.amazon.com/dp/B0HVWC7BZP?maas=maas_adg_08F9ED1D733FF0ADF0351168DE443711_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0HVWC7BZP?maas=maas_adg_794F0D18E1135FEE137C7B9E969C7587_afap_abs&ref_=aa_maas&tag=maas"
         },
         {
           "number": 6,
@@ -301,7 +329,9 @@
           ],
           "cover": "covers/exiled-06.jpg",
           "cover_width": 600,
-          "cover_height": 960
+          "cover_height": 960,
+          "amazon_us": "https://www.amazon.com/dp/B0HTK9LZMY?maas=maas_adg_ADB09028C3A15B30AD768E3E2537D519_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0HTK9LZMY?maas=maas_adg_05FBE5D7B5771D5D4BC0C0EEDC977AEF_afap_abs&ref_=aa_maas&tag=maas"
         }
       ],
       "series_overview": "Exiled commanders, outcast warriors and stranded humans on a harsh, hostile world, with no fleet, no crown and no power left to lean on. The Exiled Bonds Universe is a complete six-book fated-mates alien romance saga, a universe all its own: a gold bond mark wakes on each heroine's wrist, every book follows a new couple to a guaranteed happy ending, and the couples cross paths as the story builds to a finale with no cliffhanger. High-heat alien romance with explicit, on-the-page love scenes for adult readers (18+)."
@@ -413,7 +443,7 @@
       "series_id": "starlit-mates-universe",
       "caption": "She pressed her palm to the wall, and the wall dissolved.",
       "book": "Claimed by The Alien Guardian",
-      "duration_seconds": 36.0,
+      "duration_seconds": 36,
       "width": 406,
       "height": 720
     },
@@ -424,7 +454,7 @@
       "series_id": "the-exiled-bonds",
       "caption": "The crash wasn't an accident.",
       "book": "Bound to the Exile Commander",
-      "duration_seconds": 12.0,
+      "duration_seconds": 12,
       "width": 406,
       "height": 720
     },
@@ -435,7 +465,7 @@
       "series_id": "the-exiled-bonds",
       "caption": "A hunting ground for those who land.",
       "book": "Bound to the Exile Commander",
-      "duration_seconds": 12.0,
+      "duration_seconds": 12,
       "width": 406,
       "height": 720
     }
