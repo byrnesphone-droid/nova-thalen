@@ -234,6 +234,15 @@ body[data-page="videos"] {
   color: var(--soft);
 }
 
+.newsletter-cta .formkit-form {
+  max-width: 44rem;
+}
+
+.newsletter-cta .offer-link a,
+.newsletter-cta .consent a {
+  color: var(--gold);
+}
+
 .newsletter-cta .cta-button {
   display: inline-flex;
   align-items: center;
