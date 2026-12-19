@@ -517,6 +517,9 @@ function nav(prefix, currentPath, currentPage) {
   return links.join("\n");
 }
 
+const STORMBOUND_COVER = "covers/stormbound-tidewarden.jpg";
+const STORMBOUND_ALT = "Stormbound to the Tidewarden by Nova Thalen, exclusive standalone alien romance novella cover";
+
 function kitForm() {
   return [
     "      <script src=\"https://f.convertkit.com/ckjs/ck.5.js\"></script>",
@@ -532,9 +535,14 @@ function kitForm() {
   ].join("\n");
 }
 
+function stormboundCover(prefix) {
+  return "<img class=\"newsletter-cover\" src=\"" + esc(prefix + STORMBOUND_COVER) + "\" width=\"800\" height=\"1280\" alt=\"" + esc(STORMBOUND_ALT) + "\" loading=\"lazy\" decoding=\"async\">";
+}
+
 function newsletter(prefix) {
   return [
     "    <aside class=\"newsletter newsletter-compact\" id=\"newsletter\" aria-labelledby=\"newsletter-heading\">",
+    "      " + stormboundCover(prefix),
     "      <h2 id=\"newsletter-heading\">Stormbound to the Tidewarden</h2>",
     "      <p>Claim <em>Stormbound to the Tidewarden</em>, Nova Thalen's free exclusive ~100-page high-heat, very spicy standalone alien romance novella. Completely independent of all three universes, never sold on Amazon, delivered straight to your inbox, 18+ with a guaranteed happy ending, plus release updates across Starlit Mates, The Exiled Bonds and The Nocturne Covenant.</p>",
     "      <p class=\"offer-link\"><a href=\"" + esc(prefix + "newsletter/") + "\">Read the full Stormbound to the Tidewarden offer</a></p>",
@@ -982,6 +990,26 @@ function newsletterBlocks(html) {
   return html.match(/<(?:aside|section)\b[^>]*(?:id="newsletter"|class="[^"]*newsletter[^"]*")[^>]*>[\s\S]*?<\/(?:aside|section)>/gi) || [];
 }
 
+function stormboundCoverSrc(rel) {
+  const depth = rel.split(/[\\/]/).length - 1;
+  return (depth > 0 ? "../".repeat(depth) : "") + STORMBOUND_COVER;
+}
+
+function assertSignupCover(html, rel) {
+  const newsletterPage = path.join("newsletter", "index.html");
+  const giftPage = path.join("gift", "stormbound-to-the-tidewarden", "index.html");
+  if (rel === newsletterPage || rel === giftPage) return;
+  const blocks = newsletterBlocks(html);
+  if (!blocks.length) return;
+  const src = stormboundCoverSrc(rel);
+  blocks.forEach(function (block) {
+    if (!block.includes('src="' + src + '"')) throw new Error("Stormbound cover missing from signup block in " + rel);
+    if (!block.includes('width="800"') || !block.includes('height="1280"')) throw new Error("Stormbound cover size missing in " + rel);
+    if (!block.includes(STORMBOUND_ALT)) throw new Error("Stormbound cover alt missing in " + rel);
+    if (!block.includes('loading="lazy"') || !block.includes('decoding="async"')) throw new Error("Stormbound cover loading attributes missing in " + rel);
+  });
+}
+
 function assertOfferWording(html, rel) {
   const banned = [
     /free to read/i,
@@ -1041,6 +1069,7 @@ function assertSite() {
     assertNoNestedAnchors(html, rel);
     if (html.split(GOOGLE).length - 1 !== 1) throw new Error("Google tag count in " + rel);
     if (html.split(PINTEREST).length - 1 !== 1) throw new Error("Pinterest tag count in " + rel);
+    assertSignupCover(html, rel);
     // "free" is allowed only for the Stormbound to the Tidewarden newsletter offer and the unlisted subscriber gift page.
     assertOfferWording(html, rel);
     if (rel !== path.join("gift", "stormbound-to-the-tidewarden", "index.html") && /(?:href|src)="[^"]*gift\/stormbound-to-the-tidewarden/.test(html)) {
@@ -1109,6 +1138,7 @@ function assertSite() {
       if (!html.includes("data-sv-form=\"10325725\"")) throw new Error("Kit form missing " + book.title);
       if (!html.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing " + book.title);
       if (!html.includes("Stormbound to the Tidewarden")) throw new Error("Stormbound offer missing " + book.title);
+      if (!html.includes("src=\"../../" + STORMBOUND_COVER + "\"")) throw new Error("Stormbound cover missing " + book.title);
       const blocks = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
       if (blocks.length < 1) throw new Error("JSON-LD missing " + book.title);
       if (!html.includes("\"@graph\"")) throw new Error("JSON-LD graph missing " + book.title);
@@ -1184,6 +1214,7 @@ function assertSite() {
   if (!videosHtml.includes("Stormbound to the Tidewarden")) throw new Error("Stormbound offer missing on videos page");
   if (!videosHtml.includes('data-sv-form="10325725"')) throw new Error("Kit form missing on videos page");
   if (!videosHtml.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing on videos page");
+  if (!videosHtml.includes('src="../' + STORMBOUND_COVER + '"')) throw new Error("Stormbound cover missing on videos page");
 
   const aboutHtml = fs.readFileSync(path.join(root, "about.html"), "utf8");
   if (!aboutHtml.includes(MARK)) throw new Error("About page must be generated");
@@ -1196,6 +1227,7 @@ function assertSite() {
   if (!aboutHtml.includes("FAQPage")) throw new Error("About FAQ JSON-LD missing");
   if (!aboutHtml.includes("data-sv-form=\"10325725\"")) throw new Error("Kit form missing on about page");
   if (!aboutHtml.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing on about page");
+  if (!aboutHtml.includes("src=\"" + STORMBOUND_COVER + "\"")) throw new Error("Stormbound cover missing on about page");
   ABOUT_FAQ.forEach(function (item) {
     if (!aboutHtml.includes(esc(item.q))) throw new Error("About FAQ question missing: " + item.q);
     if (!aboutHtml.includes(esc(item.a))) throw new Error("About FAQ answer missing: " + item.q);
@@ -1477,6 +1509,7 @@ function generate() {
     throw new Error("Author links in the catalogue do not match the site footer.");
   }
   if (!data.series.length) throw new Error("No series in the catalogue.");
+  if (!fs.existsSync(path.join(root, STORMBOUND_COVER))) throw new Error("Stormbound cover file missing");
   checkCopyLengths();
   const slugs = new Set();
   data.series.forEach(function (series) {

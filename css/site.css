@@ -1093,6 +1093,63 @@ a:hover {
   margin-top: 2.5rem;
 }
 
+.newsletter-cover {
+  display: block;
+  width: min(100%, 9.75rem);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 8;
+  object-fit: contain;
+  object-position: center;
+  margin: 0 auto 0.95rem;
+  background: #050d1a;
+  border: 1px solid rgba(232, 193, 90, 0.42);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.42),
+    0 0 18px rgba(44, 230, 224, 0.12);
+}
+
+.newsletter-compact .newsletter-cover {
+  width: min(100%, 8.5rem);
+}
+
+.newsletter:has(.newsletter-cover) {
+  display: grid;
+  gap: 0.2rem 1.15rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.newsletter:has(.newsletter-cover) > :not(.newsletter-cover) {
+  min-width: 0;
+}
+
+@media (min-width: 800px) {
+  .newsletter:has(.newsletter-cover) {
+    grid-template-columns: minmax(10.5rem, 13.25rem) minmax(0, 1fr);
+    column-gap: 1.6rem;
+    padding: 1.55rem 1.45rem 1.4rem;
+  }
+
+  .newsletter-compact:has(.newsletter-cover) {
+    grid-template-columns: minmax(8.75rem, 10.75rem) minmax(0, 1fr);
+    column-gap: 1.35rem;
+  }
+
+  .newsletter-cover,
+  .newsletter-compact .newsletter-cover {
+    grid-column: 1;
+    grid-row: 1 / span 8;
+    width: 100%;
+    margin: 0;
+    align-self: center;
+  }
+
+  .newsletter:has(.newsletter-cover) > :not(.newsletter-cover) {
+    grid-column: 2;
+  }
+}
+
 .newsletter .formkit-form {
   width: 100%;
   max-width: 44rem;
@@ -1966,6 +2023,7 @@ body[data-page="gift"] .gift-universe-links a:focus-visible {
   .nav-toggle,
   .status-label,
   .newsletter,
+  .newsletter-cover,
   .newsletter .formkit-input,
   .newsletter .formkit-submit,
   .nl-hero-grid > img[src$="stormbound-tidewarden.jpg"],
