@@ -2,55 +2,77 @@ User-agent: *
 Allow: /
 Disallow: /nova-thalen/share/
 Disallow: /share/
+Disallow: /nova-thalen/gift/
+Disallow: /gift/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /nova-thalen/share/
 Disallow: /share/
+Disallow: /nova-thalen/gift/
+Disallow: /gift/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /nova-thalen/share/
 Disallow: /share/
+Disallow: /nova-thalen/gift/
+Disallow: /gift/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /nova-thalen/share/
 Disallow: /share/
+Disallow: /nova-thalen/gift/
+Disallow: /gift/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /nova-thalen/share/
 Disallow: /share/
+Disallow: /nova-thalen/gift/
+Disallow: /gift/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /nova-thalen/share/
 Disallow: /share/
+Disallow: /nova-thalen/gift/
+Disallow: /gift/
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /nova-thalen/share/
 Disallow: /share/
+Disallow: /nova-thalen/gift/
+Disallow: /gift/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /nova-thalen/share/
 Disallow: /share/
+Disallow: /nova-thalen/gift/
+Disallow: /gift/
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /nova-thalen/share/
 Disallow: /share/
+Disallow: /nova-thalen/gift/
+Disallow: /gift/
 
 User-agent: GrokBot
 Allow: /
 Disallow: /nova-thalen/share/
 Disallow: /share/
+Disallow: /nova-thalen/gift/
+Disallow: /gift/
 
 User-agent: xAI-Grok
 Allow: /
 Disallow: /nova-thalen/share/
 Disallow: /share/
+Disallow: /nova-thalen/gift/
+Disallow: /gift/
 
 Sitemap: https://novathalen.pages.dev/sitemap.xml
