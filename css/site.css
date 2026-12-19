@@ -478,7 +478,19 @@ a:hover {
   padding: 0;
 }
 
+.book-grid > li {
+  display: flex;
+}
+
 .book-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  color: inherit;
+}
+
+.book-card-link {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -505,9 +517,51 @@ a:hover {
   -webkit-line-clamp: 4;
 }
 
-.book-card:hover .book-card-title,
-.book-card:focus-visible .book-card-title {
+.book-card-link:hover .book-card-title,
+.book-card-link:focus-visible .book-card-title {
   color: var(--gold);
+}
+
+.book-card-kindle {
+  margin: auto 0 0;
+  padding-top: 0.4rem;
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.book-card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.book-card-store {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 2.15rem;
+  padding: 0.28rem 0.12rem;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.book-card-store:hover,
+.book-card-store:focus-visible {
+  background: var(--gold);
+  color: var(--ink);
 }
 
 .text-link {
@@ -1816,6 +1870,7 @@ body[data-page="newsletter"] #newsletter-email {
   .cta-badge,
   .soon-badge,
   .store-link,
+  .book-card-store,
   .series-card,
   .placeholder,
   .nav-toggle,

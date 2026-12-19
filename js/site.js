@@ -309,6 +309,24 @@
       + "</div>";
   }
 
+  function storeAria(book, label) {
+    return "Read " + book.title + " on " + label + " (Kindle+)";
+  }
+
+  function cardStoreButton(site, book, kind, label) {
+    var href = shopHref(site, kind, book.asin);
+    return '<a class="book-card-store" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(storeAria(book, label)) + '">' + esc(label) + "</a>";
+  }
+
+  function cardStoreLinks(site, book) {
+    if (!isLive(site, book)) return "";
+    return '<p class="book-card-kindle">Read with Kindle+</p>'
+      + '<div class="book-card-actions">'
+      + cardStoreButton(site, book, "uk", "Amazon UK")
+      + cardStoreButton(site, book, "us", "Amazon US")
+      + "</div>";
+  }
+
   function bookCard(site, series, book, eager) {
     var src = assetSrc(book.cover);
     var live = isLive(site, book);
@@ -316,11 +334,14 @@
       ? '<img src="' + esc(src) + '" width="' + px(book.cover_width, 600) + '" height="' + px(book.cover_height, 960) + '" alt="' + esc(coverAlt(series, book)) + '"' + (eager ? "" : ' loading="lazy"') + ' decoding="async">'
       : placeholder(book, !live);
     var tagline = book.tagline ? '<span class="book-card-tagline">' + esc(book.tagline) + "</span>" : "";
-    return '<li><a class="book-card" href="' + esc(bookHref(book)) + '">'
+    return '<li><article class="book-card">'
+      + '<a class="book-card-link" href="' + esc(bookHref(book)) + '">'
       + visual
       + '<span class="book-card-title">' + esc(book.title) + "</span>"
       + tagline
-      + "</a></li>";
+      + "</a>"
+      + cardStoreLinks(site, book)
+      + "</article></li>";
   }
 
   function seriesCard(site, series, seriesIndex) {
@@ -353,8 +374,7 @@
   }
 
   function storeLink(href, label, book) {
-    var name = label + " for " + book.title + " (opens in a new tab)";
-    return '<a class="store-link" href="' + esc(href) + '" target="_blank" rel="noopener" aria-label="' + esc(name) + '">' + esc(label) + "</a>";
+    return '<a class="store-link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(storeAria(book, label)) + '">' + esc(label) + "</a>";
   }
 
   function renderBook(site, series, book) {

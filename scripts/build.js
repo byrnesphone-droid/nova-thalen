@@ -461,6 +461,15 @@ function coverImg(series, book, prefix, lazy) {
   return "<img src=\"" + esc(prefix + book.cover) + "\" width=\"" + Number(book.cover_width) + "\" height=\"" + Number(book.cover_height) + "\" alt=\"" + esc(coverAlt(series, book)) + "\"" + lazyAttr + " decoding=\"async\">";
 }
 
+function storeAria(book, label) {
+  return "Read " + book.title + " on " + label + " (Kindle+)";
+}
+
+function storeButton(book, kind, label, className) {
+  const href = shopHref(kind, book.asin);
+  return "<a class=\"" + className + "\" href=\"" + esc(href) + "\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"" + esc(storeAria(book, label)) + "\">" + esc(label) + "</a>";
+}
+
 function storeLinks(book) {
   if (!isLive(book)) {
     const badge = book && book.status === "launching" ? LAUNCH_BADGE : "Coming soon on Kindle";
@@ -475,12 +484,15 @@ function storeLinks(book) {
       "</div>"
     ].join("");
   }
-  function button(kind, label) {
-    const href = shopHref(kind, book.asin);
-    const name = label + " for " + book.title + " (opens in a new tab)";
-    return "<a class=\"store-link\" href=\"" + esc(href) + "\" target=\"_blank\" rel=\"noopener\" aria-label=\"" + esc(name) + "\">" + esc(label) + "</a>";
-  }
-  return "<div class=\"store-links\">" + button("uk", "Amazon UK") + button("us", "Amazon US") + "</div>";
+  return "<div class=\"store-links\">" + storeButton(book, "uk", "Amazon UK", "store-link") + storeButton(book, "us", "Amazon US", "store-link") + "</div>";
+}
+
+function cardStoreLinks(book) {
+  if (!isLive(book)) return "";
+  return [
+    "<p class=\"book-card-kindle\">Read with Kindle+</p>",
+    "<div class=\"book-card-actions\">" + storeButton(book, "uk", "Amazon UK", "book-card-store") + storeButton(book, "us", "Amazon US", "book-card-store") + "</div>"
+  ].join("\n              ");
 }
 
 function nav(prefix, currentPath, currentPage) {
@@ -801,13 +813,17 @@ function homeCard(series, state) {
     if (eager) state.eagerLeft -= 1;
     const href = "books/" + slugify(book.title) + "/";
     const tagline = book.tagline ? "<span class=\"book-card-tagline\">" + esc(book.tagline) + "</span>" : "";
+    const stores = cardStoreLinks(book);
     return [
       "          <li>",
-      "            <a class=\"book-card\" href=\"" + esc(href) + "\">",
-      "              " + coverImg(series, book, "", !eager),
-      "              <span class=\"book-card-title\">" + esc(book.title) + "</span>",
-      "              " + tagline,
-      "            </a>",
+      "            <article class=\"book-card\">",
+      "              <a class=\"book-card-link\" href=\"" + esc(href) + "\">",
+      "                " + coverImg(series, book, "", !eager),
+      "                <span class=\"book-card-title\">" + esc(book.title) + "</span>",
+      "                " + tagline,
+      "              </a>",
+      stores ? "              " + stores : "",
+      "            </article>",
       "          </li>"
     ].filter(function (line) { return line.trim() !== ""; }).join("\n");
   }).join("\n");
@@ -989,11 +1005,26 @@ function assertOfferWording(html, rel) {
   if (freeRe.test(scan)) throw new Error("Unexpected offer wording in " + rel);
 }
 
+function assertNoNestedAnchors(html, rel) {
+  const tags = html.match(/<\/?a\b[^>]*>/gi) || [];
+  let depth = 0;
+  tags.forEach(function (tag) {
+    if (/^<\/a/i.test(tag)) {
+      depth = Math.max(0, depth - 1);
+      return;
+    }
+    if (/\/>$/.test(tag)) return;
+    if (depth > 0) throw new Error("Nested anchor in " + rel);
+    depth += 1;
+  });
+}
+
 function assertSite() {
   const files = walkHtml(root, []);
   files.forEach(function (file) {
     const html = fs.readFileSync(file, "utf8");
     const rel = path.relative(root, file);
+    assertNoNestedAnchors(html, rel);
     if (html.split(GOOGLE).length - 1 !== 1) throw new Error("Google tag count in " + rel);
     if (html.split(PINTEREST).length - 1 !== 1) throw new Error("Pinterest tag count in " + rel);
     // "free" is allowed only inside the Stormbound to the Tidewarden newsletter novella offer.
@@ -1040,6 +1071,7 @@ function assertSite() {
       ["uk", "us"].forEach(function (kind) {
         const href = shopHref(kind, book.asin);
         if (href && !html.includes(href)) throw new Error("Shop link missing " + book.title);
+        if (href && !seriesHtml.includes(href)) throw new Error("Series shop link missing " + book.title);
       });
       if (!html.includes("data-sv-form=\"10325725\"")) throw new Error("Kit form missing " + book.title);
       if (!html.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing " + book.title);
@@ -1056,6 +1088,23 @@ function assertSite() {
     });
   });
   if (bookFiles.length !== 18) throw new Error("Expected 18 book pages, found " + bookFiles.length);
+
+  const homeHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  data.series.forEach(function (series) {
+    booksInOrder(series).forEach(function (book) {
+      if (!isLive(book)) return;
+      const slug = slugify(book.title);
+      if (!homeHtml.includes("href=\"books/" + slug + "/\"")) throw new Error("Home book page link missing " + book.title);
+      ["uk", "us"].forEach(function (kind) {
+        const href = shopHref(kind, book.asin);
+        const label = kind === "uk" ? "Amazon UK" : "Amazon US";
+        const aria = "Read " + book.title + " on " + label + " (Kindle+)";
+        if (!homeHtml.includes(href)) throw new Error("Home Amazon link missing " + book.title + " " + kind);
+        if (!homeHtml.includes(aria) && !homeHtml.includes(esc(aria))) throw new Error("Home Amazon aria-label missing " + book.title + " " + kind);
+      });
+    });
+  });
+  if (/<a class="book-card"/.test(homeHtml)) throw new Error("Home book cards still wrap the whole card in a link");
 
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
   ["series.html?s=", "/tiktok", "/instagram", "/pinterest", "/youtube", "/share/"].forEach(function (banned) {
