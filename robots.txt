@@ -3,4 +3,54 @@ Allow: /
 Disallow: /nova-thalen/share/
 Disallow: /share/
 
+User-agent: GPTBot
+Allow: /
+Disallow: /nova-thalen/share/
+Disallow: /share/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /nova-thalen/share/
+Disallow: /share/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /nova-thalen/share/
+Disallow: /share/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /nova-thalen/share/
+Disallow: /share/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /nova-thalen/share/
+Disallow: /share/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /nova-thalen/share/
+Disallow: /share/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /nova-thalen/share/
+Disallow: /share/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /nova-thalen/share/
+Disallow: /share/
+
+User-agent: GrokBot
+Allow: /
+Disallow: /nova-thalen/share/
+Disallow: /share/
+
+User-agent: xAI-Grok
+Allow: /
+Disallow: /nova-thalen/share/
+Disallow: /share/
+
 Sitemap: https://novathalen.pages.dev/sitemap.xml

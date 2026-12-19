@@ -11,6 +11,7 @@
   <meta name="theme-color" content="#050D1A">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://novathalen.pages.dev/newsletter/">
+  <link rel="describedby" href="../llms.txt">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nova Thalen">
   <meta property="og:locale" content="en_GB">
@@ -31,20 +32,102 @@
   <link rel="stylesheet" href="../css/site.css">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Nova Thalen",
-  "url": "https://novathalen.pages.dev/",
-  "jobTitle": "Author",
-  "description": "Nova Thalen writes alien romance. Every book can be read with Kindle+.",
-  "sameAs": [
-    "https://www.youtube.com/@NovaThalenAuthor",
-    "https://www.instagram.com/novathalenauthor/",
-    "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C",
-    "https://www.amazon.com/stores/Nova-Thalen/author/B0G645351C"
-  ]
-}
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://novathalen.pages.dev/#author",
+        "name": "Nova Thalen",
+        "url": "https://novathalen.pages.dev/",
+        "jobTitle": "Author",
+        "description": "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Every published book can be read with Kindle+.",
+        "sameAs": [
+          "https://www.youtube.com/@NovaThalenAuthor",
+          "https://www.instagram.com/novathalenauthor/",
+          "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C",
+          "https://www.amazon.com/stores/Nova-Thalen/author/B0G645351C"
+        ],
+        "knowsAbout": [
+          "alien romance",
+          "sci-fi romance",
+          "fated mates romance",
+          "dark gothic alien romance"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://novathalen.pages.dev/#website",
+        "name": "Nova Thalen",
+        "url": "https://novathalen.pages.dev/",
+        "inLanguage": "en-GB",
+        "description": "Nova Thalen writes high-heat, very spicy alien romance for readers 18+. Complete series, fated mates, HEA endings. Read with Kindle+.",
+        "publisher": {
+          "@id": "https://novathalen.pages.dev/#author"
+        },
+        "author": {
+          "@id": "https://novathalen.pages.dev/#author"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://novathalen.pages.dev/newsletter/#webpage",
+        "url": "https://novathalen.pages.dev/newsletter/",
+        "name": "Stormbound to the Tidewarden · Exclusive spicy novella · Nova Thalen",
+        "description": "Claim Stormbound to the Tidewarden, Nova Thalen's exclusive standalone spicy alien romance novella. About 100 pages, never sold on Amazon, sent to newsletter subscribers. 18+.",
+        "isPartOf": {
+          "@id": "https://novathalen.pages.dev/#website"
+        },
+        "about": {
+          "@id": "https://novathalen.pages.dev/newsletter/#novella"
+        },
+        "inLanguage": "en-GB",
+        "breadcrumb": {
+          "@id": "https://novathalen.pages.dev/newsletter/#breadcrumb"
+        }
+      },
+      {
+        "@type": "Book",
+        "@id": "https://novathalen.pages.dev/newsletter/#novella",
+        "name": "Stormbound to the Tidewarden",
+        "author": {
+          "@id": "https://novathalen.pages.dev/#author"
+        },
+        "bookFormat": "https://schema.org/EBook",
+        "inLanguage": "en-GB",
+        "genre": [
+          "Alien romance",
+          "Science fiction romance",
+          "Romance"
+        ],
+        "description": "Stormbound to the Tidewarden is Nova Thalen's exclusive standalone newsletter novella: a high-heat, very spicy alien romance of about 100 pages for readers 18+, independent of all three universes, never sold on Amazon, with a guaranteed happy ending.",
+        "audience": {
+          "@type": "PeopleAudience",
+          "suggestedMinAge": 18,
+          "audienceType": "Adult readers (18+)"
+        },
+        "url": "https://novathalen.pages.dev/newsletter/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://novathalen.pages.dev/newsletter/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Nova Thalen",
+            "item": "https://novathalen.pages.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Newsletter",
+            "item": "https://novathalen.pages.dev/newsletter/"
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body data-page="newsletter" data-base="../">

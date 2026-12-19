@@ -561,6 +561,126 @@ a:hover {
   padding-bottom: 1rem;
 }
 
+.about-page {
+  padding: 1.75rem 0 1.5rem;
+}
+
+.about-hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 5.2vw, 3.15rem);
+}
+
+.about-hero .lede,
+.about-section > p {
+  max-width: 46rem;
+}
+
+.about-section {
+  margin: 0 0 2rem;
+}
+
+.about-section h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+}
+
+.trope-grid {
+  display: grid;
+  gap: 0.85rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.trope-card {
+  min-width: 0;
+  padding: 1rem 1rem 0.9rem;
+  border: 1px solid rgba(232, 193, 90, 0.38);
+  background:
+    radial-gradient(80% 70% at 100% 0%, rgba(232, 193, 90, 0.12), transparent 52%),
+    rgba(16, 10, 24, 0.9);
+}
+
+.trope-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.trope-card p {
+  margin: 0;
+  color: var(--soft);
+}
+
+.universe-card {
+  --u-accent: var(--gold);
+  margin: 0 0 1rem;
+  padding: 1.15rem 1.05rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--u-accent) 62%, transparent);
+  border-top: 4px solid var(--u-accent);
+  border-left: 6px solid var(--u-accent);
+  background:
+    linear-gradient(115deg, color-mix(in srgb, var(--u-accent) 24%, #100a18), #100a18 22rem),
+    #100a18;
+}
+
+.universe-starlit { --u-accent: #7BA3FF; }
+.universe-exiled { --u-accent: #E08A4A; }
+.universe-nocturne { --u-accent: #e7a8b0; }
+
+.universe-card .universe-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--u-accent);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+}
+
+.universe-card h3 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+}
+
+.universe-card p {
+  color: var(--soft);
+}
+
+.universe-card img {
+  display: block;
+  width: min(100%, 9.5rem);
+  height: auto;
+  margin: 0.35rem 0 0.75rem;
+  background: #140c0a;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+
+.about-faq .faq-item {
+  margin: 0 0 0.9rem;
+  padding: 0.95rem 1rem 0.85rem;
+  border: 1px solid rgba(232, 193, 90, 0.28);
+  background: rgba(16, 10, 24, 0.82);
+}
+
+.about-faq h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.08rem;
+}
+
+.about-faq p {
+  margin: 0;
+  color: var(--soft);
+}
+
+.book-cite {
+  color: var(--soft);
+}
+
+@media (min-width: 800px) {
+  .trope-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .back {
   margin-bottom: 0.8rem;
 }

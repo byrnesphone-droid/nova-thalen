@@ -46,20 +46,77 @@
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Nova Thalen",
-  "url": "https://novathalen.pages.dev/",
-  "jobTitle": "Author",
-  "description": "Nova Thalen writes alien romance. Every book can be read with Kindle+.",
-  "sameAs": [
-    "https://www.youtube.com/@NovaThalenAuthor",
-    "https://www.instagram.com/novathalenauthor/",
-    "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C",
-    "https://www.amazon.com/stores/Nova-Thalen/author/B0G645351C"
-  ]
-}
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://novathalen.pages.dev/#author",
+        "name": "Nova Thalen",
+        "url": "https://novathalen.pages.dev/",
+        "jobTitle": "Author",
+        "description": "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Every published book can be read with Kindle+.",
+        "sameAs": [
+          "https://www.youtube.com/@NovaThalenAuthor",
+          "https://www.instagram.com/novathalenauthor/",
+          "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C",
+          "https://www.amazon.com/stores/Nova-Thalen/author/B0G645351C"
+        ],
+        "knowsAbout": [
+          "alien romance",
+          "sci-fi romance",
+          "fated mates romance",
+          "dark gothic alien romance"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://novathalen.pages.dev/#website",
+        "name": "Nova Thalen",
+        "url": "https://novathalen.pages.dev/",
+        "inLanguage": "en-GB",
+        "description": "Nova Thalen writes high-heat, very spicy alien romance for readers 18+. Complete series, fated mates, HEA endings. Read with Kindle+.",
+        "publisher": {
+          "@id": "https://novathalen.pages.dev/#author"
+        },
+        "author": {
+          "@id": "https://novathalen.pages.dev/#author"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://novathalen.pages.dev/series.html#webpage",
+        "url": "https://novathalen.pages.dev/series.html",
+        "name": "Series · Nova Thalen",
+        "description": "A Nova Thalen series in reading order. Every book can be read with Kindle+.",
+        "isPartOf": {
+          "@id": "https://novathalen.pages.dev/#website"
+        },
+        "about": {
+          "@id": "https://novathalen.pages.dev/#author"
+        },
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://novathalen.pages.dev/series.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Nova Thalen",
+            "item": "https://novathalen.pages.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Series",
+            "item": "https://novathalen.pages.dev/series.html"
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body data-page="series">
