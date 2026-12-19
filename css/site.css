@@ -878,13 +878,26 @@ a:hover {
   font-size: clamp(1.5rem, 3vw, 2rem);
 }
 
+.newsletter > p {
+  max-width: 42rem;
+}
+
+.newsletter .offer-link {
+  margin: 0.15rem 0 0.85rem;
+}
+
+.newsletter .offer-link a {
+  color: var(--gold);
+  font-weight: 700;
+}
+
 .newsletter-compact {
   margin-top: 2.5rem;
 }
 
 .newsletter .formkit-form {
   width: 100%;
-  max-width: 36rem;
+  max-width: 44rem;
   min-width: 0 !important;
   margin: 0.35rem 0 0.75rem;
 }
@@ -944,16 +957,31 @@ a:hover {
 }
 
 .newsletter .formkit-submit {
-  flex: 1 1 8.5rem;
-  min-height: 44px;
-  padding: 0.55rem 1.1rem;
+  flex: 1 1 16.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1rem;
   border: 1px solid var(--gold);
   background: var(--gold);
   color: var(--ink);
   font: inherit;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
   cursor: pointer;
+}
+
+@media (max-width: 639px) {
+  .newsletter .formkit-fields {
+    flex-direction: column;
+  }
+
+  .newsletter .formkit-field,
+  .newsletter .formkit-submit {
+    flex: 1 1 auto;
+    width: 100%;
+  }
 }
 
 .newsletter .formkit-submit:hover,

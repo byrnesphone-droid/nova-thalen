@@ -23,20 +23,20 @@ const SHOP = {
 
 const COPY = {
   homeTitle: "Nova Thalen · Complete alien romance series",
-  homeDescription: "Complete alien romance and sci-fi romance series by Nova Thalen. Fated mates on Kindle Unlimited: Starlit Mates and The Exiled Bonds. Read with Kindle+.",
-  homeIntro: "Nova Thalen writes alien romance and sci-fi romance series on Kindle Unlimited. Both sagas are complete: fated mates, guardians and exiles, in reading order, and every book is high heat for readers 18+.",
+  homeDescription: "Complete alien romance and sci-fi romance series by Nova Thalen. Fated mates on Kindle+: Starlit Mates and The Exiled Bonds. Read with Kindle+.",
+  homeIntro: "Nova Thalen writes alien romance and sci-fi romance series on Kindle+. Both sagas are complete: fated mates, guardians and exiles, in reading order, and every book is high heat for readers 18+.",
   aboutTitle: "About Nova Thalen · Alien romance series",
-  aboutDescription: "Nova Thalen writes complete alien romance and sci-fi romance series. Fated mates on Kindle Unlimited: Starlit Mates and The Exiled Bonds. Read with Kindle+.",
+  aboutDescription: "Nova Thalen writes complete alien romance and sci-fi romance series. Fated mates on Kindle+: Starlit Mates and The Exiled Bonds. Read with Kindle+.",
   series: {
     "starlit-mates-universe": {
       title: "Starlit Mates Universe · Complete alien romance series · Nova Thalen",
       description: "A complete nine-book alien romance series. Fated mates and sci-fi romance, from first capture to the final reckoning. Read with Kindle+.",
-      intro: "A complete alien romance series of nine books on Kindle Unlimited. It is sci-fi romance built on fated mates, best read from Book 1 through to the final reckoning."
+      intro: "A complete alien romance series of nine books on Kindle+. It is sci-fi romance built on fated mates, best read from Book 1 through to the final reckoning."
     },
     "the-exiled-bonds": {
       title: "The Exiled Bonds Universe · Fated mates alien romance · Nova Thalen",
       description: "A complete six-book fated-mates alien romance. Sci-fi romance on a hostile world, each couple to a happy ending. Read with Kindle+.",
-      intro: "A complete fated-mates alien romance, six books of sci-fi romance on a hostile world. Read them on Kindle Unlimited. Every couple reaches a happy ending, and the series closes with no cliffhanger."
+      intro: "A complete fated-mates alien romance, six books of sci-fi romance on a hostile world. Read them on Kindle+. Every couple reaches a happy ending, and the series closes with no cliffhanger."
     }
   }
 };
@@ -228,22 +228,29 @@ function nav(prefix, currentPath) {
   return links.join("\n");
 }
 
-function newsletter(prefix) {
+function kitForm() {
   return [
-    "    <aside class=\"newsletter newsletter-compact\" id=\"newsletter\" aria-labelledby=\"newsletter-heading\">",
-    "      <h2 id=\"newsletter-heading\">Release alerts</h2>",
-    "      <p>New Nova Thalen books and occasional reader news, by email.</p>",
     "      <script src=\"https://f.convertkit.com/ckjs/ck.5.js\"></script>",
     "      <form action=\"https://app.kit.com/forms/10325725/subscriptions\" class=\"seva-form formkit-form\" method=\"post\" data-sv-form=\"10325725\" data-uid=\"7e925cb4a5\" data-format=\"inline\" data-version=\"5\" min-width=\"400 500 600 700 800\">",
     "        <div data-style=\"clean\">",
     "          <ul class=\"formkit-alert formkit-alert-error\" data-element=\"errors\" data-group=\"alert\"></ul>",
     "          <div data-element=\"fields\" data-stacked=\"false\" class=\"seva-fields formkit-fields\">",
     "            <div class=\"formkit-field\"><input class=\"formkit-input\" name=\"email_address\" aria-label=\"Email Address\" placeholder=\"Email Address\" required type=\"email\"></div>",
-    "            <button data-element=\"submit\" class=\"formkit-submit\"><span>Subscribe</span></button>",
+    "            <button data-element=\"submit\" class=\"formkit-submit\"><span>Send Me the Free Spicy Novella</span></button>",
     "          </div>",
     "        </div>",
-    "      </form>",
-    "      <p class=\"consent\">Select Subscribe to agree that Kit may process your email address so Nova Thalen can send release alerts and reader news. Your address is never sold. You can unsubscribe any time with one click. Read the <a href=\"" + esc(prefix + "privacy.html") + "\">privacy page</a>.</p>",
+    "      </form>"
+  ].join("\n");
+}
+
+function newsletter(prefix) {
+  return [
+    "    <aside class=\"newsletter newsletter-compact\" id=\"newsletter\" aria-labelledby=\"newsletter-heading\">",
+    "      <h2 id=\"newsletter-heading\">Stormbound to the Tidewarden</h2>",
+    "      <p>Claim <em>Stormbound to the Tidewarden</em>, Nova Thalen's free exclusive ~100-page high-heat, very spicy standalone alien romance novella. Completely independent of all three universes, never sold on Amazon, delivered straight to your inbox, 18+ with a guaranteed happy ending, plus release updates across Starlit Mates, The Exiled Bonds and The Nocturne Covenant.</p>",
+    "      <p class=\"offer-link\"><a href=\"" + esc(prefix + "newsletter/") + "\">Read the full Stormbound to the Tidewarden offer</a></p>",
+    kitForm(),
+    "      <p class=\"consent\">Your address is never sold, and you can unsubscribe any time with one click. Read the <a href=\"" + esc(prefix + "privacy.html") + "\">privacy page</a>.</p>",
     "    </aside>"
   ].join("\n");
 }
@@ -261,7 +268,7 @@ function footer(prefix) {
     "        <li><a href=\"" + esc(AUTHOR.uk) + "\" target=\"_blank\" rel=\"noopener\">Amazon UK</a></li>",
     "        <li><a href=\"" + esc(AUTHOR.us) + "\" target=\"_blank\" rel=\"noopener\">Amazon US</a></li>",
     "      </ul>",
-    "      <p class=\"footer-meta\"><a href=\"#newsletter\">Release alerts</a> · <a href=\"" + esc(prefix + "privacy.html") + "\">Privacy</a></p>",
+    "      <p class=\"footer-meta\"><a href=\"#newsletter\">Newsletter</a> · <a href=\"" + esc(prefix + "privacy.html") + "\">Privacy</a></p>",
     "    </div>",
     "  </footer>"
   ].join("\n");
@@ -596,6 +603,46 @@ function ensureGoogleTag() {
   });
 }
 
+function newsletterBlocks(html) {
+  return html.match(/<(?:aside|section)\b[^>]*(?:id="newsletter"|class="[^"]*newsletter[^"]*")[^>]*>[\s\S]*?<\/(?:aside|section)>/gi) || [];
+}
+
+function assertOfferWording(html, rel) {
+  const banned = [
+    /free to read/i,
+    /read free/i,
+    /free on kindle/i,
+    /free with kindle/i,
+    /kindle unlimited/i,
+    /\bKU\b/
+  ];
+  banned.forEach(function (pattern) {
+    if (pattern.test(html)) throw new Error("Forbidden Kindle+ or pricing wording in " + rel);
+  });
+  if (/>\s*Subscribe\s*</.test(html)) throw new Error("Old Subscribe button in " + rel);
+
+  const newsletterPage = path.join("newsletter", "index.html");
+  const freeRe = new RegExp("\\b" + "fr" + "ee" + "\\b", "gi");
+  if (rel === newsletterPage) {
+    if (!/Stormbound to the Tidewarden/.test(html)) throw new Error("Stormbound offer missing in " + rel);
+    return;
+  }
+
+  const blocks = newsletterBlocks(html);
+  blocks.forEach(function (block) {
+    if (freeRe.test(block) && !/Stormbound to the Tidewarden/.test(block)) {
+      throw new Error("Free wording outside the Stormbound offer in " + rel);
+    }
+    freeRe.lastIndex = 0;
+  });
+
+  let scan = html;
+  blocks.forEach(function (block) {
+    scan = scan.split(block).join("");
+  });
+  if (freeRe.test(scan)) throw new Error("Unexpected offer wording in " + rel);
+}
+
 function assertSite() {
   const files = walkHtml(root, []);
   files.forEach(function (file) {
@@ -603,9 +650,8 @@ function assertSite() {
     const rel = path.relative(root, file);
     if (html.split(GOOGLE).length - 1 !== 1) throw new Error("Google tag count in " + rel);
     if (html.split(PINTEREST).length - 1 !== 1) throw new Error("Pinterest tag count in " + rel);
-    // The handwritten newsletter page and the Videos showcase CTA may call the exclusive novella free.
-    const offerPages = [path.join("newsletter", "index.html"), path.join("videos", "index.html")];
-    if (!offerPages.includes(rel) && new RegExp("\\b" + "fr" + "ee" + "\\b", "i").test(html)) throw new Error("Unexpected offer wording in " + rel);
+    // "free" is allowed only inside the Stormbound to the Tidewarden newsletter novella offer.
+    assertOfferWording(html, rel);
     const blocked = new RegExp(["Ja", "son"].join("") + "|" + ["Byr", "nes"].join(""), "i");
     if (blocked.test(html)) throw new Error("Forbidden name in " + rel);
     if (/£|\$\s?\d|\bprice\b/i.test(html)) throw new Error("Price string in " + rel);
@@ -644,6 +690,8 @@ function assertSite() {
         if (href && !html.includes(href)) throw new Error("Shop link missing " + book.title);
       });
       if (!html.includes("data-sv-form=\"10325725\"")) throw new Error("Kit form missing " + book.title);
+      if (!html.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing " + book.title);
+      if (!html.includes("Stormbound to the Tidewarden")) throw new Error("Stormbound offer missing " + book.title);
       const blocks = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
       if (blocks.length < 2) throw new Error("JSON-LD missing " + book.title);
       blocks.forEach(function (block) {
@@ -675,6 +723,9 @@ function assertSite() {
   if (!newsletterHtml.includes("ck.5.js")) throw new Error("Kit script missing on newsletter page");
   if (!newsletterHtml.includes('data-uid="7e925cb4a5"')) throw new Error("Kit form missing on newsletter page");
   if (!newsletterHtml.includes('data-sv-form="10325725"')) throw new Error("Kit form id missing on newsletter page");
+  if (!videosHtml.includes("Stormbound to the Tidewarden")) throw new Error("Stormbound offer missing on videos page");
+  if (!videosHtml.includes('data-sv-form="10325725"')) throw new Error("Kit form missing on videos page");
+  if (!videosHtml.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing on videos page");
 }
 
 function checkCopyLengths() {
