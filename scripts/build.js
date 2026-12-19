@@ -601,7 +601,8 @@ function assertSite() {
     const rel = path.relative(root, file);
     if (html.split(GOOGLE).length - 1 !== 1) throw new Error("Google tag count in " + rel);
     if (html.split(PINTEREST).length - 1 !== 1) throw new Error("Pinterest tag count in " + rel);
-    if (new RegExp("\\b" + "fr" + "ee" + "\\b", "i").test(html)) throw new Error("Unexpected offer wording in " + rel);
+    // The handwritten newsletter page offers a free standalone novella. Other pages still ban that wording.
+    if (rel !== path.join("newsletter", "index.html") && new RegExp("\\b" + "fr" + "ee" + "\\b", "i").test(html)) throw new Error("Unexpected offer wording in " + rel);
     const blocked = new RegExp(["Ja", "son"].join("") + "|" + ["Byr", "nes"].join(""), "i");
     if (blocked.test(html)) throw new Error("Forbidden name in " + rel);
     if (/£|\$\s?\d|\bprice\b/i.test(html)) throw new Error("Price string in " + rel);
