@@ -290,7 +290,10 @@
       var current = (page === "series" && slug === series.id)
         || seriesKey === series.id
         || (folder && pathName.indexOf("/" + folder + "/") !== -1);
-      return '<a href="' + esc(seriesHref(series)) + '"' + (current ? ' aria-current="page"' : "") + ">" + esc(series.name) + "</a>";
+      var label = series.name;
+      if (folder === "starlit-mates") label = "Starlit Mates";
+      else if (folder === "exiled-bonds") label = "The Exiled Bonds";
+      return '<a href="' + esc(seriesHref(series)) + '"' + (current ? ' aria-current="page"' : "") + ">" + esc(label) + "</a>";
     }).join("");
     html += '<a href="' + esc(rootRel("videos/")) + '"' + (page === "videos" ? ' aria-current="page"' : "") + ">Videos</a>";
     html += '<a href="' + esc(rootRel("about.html")) + '"' + (page === "about" ? ' aria-current="page"' : "") + ">About</a>";
