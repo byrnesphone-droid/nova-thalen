@@ -1287,6 +1287,7 @@ function newsletterLd() {
       genre: ["Alien romance", "Science fiction romance", "Romance"],
       description: "Stormbound to the Tidewarden is Nova Thalen's exclusive standalone newsletter novella: a high-heat, very spicy alien romance of about 100 pages for readers 18+, independent of all three universes, never sold on Amazon, with a guaranteed happy ending.",
       audience: adultAudience(),
+      image: siteUrl() + "/covers/stormbound-tidewarden.jpg",
       url: url
     },
     breadcrumbNode(url + "#breadcrumb", [
