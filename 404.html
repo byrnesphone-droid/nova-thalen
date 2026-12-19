@@ -12,6 +12,8 @@
   <meta name="author" content="Nova Thalen">
   <meta name="theme-color" content="#0A0615">
   <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://novathalen.pages.dev/">
+  <link rel="describedby" href="llms.txt">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nova Thalen">
   <meta property="og:locale" content="en_GB">
@@ -32,20 +34,71 @@
   <link rel="stylesheet" href="css/site.css">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Nova Thalen",
-  "url": "https://novathalen.pages.dev/",
-  "jobTitle": "Author",
-  "description": "Nova Thalen writes alien romance. Every book can be read with Kindle+.",
-  "sameAs": [
-    "https://www.youtube.com/@NovaThalenAuthor",
-    "https://www.instagram.com/novathalenauthor/",
-    "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C",
-    "https://www.amazon.com/stores/Nova-Thalen/author/B0G645351C"
-  ]
-}
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://novathalen.pages.dev/#author",
+        "name": "Nova Thalen",
+        "url": "https://novathalen.pages.dev/",
+        "jobTitle": "Author",
+        "description": "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Every published book can be read with Kindle+.",
+        "sameAs": [
+          "https://www.youtube.com/@NovaThalenAuthor",
+          "https://www.instagram.com/novathalenauthor/",
+          "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C",
+          "https://www.amazon.com/stores/Nova-Thalen/author/B0G645351C"
+        ],
+        "knowsAbout": [
+          "alien romance",
+          "sci-fi romance",
+          "fated mates romance",
+          "dark gothic alien romance"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://novathalen.pages.dev/#website",
+        "name": "Nova Thalen",
+        "url": "https://novathalen.pages.dev/",
+        "inLanguage": "en-GB",
+        "description": "Nova Thalen writes high-heat, very spicy alien romance for readers 18+. Complete series, fated mates, HEA endings. Read with Kindle+.",
+        "publisher": {
+          "@id": "https://novathalen.pages.dev/#author"
+        },
+        "author": {
+          "@id": "https://novathalen.pages.dev/#author"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://novathalen.pages.dev/#webpage",
+        "url": "https://novathalen.pages.dev/",
+        "name": "Page not found · Nova Thalen",
+        "description": "That page is not on the Nova Thalen site.",
+        "isPartOf": {
+          "@id": "https://novathalen.pages.dev/#website"
+        },
+        "about": {
+          "@id": "https://novathalen.pages.dev/#author"
+        },
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://novathalen.pages.dev/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Nova Thalen",
+            "item": "https://novathalen.pages.dev/"
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body data-page="missing">

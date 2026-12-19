@@ -22,24 +22,82 @@ const SHOP = {
 };
 
 const COPY = {
-  homeTitle: "Nova Thalen · Complete alien romance series",
-  homeDescription: "Complete alien romance and sci-fi romance series by Nova Thalen. Fated mates on Kindle+: Starlit Mates and The Exiled Bonds. Read with Kindle+.",
-  homeIntro: "Nova Thalen writes alien romance and sci-fi romance series on Kindle+. Both sagas are complete: fated mates, guardians and exiles, in reading order, and every book is high heat for readers 18+.",
-  aboutTitle: "About Nova Thalen · Alien romance series",
-  aboutDescription: "Nova Thalen writes complete alien romance and sci-fi romance series. Fated mates on Kindle+: Starlit Mates and The Exiled Bonds. Read with Kindle+.",
+  homeTitle: "Nova Thalen · High-heat spicy alien romance",
+  homeDescription: "Nova Thalen writes high-heat, very spicy alien romance for readers 18+. Complete series, fated mates, HEA endings. Read with Kindle+.",
+  homeIntro: "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Expect explicit love scenes, fierce alien heroes, off-world stakes, complete bingeable series and a guaranteed happily-ever-after. Starlit Mates Universe and The Exiled Bonds Universe are complete. The Nocturne Covenant is coming soon. Every published book can be read with Kindle+.",
+  aboutTitle: "About Nova Thalen · Spicy alien romance reader guide",
+  aboutDescription: "Nova Thalen writes high-heat spicy alien romance for readers 18+. Tropes, heat level, three universes and where to start. Read with Kindle+.",
   series: {
     "starlit-mates-universe": {
-      title: "Starlit Mates Universe · Complete alien romance series · Nova Thalen",
-      description: "A complete nine-book alien romance series. Fated mates and sci-fi romance, from first capture to the final reckoning. Read with Kindle+.",
-      intro: "A complete alien romance series of nine books on Kindle+. It is sci-fi romance built on fated mates, best read from Book 1 through to the final reckoning."
+      title: "Starlit Mates Universe · High-heat alien romance · Nova Thalen",
+      description: "Starlit Mates Universe by Nova Thalen: a complete nine-book high-heat alien romance of fated mates, guardians and princes. Read with Kindle+.",
+      intro: "Starlit Mates Universe is Nova Thalen's complete nine-book high-heat alien romance. It is sci-fi romance built on fated mates, guardians, princes, warlords and commanders, best read from Book 1 through to the final reckoning. Every book is written for adult readers (18+) and can be read with Kindle+."
     },
     "the-exiled-bonds": {
-      title: "The Exiled Bonds Universe · Fated mates alien romance · Nova Thalen",
-      description: "A complete six-book fated-mates alien romance. Sci-fi romance on a hostile world, each couple to a happy ending. Read with Kindle+.",
-      intro: "A complete fated-mates alien romance, six books of sci-fi romance on a hostile world. Read them on Kindle+. Every couple reaches a happy ending, and the series closes with no cliffhanger."
+      title: "The Exiled Bonds Universe · Spicy fated-mates romance · Nova Thalen",
+      description: "The Exiled Bonds Universe by Nova Thalen: a complete six-book high-heat fated-mates alien romance of exile and survival. Read with Kindle+.",
+      intro: "The Exiled Bonds Universe is Nova Thalen's complete six-book high-heat fated-mates alien romance on a hostile world. Exiled commanders, outcast warlords, rogue kings, broken sovereigns and silent emperors, each couple to a guaranteed happy ending, with no cliffhanger. Every book is written for adult readers (18+) and can be read with Kindle+."
     }
   }
 };
+
+const ABOUT_FAQ = [
+  {
+    q: "What kind of books does Nova Thalen write?",
+    a: "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). The books feature explicit love scenes, fierce alien heroes, high-stakes off-world adventure, complete bingeable series and guaranteed happily-ever-after endings."
+  },
+  {
+    q: "How spicy are the books, and who are they for?",
+    a: "The heat level is high. Every Nova Thalen novel includes explicit, on-the-page love scenes and is written for adult readers aged 18 and over."
+  },
+  {
+    q: "Where should a new reader start, and what is the reading order?",
+    a: "Start with Book 1 of either complete series and read in order. For Starlit Mates Universe, begin with Claimed by The Alien Guardian. For The Exiled Bonds Universe, begin with Bound to the Exile Commander. The Nocturne Covenant is coming soon and opens with Claimed by the Ash Lord."
+  },
+  {
+    q: "Where can the books be read?",
+    a: "Published Nova Thalen books are available on Amazon UK and Amazon US. Every published book can be read with Kindle+."
+  },
+  {
+    q: "Are the series complete?",
+    a: "Yes. Starlit Mates Universe is complete at nine books. The Exiled Bonds Universe is complete at six books. The Nocturne Covenant is a coming-soon 12-book dark gothic alien romance."
+  },
+  {
+    q: "What is Stormbound to the Tidewarden?",
+    a: "Stormbound to the Tidewarden is Nova Thalen's exclusive standalone newsletter novella: a high-heat, very spicy alien romance of about 100 pages for readers 18+, independent of all three universes, never sold on Amazon, with a guaranteed happy ending. Join the list on the newsletter page to receive it."
+  }
+];
+
+const TROPES = [
+  {
+    title: "High-heat explicit spice (18+)",
+    text: "Passionate, steamy love scenes written on the page for adult readers."
+  },
+  {
+    title: "Fated mates and soul-deep bonds",
+    text: "Recognition, marks and bonds that change the heroine and the alien hero."
+  },
+  {
+    title: "Possessive, protective alien heroes",
+    text: "Guardians, warlords, princes, commanders, emperors and dark lords."
+  },
+  {
+    title: "Enemies-to-lovers and forced proximity",
+    text: "Captive and claimed dynamics, uneasy alliances and dangerous nearness."
+  },
+  {
+    title: "Off-world rescue and survival",
+    text: "Intergalactic stakes, hostile worlds and rescues that change everything."
+  },
+  {
+    title: "Scarred, exiled, morally grey heroes",
+    text: "Outcasts and broken sovereigns devoted only to their mate."
+  },
+  {
+    title: "Guaranteed HEA and complete reading orders",
+    text: "Every published series finishes, with a clear place to start."
+  }
+];
 
 function esc(value) {
   return String(value == null ? "" : value)
@@ -101,17 +159,38 @@ function coverAlt(series, book) {
   return book.title + " by Nova Thalen, book " + book.number + " of " + series.name + " cover";
 }
 
+function fitMeta(candidates, label) {
+  for (let i = 0; i < candidates.length; i += 1) {
+    const text = String(candidates[i] || "").replace(/\s+/g, " ").trim();
+    if (text.length >= 140 && text.length <= 170) return text;
+  }
+  const last = String(candidates[candidates.length - 1] || "").replace(/\s+/g, " ").trim();
+  throw new Error("Meta description length for " + label + " is " + last.length + ": " + last);
+}
+
+function clipMeta(text) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= 170) return clean;
+  const cut = clean.slice(0, 167);
+  const at = cut.lastIndexOf(" ");
+  return (at > 120 ? cut.slice(0, at) : cut).replace(/[.,;:]+$/, "") + "…";
+}
+
 function bookMeta(book, series) {
-  const text = String(book.blurb || "").replace(/\s+/g, " ").trim();
-  if (text.length >= 140 && text.length <= 170) return text;
-  const tail = shortName(series) + " book " + book.number + ".";
-  const mild = text + " " + tail;
-  if (mild.length >= 145 && mild.length <= 170) return mild;
-  const fuller = text + " Alien romance, " + tail;
-  if (fuller.length >= 145 && fuller.length <= 170) return fuller;
-  const heat = text + " A high-heat alien romance, " + tail;
-  if (heat.length >= 140 && heat.length <= 170) return heat;
-  throw new Error("Meta description length for " + book.title + " is " + heat.length);
+  const blurb = String(book.blurb || "").replace(/\s+/g, " ").trim();
+  const seriesBit = series.name + " book " + book.number + ".";
+  const heatTail = " High-heat spicy alien romance. Read with Kindle+.";
+  const candidates = [
+    blurb + heatTail,
+    blurb + " High-heat alien romance, book " + book.number + ". Read with Kindle+.",
+    book.title + " by Nova Thalen. High-heat spicy alien romance, " + seriesBit + " Read with Kindle+.",
+    book.title + " by Nova Thalen, " + seriesBit + " High-heat spicy alien romance for readers 18+. Read with Kindle+.",
+    blurb,
+    blurb + " " + seriesBit,
+    clipMeta(blurb + heatTail),
+    clipMeta(blurb + " High-heat spicy alien romance, " + seriesBit + " Read with Kindle+.")
+  ];
+  return fitMeta(candidates, book.title);
 }
 
 function overviewParagraphs(series) {
@@ -124,83 +203,244 @@ function jsonScript(obj) {
   return "  <script type=\"application/ld+json\">\n" + json.replace(/^/gm, "  ") + "\n  </script>";
 }
 
-function personLd() {
-  const line = String(data.site.reading_line || "Every book can be read with Kindle+");
-  const description = /[.!?]$/.test(line)
-    ? "Nova Thalen writes alien romance. " + line
-    : "Nova Thalen writes alien romance. " + line + ".";
+function authorId() {
+  return siteUrl() + "/#author";
+}
+
+function websiteId() {
+  return siteUrl() + "/#website";
+}
+
+function seriesId(series) {
+  return siteUrl() + "/" + series.path + "/#series";
+}
+
+function bookUrl(book) {
+  return siteUrl() + "/books/" + slugify(book.title) + "/";
+}
+
+function bookId(book) {
+  return bookUrl(book) + "#book";
+}
+
+function personNode() {
   return {
-    "@context": "https://schema.org",
     "@type": "Person",
+    "@id": authorId(),
     name: "Nova Thalen",
     url: siteUrl() + "/",
     jobTitle: "Author",
-    description: description,
+    description: "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Every published book can be read with Kindle+.",
     sameAs: [
       "https://www.youtube.com/@NovaThalenAuthor",
       "https://www.instagram.com/novathalenauthor/",
       AUTHOR.uk,
       AUTHOR.us
+    ],
+    knowsAbout: [
+      "alien romance",
+      "sci-fi romance",
+      "fated mates romance",
+      "dark gothic alien romance"
     ]
   };
 }
 
-function bookLd(series, book) {
-  const url = siteUrl() + "/books/" + slugify(book.title) + "/";
+function websiteNode() {
+  return {
+    "@type": "WebSite",
+    "@id": websiteId(),
+    name: "Nova Thalen",
+    url: siteUrl() + "/",
+    inLanguage: data.site.language || "en-GB",
+    description: COPY.homeDescription,
+    publisher: { "@id": authorId() },
+    author: { "@id": authorId() }
+  };
+}
+
+function adultAudience() {
+  return {
+    "@type": "PeopleAudience",
+    suggestedMinAge: 18,
+    audienceType: "Adult readers (18+)"
+  };
+}
+
+function bookNode(series, book) {
   const sameAs = [shopHref("uk", book.asin), shopHref("us", book.asin)].filter(Boolean);
   const entry = {
-    "@context": "https://schema.org",
     "@type": "Book",
+    "@id": bookId(book),
     name: book.title,
-    author: { "@type": "Person", name: "Nova Thalen" },
+    author: { "@id": authorId() },
     bookFormat: "https://schema.org/EBook",
     inLanguage: data.site.language || "en-GB",
     position: Number(book.number),
-    isPartOf: {
-      "@type": "BookSeries",
-      name: series.name,
-      url: siteUrl() + "/" + series.path + "/",
-      position: Number(book.number)
-    },
-    url: url
+    genre: ["Alien romance", "Science fiction romance", "Romance"],
+    description: String(book.blurb || book.tagline || book.title) + " " + HEAT,
+    audience: adultAudience(),
+    isPartOf: { "@id": seriesId(series) },
+    url: bookUrl(book)
   };
   if (book.cover) entry.image = siteUrl() + "/" + book.cover;
   if (sameAs.length) entry.sameAs = sameAs;
   return entry;
 }
 
-function breadcrumbLd(series, book) {
-  const url = siteUrl() + "/books/" + slugify(book.title) + "/";
+function seriesNode(series) {
   return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Nova Thalen", item: siteUrl() + "/" },
-      { "@type": "ListItem", position: 2, name: series.name, item: siteUrl() + "/" + series.path + "/" },
-      { "@type": "ListItem", position: 3, name: book.title, item: url }
-    ]
+    "@type": "BookSeries",
+    "@id": seriesId(series),
+    name: series.name,
+    url: siteUrl() + "/" + series.path + "/",
+    author: { "@id": authorId() },
+    inLanguage: data.site.language || "en-GB",
+    description: overviewParagraphs(series)[0] || series.intro || series.name,
+    genre: ["Alien romance", "Science fiction romance"],
+    audience: adultAudience(),
+    hasPart: booksInOrder(series).map(function (book) {
+      return { "@id": bookId(book) };
+    })
   };
 }
 
-function seriesLd(series) {
+function seriesParts(series) {
+  return booksInOrder(series).map(function (book) {
+    return bookNode(series, book);
+  });
+}
+
+function breadcrumbNode(id, items) {
   return {
-    "@context": "https://schema.org",
-    "@type": "BookSeries",
-    name: series.name,
-    url: siteUrl() + "/" + series.path + "/",
-    author: { "@type": "Person", name: "Nova Thalen" },
-    inLanguage: data.site.language || "en-GB",
-    hasPart: booksInOrder(series).map(function (book) {
-      const part = {
-        "@type": "Book",
-        position: Number(book.number),
-        name: book.title,
-        url: siteUrl() + "/books/" + slugify(book.title) + "/"
+    "@type": "BreadcrumbList",
+    "@id": id,
+    itemListElement: items.map(function (item, index) {
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        item: item.item
       };
-      if (book.cover) part.image = siteUrl() + "/" + book.cover;
-      return part;
     })
   };
+}
+
+function graphLd(nodes) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [personNode(), websiteNode()].concat(nodes)
+  };
+}
+
+function homeLd() {
+  const seriesNodes = [];
+  data.series.forEach(function (series) {
+    seriesNodes.push(seriesNode(series));
+    seriesParts(series).forEach(function (part) {
+      seriesNodes.push(part);
+    });
+  });
+  return graphLd([
+    {
+      "@type": "WebPage",
+      "@id": siteUrl() + "/#webpage",
+      url: siteUrl() + "/",
+      name: COPY.homeTitle,
+      description: COPY.homeDescription,
+      isPartOf: { "@id": websiteId() },
+      about: { "@id": authorId() },
+      inLanguage: data.site.language || "en-GB"
+    },
+    {
+      "@type": "ItemList",
+      "@id": siteUrl() + "/#universes",
+      name: "Nova Thalen alien romance universes",
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      numberOfItems: data.series.length,
+      itemListElement: data.series.map(function (series, index) {
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          name: series.name,
+          url: siteUrl() + "/" + series.path + "/",
+          item: { "@id": seriesId(series) }
+        };
+      })
+    }
+  ].concat(seriesNodes));
+}
+
+function aboutLd() {
+  return graphLd([
+    {
+      "@type": "AboutPage",
+      "@id": siteUrl() + "/about.html#webpage",
+      url: siteUrl() + "/about.html",
+      name: COPY.aboutTitle,
+      description: COPY.aboutDescription,
+      isPartOf: { "@id": websiteId() },
+      about: { "@id": authorId() },
+      inLanguage: data.site.language || "en-GB",
+      mainEntity: { "@id": siteUrl() + "/about.html#faq" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": siteUrl() + "/about.html#faq",
+      url: siteUrl() + "/about.html",
+      isPartOf: { "@id": websiteId() },
+      mainEntity: ABOUT_FAQ.map(function (item) {
+        return {
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a
+          }
+        };
+      })
+    },
+    breadcrumbNode(siteUrl() + "/about.html#breadcrumb", [
+      { name: "Nova Thalen", item: siteUrl() + "/" },
+      { name: "About", item: siteUrl() + "/about.html" }
+    ])
+  ]);
+}
+
+function seriesPageLd(series) {
+  const url = siteUrl() + "/" + series.path + "/";
+  return graphLd([
+    {
+      "@type": "CollectionPage",
+      "@id": url + "#webpage",
+      url: url,
+      name: COPY.series[series.id].title,
+      description: COPY.series[series.id].description,
+      isPartOf: { "@id": websiteId() },
+      about: { "@id": seriesId(series) },
+      inLanguage: data.site.language || "en-GB",
+      breadcrumb: { "@id": url + "#breadcrumb" }
+    },
+    seriesNode(series)
+  ].concat(seriesParts(series)).concat([
+    breadcrumbNode(url + "#breadcrumb", [
+      { name: "Nova Thalen", item: siteUrl() + "/" },
+      { name: series.name, item: url }
+    ])
+  ]));
+}
+
+function bookPageLd(series, book) {
+  const url = bookUrl(book);
+  return graphLd([
+    bookNode(series, book),
+    seriesNode(series),
+    breadcrumbNode(url + "#breadcrumb", [
+      { name: "Nova Thalen", item: siteUrl() + "/" },
+      { name: series.name, item: siteUrl() + "/" + series.path + "/" },
+      { name: book.title, item: url }
+    ])
+  ]);
 }
 
 function coverImg(series, book, prefix, lazy) {
@@ -218,13 +458,14 @@ function storeLinks(book) {
   return "<div class=\"store-links\">" + button("uk", "Amazon UK") + button("us", "Amazon US") + "</div>";
 }
 
-function nav(prefix, currentPath) {
+function nav(prefix, currentPath, currentPage) {
   const links = data.series.map(function (series) {
     const current = series.path === currentPath ? " aria-current=\"page\"" : "";
     return "        <a href=\"" + esc(prefix + series.path + "/") + "\"" + current + ">" + esc(series.name) + "</a>";
   });
-  links.push("        <a href=\"" + esc(prefix + "videos/") + "\">Videos</a>");
-  links.push("        <a href=\"" + esc(prefix + "about.html") + "\">About</a>");
+  links.push("        <a href=\"" + esc(prefix + "videos/") + "\"" + (currentPage === "videos" ? " aria-current=\"page\"" : "") + ">Videos</a>");
+  links.push("        <a href=\"" + esc(prefix + "about.html") + "\"" + (currentPage === "about" ? " aria-current=\"page\"" : "") + ">About</a>");
+  links.push("        <a href=\"" + esc(prefix + "newsletter/") + "\"" + (currentPage === "newsletter" ? " aria-current=\"page\"" : "") + ">Newsletter</a>");
   return links.join("\n");
 }
 
@@ -291,6 +532,7 @@ function documentHtml(opts) {
     "  <meta name=\"theme-color\" content=\"#0A0615\">",
     "  <meta name=\"robots\" content=\"index,follow\">",
     "  <link rel=\"canonical\" href=\"" + esc(opts.canonical) + "\">",
+    "  <link rel=\"describedby\" href=\"" + esc(prefix + "llms.txt") + "\">",
     "  <meta property=\"og:type\" content=\"website\">",
     "  <meta property=\"og:site_name\" content=\"Nova Thalen\">",
     "  <meta property=\"og:locale\" content=\"en_GB\">",
@@ -320,7 +562,7 @@ function documentHtml(opts) {
     "    <a class=\"brand\" href=\"" + esc(prefix + "index.html") + "\">Nova Thalen</a>",
     "    <button class=\"nav-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"site-nav\">Menu</button>",
     "    <nav id=\"site-nav\" class=\"nav-panel\" aria-label=\"Primary\">",
-    nav(prefix, opts.currentPath),
+    nav(prefix, opts.currentPath, opts.currentPage),
     "    </nav>",
     "  </div>",
     "</header>",
@@ -373,6 +615,7 @@ function bookMain(series, book, books) {
     "      <div class=\"book-copy\">",
     "        <p class=\"book-kicker\">" + esc(series.name) + " · Book " + Number(book.number) + " of " + Number(planned) + "</p>",
     "        <h1>" + esc(book.title) + "</h1>",
+    "        <p class=\"book-cite\">" + esc(book.title) + " is a high-heat spicy alien romance by Nova Thalen, Book " + Number(book.number) + " of " + Number(planned) + " in the " + esc(series.name) + ", written for adult readers (18+). Every published book can be read with Kindle+.</p>",
     who.trimEnd(),
     tagline.trimEnd(),
     "        <div class=\"description\">",
@@ -446,6 +689,82 @@ function seriesMain(series) {
     newsletter(prefix),
     "  </div>"
   ].filter(function (line) { return line !== ""; }).join("\n");
+}
+
+function aboutMain() {
+  const starlit = data.series.filter(function (series) { return series.id === "starlit-mates-universe"; })[0];
+  const exiled = data.series.filter(function (series) { return series.id === "the-exiled-bonds"; })[0];
+  const starlitFirst = booksInOrder(starlit)[0];
+  const exiledFirst = booksInOrder(exiled)[0];
+  const tropes = TROPES.map(function (trope) {
+    return [
+      "        <li class=\"trope-card\">",
+      "          <h3>" + esc(trope.title) + "</h3>",
+      "          <p>" + esc(trope.text) + "</p>",
+      "        </li>"
+    ].join("\n");
+  }).join("\n");
+  const faq = ABOUT_FAQ.map(function (item) {
+    return [
+      "        <div class=\"faq-item\">",
+      "          <h3>" + esc(item.q) + "</h3>",
+      "          <p>" + esc(item.a) + "</p>",
+      "        </div>"
+    ].join("\n");
+  }).join("\n");
+  return [
+    "  <div class=\"wrap about-page\">",
+    "    <header class=\"about-hero\">",
+    "      <p class=\"kicker\">Author and reader guide</p>",
+    "      <h1>About Nova Thalen</h1>",
+    "      <p class=\"reading-line\" data-reading-line>" + esc(data.site.reading_line) + "</p>",
+    "      <p class=\"lede\">Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). The books feature explicit love scenes, fierce alien heroes, high-stakes off-world adventure, complete bingeable series and a guaranteed happily-ever-after.</p>",
+    "    </header>",
+    "    <section class=\"about-section\" aria-labelledby=\"overview-heading\">",
+    "      <h2 id=\"overview-heading\">Author and genre overview</h2>",
+    "      <p>Nova Thalen is the author of high-heat alien romance. Each novel is written for adult readers aged 18 and over, with passionate, explicit love scenes on the page. The heroes are alien guardians, warlords, princes, commanders, emperors and dark lords. The stories move through rescue, survival and intergalactic stakes, then close on a guaranteed happily-ever-after.</p>",
+    "      <p>Two universes are complete and listed in reading order on this site: the nine-book Starlit Mates Universe and the six-book The Exiled Bonds Universe. The Nocturne Covenant, a coming-soon 12-book dark gothic alien romance, is the third universe. Published books are available on Amazon UK and Amazon US, and every published book can be read with Kindle+.</p>",
+    "      <p class=\"author-links\">Nova Thalen on <a href=\"" + esc(AUTHOR.uk) + "\" target=\"_blank\" rel=\"noopener\">Amazon UK</a> and <a href=\"" + esc(AUTHOR.us) + "\" target=\"_blank\" rel=\"noopener\">Amazon US</a>.</p>",
+    "    </section>",
+    "    <section class=\"about-section\" aria-labelledby=\"tropes-heading\">",
+    "      <h2 id=\"tropes-heading\">Signature tropes and heat level</h2>",
+    "      <p>Readers come to Nova Thalen for high-heat spice, fated bonds and possessive alien heroes who choose one mate.</p>",
+    "      <ul class=\"trope-grid\">",
+    tropes,
+    "      </ul>",
+    "    </section>",
+    "    <section class=\"about-section\" aria-labelledby=\"universes-heading\">",
+    "      <h2 id=\"universes-heading\">The three universes: where to start</h2>",
+    "      <p>Each universe stands alone. Start with Book 1 of a complete series, or join the newsletter for Nocturne Covenant release alerts.</p>",
+    "      <article class=\"universe-card universe-starlit\">",
+    "        <p class=\"universe-kicker\">Universe 1 · 9 books · complete</p>",
+    "        <h3>Starlit Mates Universe</h3>",
+    "        <p>Cosmic fated-mates alien romance across distant stars. Human women taken from Earth meet alien guardians, princes, warlords and commanders. Start with Book 1, <a href=\"books/" + esc(slugify(starlitFirst.title)) + "/\">" + esc(starlitFirst.title) + "</a>, and read in order.</p>",
+    "        <p><img src=\"" + esc(starlitFirst.cover) + "\" width=\"" + Number(starlitFirst.cover_width) + "\" height=\"" + Number(starlitFirst.cover_height) + "\" alt=\"" + esc(coverAlt(starlit, starlitFirst)) + "\" loading=\"lazy\" decoding=\"async\"></p>",
+    "        <p class=\"card-links\"><a class=\"text-link\" href=\"starlit-mates/\">Open Starlit Mates Universe</a><a class=\"text-link\" href=\"books/" + esc(slugify(starlitFirst.title)) + "/\">Start here: Book 1</a></p>",
+    "      </article>",
+    "      <article class=\"universe-card universe-exiled\">",
+    "        <p class=\"universe-kicker\">Universe 2 · 6 books · complete</p>",
+    "        <h3>The Exiled Bonds Universe</h3>",
+    "        <p>Darker, grittier alien romance following exiled commanders, outcast warlords, rogue kings, broken sovereigns and silent emperors. A gold bond mark wakes on each heroine's wrist. Start with Book 1, <a href=\"books/" + esc(slugify(exiledFirst.title)) + "/\">" + esc(exiledFirst.title) + "</a>, and read in order.</p>",
+    "        <p><img src=\"" + esc(exiledFirst.cover) + "\" width=\"" + Number(exiledFirst.cover_width) + "\" height=\"" + Number(exiledFirst.cover_height) + "\" alt=\"" + esc(coverAlt(exiled, exiledFirst)) + "\" loading=\"lazy\" decoding=\"async\"></p>",
+    "        <p class=\"card-links\"><a class=\"text-link\" href=\"exiled-bonds/\">Open The Exiled Bonds Universe</a><a class=\"text-link\" href=\"books/" + esc(slugify(exiledFirst.title)) + "/\">Start here: Book 1</a></p>",
+    "      </article>",
+    "      <article class=\"universe-card universe-nocturne\">",
+    "        <p class=\"universe-kicker\">Universe 3 · 12 books · coming soon</p>",
+    "        <h3>The Nocturne Covenant</h3>",
+    "        <p>A coming-soon 12-book sinister dark gothic alien romance of ancient oaths, shadowed courts and dangerous alien lords. It opens with <em>Claimed by the Ash Lord</em>, <em>Bound to the White Inquisitor</em> and <em>Oath of the Bone-Eater</em>.</p>",
+    "        <p><img src=\"covers/nocturne-01.jpg\" width=\"600\" height=\"960\" alt=\"Claimed by the Ash Lord by Nova Thalen, book 1 of The Nocturne Covenant cover\" loading=\"lazy\" decoding=\"async\"></p>",
+    "        <p class=\"card-links\"><a class=\"text-link\" href=\"newsletter/\">Get Nocturne Covenant release alerts</a></p>",
+    "      </article>",
+    "    </section>",
+    "    <section class=\"about-section about-faq\" aria-labelledby=\"faq-heading\">",
+    "      <h2 id=\"faq-heading\">Reader FAQ</h2>",
+    faq,
+    "    </section>",
+    newsletter(""),
+    "  </div>"
+  ].join("\n");
 }
 
 function homeCard(series, state) {
@@ -657,6 +976,10 @@ function assertSite() {
     if (/£|\$\s?\d|\bprice\b/i.test(html)) throw new Error("Price string in " + rel);
     if (html.includes("bound-to-the-exile-commander.pdf")) throw new Error("Unlisted PDF linked in " + rel);
     if (/(?:href|src)="\/(?!\/)/.test(html)) throw new Error("Root-absolute path in " + rel);
+    const jsonBlocks = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
+    jsonBlocks.forEach(function (block) {
+      JSON.parse(block.replace(/<\/?script[^>]*>/g, ""));
+    });
   });
 
   const bookFiles = [];
@@ -693,7 +1016,9 @@ function assertSite() {
       if (!html.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing " + book.title);
       if (!html.includes("Stormbound to the Tidewarden")) throw new Error("Stormbound offer missing " + book.title);
       const blocks = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
-      if (blocks.length < 2) throw new Error("JSON-LD missing " + book.title);
+      if (blocks.length < 1) throw new Error("JSON-LD missing " + book.title);
+      if (!html.includes("\"@graph\"")) throw new Error("JSON-LD graph missing " + book.title);
+      if (!html.includes(authorId())) throw new Error("Author @id missing " + book.title);
       blocks.forEach(function (block) {
         JSON.parse(block.replace(/<\/?script[^>]*>/g, ""));
       });
@@ -726,6 +1051,36 @@ function assertSite() {
   if (!videosHtml.includes("Stormbound to the Tidewarden")) throw new Error("Stormbound offer missing on videos page");
   if (!videosHtml.includes('data-sv-form="10325725"')) throw new Error("Kit form missing on videos page");
   if (!videosHtml.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing on videos page");
+
+  const aboutHtml = fs.readFileSync(path.join(root, "about.html"), "utf8");
+  if (!aboutHtml.includes(MARK)) throw new Error("About page must be generated");
+  if (!aboutHtml.includes("<h1>About Nova Thalen</h1>")) throw new Error("About h1 missing");
+  if (!aboutHtml.includes("Signature tropes and heat level")) throw new Error("About tropes missing");
+  if (!aboutHtml.includes("The Nocturne Covenant")) throw new Error("About Nocturne section missing");
+  if (!aboutHtml.includes("Reader FAQ")) throw new Error("About FAQ missing");
+  if (!aboutHtml.includes("FAQPage")) throw new Error("About FAQ JSON-LD missing");
+  if (!aboutHtml.includes("data-sv-form=\"10325725\"")) throw new Error("Kit form missing on about page");
+  if (!aboutHtml.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing on about page");
+  ABOUT_FAQ.forEach(function (item) {
+    if (!aboutHtml.includes(esc(item.q))) throw new Error("About FAQ question missing: " + item.q);
+    if (!aboutHtml.includes(esc(item.a))) throw new Error("About FAQ answer missing: " + item.q);
+  });
+
+  const llms = fs.readFileSync(path.join(root, "llms.txt"), "utf8");
+  if (!/^# Nova Thalen/m.test(llms)) throw new Error("llms.txt missing H1");
+  if (llms.includes("share/") || llms.includes("bound-to-the-exile-commander.pdf")) {
+    throw new Error("llms.txt mentions unlisted share material");
+  }
+  if (/kindle unlimited|\bKU\b/i.test(llms)) throw new Error("llms.txt uses forbidden Kindle wording");
+  const blockedName = new RegExp(["Ja", "son"].join("") + "|" + ["Byr", "nes"].join(""), "i");
+  if (blockedName.test(llms)) throw new Error("Forbidden name in llms.txt");
+
+  const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
+  if (!robots.includes("Disallow: /share/")) throw new Error("robots.txt must disallow /share/");
+  if (!robots.includes("Sitemap: https://novathalen.pages.dev/sitemap.xml")) throw new Error("robots.txt sitemap missing");
+  ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "PerplexityBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "Applebot-Extended", "GrokBot", "xAI-Grok"].forEach(function (agent) {
+    if (!robots.includes("User-agent: " + agent)) throw new Error("robots.txt missing " + agent);
+  });
 }
 
 function checkCopyLengths() {
@@ -741,6 +1096,205 @@ function checkCopyLengths() {
       const meta = bookMeta(book, series);
       if (new RegExp("\\b" + "fr" + "ee" + "\\b", "i").test(meta)) throw new Error("Meta contains offer wording: " + book.title);
     });
+  });
+}
+
+const SHOWCASE_VIDEOS = [
+  { id: "sm-01", name: "Why does he guard her?", file: "videos/media/sm-01.mp4", poster: "videos/media/sm-01-poster.jpg", duration: "PT10S", book: "Claimed by The Alien Guardian" },
+  { id: "sm-02", name: "What is he hiding?", file: "videos/media/sm-02.mp4", poster: "videos/media/sm-02-poster.jpg", duration: "PT10S", book: "Claimed by The Alien Guardian" },
+  { id: "sm-03", name: "They came for you, and he holds on", file: "videos/media/sm-03.mp4", poster: "videos/media/sm-03-poster.jpg", duration: "PT8S", book: "Claimed by The Alien Guardian" },
+  { id: "sm-04", name: "You're locked away, and he watches you", file: "videos/media/sm-04.mp4", poster: "videos/media/sm-04-poster.jpg", duration: "PT8S", book: "Claimed by The Alien Guardian" },
+  { id: "eb-01", name: "An exiled commander saves her", file: "videos/media/eb-01.mp4", poster: "videos/media/eb-01-poster.jpg", duration: "PT8S", book: "Bound to the Exile Commander" },
+  { id: "eb-02", name: "The crash wasn't an accident", file: "videos/media/eb-02.mp4", poster: "videos/media/eb-02-poster.jpg", duration: "PT8S", book: "Bound to the Exile Commander" },
+  { id: "eb-03", name: "A gold mark ignites", file: "videos/media/eb-03.mp4", poster: "videos/media/eb-03-poster.jpg", duration: "PT8S", book: "Bound to the Exile Commander" },
+  { id: "eb-04", name: "You like ice planets. He finds you.", file: "videos/media/eb-04.mp4", poster: "videos/media/eb-04-poster.jpg", duration: "PT8S", book: "Bound to the Exile Commander" }
+];
+
+function newsletterLd() {
+  const url = siteUrl() + "/newsletter/";
+  return graphLd([
+    {
+      "@type": "WebPage",
+      "@id": url + "#webpage",
+      url: url,
+      name: "Stormbound to the Tidewarden · Exclusive spicy novella · Nova Thalen",
+      description: "Claim Stormbound to the Tidewarden, Nova Thalen's exclusive standalone spicy alien romance novella. About 100 pages, never sold on Amazon, sent to newsletter subscribers. 18+.",
+      isPartOf: { "@id": websiteId() },
+      about: { "@id": url + "#novella" },
+      inLanguage: data.site.language || "en-GB",
+      breadcrumb: { "@id": url + "#breadcrumb" }
+    },
+    {
+      "@type": "Book",
+      "@id": url + "#novella",
+      name: "Stormbound to the Tidewarden",
+      author: { "@id": authorId() },
+      bookFormat: "https://schema.org/EBook",
+      inLanguage: data.site.language || "en-GB",
+      genre: ["Alien romance", "Science fiction romance", "Romance"],
+      description: "Stormbound to the Tidewarden is Nova Thalen's exclusive standalone newsletter novella: a high-heat, very spicy alien romance of about 100 pages for readers 18+, independent of all three universes, never sold on Amazon, with a guaranteed happy ending.",
+      audience: adultAudience(),
+      url: url
+    },
+    breadcrumbNode(url + "#breadcrumb", [
+      { name: "Nova Thalen", item: siteUrl() + "/" },
+      { name: "Newsletter", item: url }
+    ])
+  ]);
+}
+
+function videosLd() {
+  const url = siteUrl() + "/videos/";
+  return graphLd([
+    {
+      "@type": "CollectionPage",
+      "@id": url + "#webpage",
+      url: url,
+      name: "Videos · High-heat alien romance clips · Nova Thalen",
+      description: "Book trailers and promo clips from Nova Thalen's high-heat alien romance universes. Every published book can be read with Kindle+.",
+      isPartOf: { "@id": websiteId() },
+      about: { "@id": authorId() },
+      inLanguage: data.site.language || "en-GB",
+      breadcrumb: { "@id": url + "#breadcrumb" }
+    }
+  ].concat(SHOWCASE_VIDEOS.map(function (clip) {
+    return {
+      "@type": "VideoObject",
+      "@id": url + "#" + clip.id,
+      name: clip.name,
+      description: clip.name + " A Nova Thalen promo clip for " + clip.book + ", from the author's high-heat alien romance universes.",
+      thumbnailUrl: siteUrl() + "/" + clip.poster,
+      contentUrl: siteUrl() + "/" + clip.file,
+      embedUrl: url,
+      duration: clip.duration,
+      uploadDate: "2026-12-19",
+      inLanguage: data.site.language || "en-GB",
+      isFamilyFriendly: false,
+      publisher: { "@id": authorId() }
+    };
+  })).concat([
+    breadcrumbNode(url + "#breadcrumb", [
+      { name: "Nova Thalen", item: siteUrl() + "/" },
+      { name: "Videos", item: url }
+    ])
+  ]));
+}
+
+function simplePageLd(opts) {
+  return graphLd([
+    {
+      "@type": opts.type || "WebPage",
+      "@id": opts.url + "#webpage",
+      url: opts.url,
+      name: opts.name,
+      description: opts.description,
+      isPartOf: { "@id": websiteId() },
+      about: { "@id": authorId() },
+      inLanguage: data.site.language || "en-GB"
+    },
+    breadcrumbNode(opts.url + "#breadcrumb", opts.crumbs)
+  ]);
+}
+
+function setMetaContent(html, attr, key, value) {
+  const pattern = new RegExp("(<meta " + attr + "=\"" + key + "\" content=\")[^\"]*(\")");
+  if (!pattern.test(html)) return html;
+  return html.replace(pattern, "$1" + esc(value) + "$2");
+}
+
+function replaceJsonLd(html, obj) {
+  const stripped = html.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+  return stripped.replace("</head>", jsonScript(obj) + "\n</head>");
+}
+
+function ensureDescribedBy(html, href) {
+  if (html.includes('rel="describedby"')) return html;
+  return html.replace(
+    /<link rel="canonical" href="[^"]+">/,
+    function (match) {
+      return match + "\n  <link rel=\"describedby\" href=\"" + href + "\">";
+    }
+  );
+}
+
+function stampPage(rel, opts) {
+  const file = path.join(root, rel);
+  let html = fs.readFileSync(file, "utf8");
+  if (opts.title) {
+    html = html.replace(/<title>[^<]*<\/title>/, "<title>" + esc(opts.title) + "</title>");
+    html = setMetaContent(html, "property", "og:title", opts.title);
+    html = setMetaContent(html, "name", "twitter:title", opts.title);
+  }
+  if (opts.description) {
+    html = setMetaContent(html, "name", "description", opts.description);
+    html = setMetaContent(html, "property", "og:description", opts.description);
+    html = setMetaContent(html, "name", "twitter:description", opts.description);
+  }
+  html = ensureDescribedBy(html, opts.describedby);
+  html = replaceJsonLd(html, opts.jsonld);
+  fs.writeFileSync(file, html.endsWith("\n") ? html : html + "\n");
+}
+
+function stampHandwritten() {
+  const home = {
+    title: COPY.homeTitle,
+    description: COPY.homeDescription,
+    jsonld: homeLd()
+  };
+  stampPage("index.html", Object.assign({ describedby: "llms.txt" }, home));
+  ["tiktok/index.html", "instagram/index.html", "pinterest/index.html", "youtube/index.html"].forEach(function (rel) {
+    stampPage(rel, Object.assign({ describedby: "../llms.txt" }, home));
+  });
+  stampPage("newsletter/index.html", {
+    describedby: "../llms.txt",
+    jsonld: newsletterLd()
+  });
+  stampPage("videos/index.html", {
+    title: "Videos · High-heat alien romance clips · Nova Thalen",
+    description: "Book trailers and promo clips from Nova Thalen's high-heat spicy alien romance universes. Every published book can be read with Kindle+.",
+    describedby: "../llms.txt",
+    jsonld: videosLd()
+  });
+  stampPage("privacy.html", {
+    title: "Privacy · Nova Thalen email list",
+    description: "How Nova Thalen uses Kit for the reader email list. Addresses are never sold, and you can unsubscribe with one click.",
+    describedby: "llms.txt",
+    jsonld: simplePageLd({
+      url: siteUrl() + "/privacy.html",
+      name: "Privacy · Nova Thalen email list",
+      description: "How Nova Thalen uses Kit for the reader email list. Addresses are never sold, and you can unsubscribe with one click.",
+      crumbs: [
+        { name: "Nova Thalen", item: siteUrl() + "/" },
+        { name: "Privacy", item: siteUrl() + "/privacy.html" }
+      ]
+    })
+  });
+  stampPage("series.html", {
+    describedby: "llms.txt",
+    jsonld: simplePageLd({
+      url: siteUrl() + "/series.html",
+      name: "Series · Nova Thalen",
+      description: "A Nova Thalen series in reading order. Every book can be read with Kindle+.",
+      crumbs: [
+        { name: "Nova Thalen", item: siteUrl() + "/" },
+        { name: "Series", item: siteUrl() + "/series.html" }
+      ]
+    })
+  });
+  stampPage("videos.html", {
+    describedby: "llms.txt",
+    jsonld: videosLd()
+  });
+  stampPage("404.html", {
+    describedby: "llms.txt",
+    jsonld: simplePageLd({
+      url: siteUrl() + "/",
+      name: "Page not found · Nova Thalen",
+      description: "That page is not on the Nova Thalen site.",
+      crumbs: [
+        { name: "Nova Thalen", item: siteUrl() + "/" }
+      ]
+    })
   });
 }
 
@@ -780,7 +1334,7 @@ function generate() {
       imageAlt: coverAlt(series, first),
       currentPath: series.path,
       bodyAttr: "data-page=\"series-page\" data-base=\"../\" data-series=\"" + esc(series.id) + "\" style=\"--accent:" + accentOf(series) + "\"",
-      jsonld: [personLd(), seriesLd(series)],
+      jsonld: [seriesPageLd(series)],
       main: seriesMain(series)
     }));
     books.forEach(function (book) {
@@ -794,14 +1348,29 @@ function generate() {
         imageAlt: coverAlt(series, book),
         currentPath: series.path,
         bodyAttr: "data-page=\"book\" data-base=\"../../\" data-series=\"" + esc(series.id) + "\" style=\"--accent:" + accentOf(series) + "\"",
-        jsonld: [personLd(), bookLd(series, book), breadcrumbLd(series, book)],
+        jsonld: [bookPageLd(series, book)],
         main: bookMain(series, book, books)
       }));
     });
   });
 
+  write("about.html", documentHtml({
+    prefix: "",
+    title: COPY.aboutTitle,
+    description: COPY.aboutDescription,
+    canonical: siteUrl() + "/about.html",
+    image: siteUrl() + "/covers/starlit-01.jpg",
+    imageAlt: "Claimed by The Alien Guardian by Nova Thalen, book 1 of Starlit Mates Universe cover",
+    currentPath: "",
+    currentPage: "about",
+    bodyAttr: "data-page=\"about\"",
+    jsonld: [aboutLd()],
+    main: aboutMain()
+  }));
+
   replaceMarked("index.html", "<!-- books:start -->", "<!-- books:end -->", homeGrid());
   replaceMarked("series.html", "<!-- canonical-series:start -->", "<!-- canonical-series:end -->", canonicalScript());
+  stampHandwritten();
   writeSitemap();
   ensureGoogleTag();
   assertSite();
