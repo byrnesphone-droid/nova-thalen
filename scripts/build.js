@@ -223,7 +223,7 @@ function nav(prefix, currentPath) {
     const current = series.path === currentPath ? " aria-current=\"page\"" : "";
     return "        <a href=\"" + esc(prefix + series.path + "/") + "\"" + current + ">" + esc(series.name) + "</a>";
   });
-  links.push("        <a href=\"" + esc(prefix + "videos.html") + "\">Videos</a>");
+  links.push("        <a href=\"" + esc(prefix + "videos/") + "\">Videos</a>");
   links.push("        <a href=\"" + esc(prefix + "about.html") + "\">About</a>");
   return links.join("\n");
 }
@@ -435,7 +435,7 @@ function seriesMain(series) {
     "    <section class=\"books\" aria-label=\"Books in reading order\">",
     booksHtml,
     "    </section>",
-    "    <p class=\"more\"><a class=\"text-link\" href=\"" + esc(prefix + "videos.html#" + series.id) + "\">Watch the clips</a></p>",
+    "    <p class=\"more\"><a class=\"text-link\" href=\"" + esc(prefix + "videos/#" + (series.path || series.id)) + "\">Watch the clips</a></p>",
     newsletter(prefix),
     "  </div>"
   ].filter(function (line) { return line !== ""; }).join("\n");
@@ -499,6 +499,8 @@ function removeGenerated() {
   fs.readdirSync(root).forEach(function (name) {
     // Printed in the books. Handwritten, so a rebuild must not delete it.
     if (name === "newsletter") return;
+    // Handwritten Videos showcase. A rebuild must not delete it.
+    if (name === "videos") return;
     const dir = path.join(root, name);
     const index = path.join(dir, "index.html");
     if (!fs.existsSync(index) || !fs.statSync(dir).isDirectory()) return;
@@ -542,7 +544,7 @@ function xml(value) {
 
 function writeSitemap() {
   const lastmod = new Date().toISOString().slice(0, 10);
-  const paths = ["/", "/about.html", "/videos.html", "/privacy.html", "/newsletter/"];
+  const paths = ["/", "/about.html", "/videos/", "/privacy.html", "/newsletter/"];
   data.series.forEach(function (series) {
     paths.push("/" + series.path + "/");
   });
@@ -601,8 +603,9 @@ function assertSite() {
     const rel = path.relative(root, file);
     if (html.split(GOOGLE).length - 1 !== 1) throw new Error("Google tag count in " + rel);
     if (html.split(PINTEREST).length - 1 !== 1) throw new Error("Pinterest tag count in " + rel);
-    // The handwritten newsletter page offers a free standalone novella. Other pages still ban that wording.
-    if (rel !== path.join("newsletter", "index.html") && new RegExp("\\b" + "fr" + "ee" + "\\b", "i").test(html)) throw new Error("Unexpected offer wording in " + rel);
+    // The handwritten newsletter page and the Videos showcase CTA may call the exclusive novella free.
+    const offerPages = [path.join("newsletter", "index.html"), path.join("videos", "index.html")];
+    if (!offerPages.includes(rel) && new RegExp("\\b" + "fr" + "ee" + "\\b", "i").test(html)) throw new Error("Unexpected offer wording in " + rel);
     const blocked = new RegExp(["Ja", "son"].join("") + "|" + ["Byr", "nes"].join(""), "i");
     if (blocked.test(html)) throw new Error("Forbidden name in " + rel);
     if (/£|\$\s?\d|\bprice\b/i.test(html)) throw new Error("Price string in " + rel);
@@ -658,6 +661,12 @@ function assertSite() {
   });
   if (!sitemap.includes("<lastmod>")) throw new Error("Sitemap missing lastmod");
   if (!sitemap.includes(siteUrl() + "/newsletter/")) throw new Error("Sitemap missing the permanent newsletter URL");
+  if (!sitemap.includes(siteUrl() + "/videos/")) throw new Error("Sitemap missing the Videos showcase URL");
+  const videosPage = path.join(root, "videos", "index.html");
+  if (!fs.existsSync(videosPage)) throw new Error("Permanent videos page missing");
+  const videosHtml = fs.readFileSync(videosPage, "utf8");
+  if (videosHtml.includes(MARK)) throw new Error("Videos page must stay handwritten");
+  if (!videosHtml.includes(siteUrl() + "/videos/")) throw new Error("Videos canonical missing");
   const newsletterPage = path.join(root, "newsletter", "index.html");
   if (!fs.existsSync(newsletterPage)) throw new Error("Permanent newsletter page missing");
   const newsletterHtml = fs.readFileSync(newsletterPage, "utf8");

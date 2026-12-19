@@ -291,7 +291,7 @@
         || (folder && pathName.indexOf("/" + folder + "/") !== -1);
       return '<a href="' + esc(seriesHref(series)) + '"' + (current ? ' aria-current="page"' : "") + ">" + esc(series.name) + "</a>";
     }).join("");
-    html += '<a href="' + esc(rootRel("videos.html")) + '"' + (page === "videos" ? ' aria-current="page"' : "") + ">Videos</a>";
+    html += '<a href="' + esc(rootRel("videos/")) + '"' + (page === "videos" ? ' aria-current="page"' : "") + ">Videos</a>";
     html += '<a href="' + esc(rootRel("about.html")) + '"' + (page === "about" ? ' aria-current="page"' : "") + ">About</a>";
     html += '<a href="' + esc(rootRel("newsletter/")) + '"' + (page === "newsletter" ? ' aria-current="page"' : "") + ">Newsletter</a>";
     nav.innerHTML = html;
