@@ -92,6 +92,7 @@ Edit the catalogue, then run `node scripts/build.js`. Do not hand-edit files und
 - `series.html?s=starlit-mates-universe`, `series.html?s=the-exiled-bonds` and `series.html?s=the-nocturne-covenant` still render for old links. The head script points `<link rel="canonical">` at the matching new series page. Site navigation links to the new series pages.
 - Links, styles, scripts and images inside the site stay relative (`../../covers/...` from a book page). Canonical and Open Graph URLs stay absolute on `https://novathalen.pages.dev/`.
 - `/newsletter/` is the permanent signup page. The address `https://novathalen.pages.dev/newsletter/` is printed in the back of the books and must never change.
+- The top navigation lists Starlit Mates, The Exiled Bonds and The Nocturne Covenant, then Videos, About and Newsletter. The header brand places the circular portrait `brand/nova-thalen-avatar.jpg` immediately before the name Nova Thalen. The Person JSON-LD uses `brand/nova-thalen-portrait.jpg`.
 - `sitemap.xml` lists `/`, `/about.html`, `/videos/`, `/privacy.html`, `/newsletter/`, all three series folders and every book page.
 - `/llms.txt` summarises the pen name, heat level, tropes, reading orders and canonical URLs for AI retrieval. It does not mention unlisted share files.
 

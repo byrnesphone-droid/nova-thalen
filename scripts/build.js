@@ -242,6 +242,7 @@ function personNode() {
     "@id": authorId(),
     name: "Nova Thalen",
     url: siteUrl() + "/",
+    image: "https://novathalen.pages.dev/brand/nova-thalen-portrait.jpg",
     jobTitle: "Author",
     description: "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Every published book can be read with Kindle+.",
     sameAs: [
@@ -495,10 +496,20 @@ function cardStoreLinks(book) {
   ].join("\n              ");
 }
 
+function navLabel(series) {
+  if (series.path === "starlit-mates") return "Starlit Mates";
+  if (series.path === "exiled-bonds") return "The Exiled Bonds";
+  return series.name;
+}
+
+function brandLink(prefix) {
+  return "<a class=\"brand\" href=\"" + esc(prefix + "index.html") + "\"><img class=\"brand-avatar\" src=\"" + esc(prefix + "brand/nova-thalen-avatar.jpg") + "\" width=\"36\" height=\"36\" alt=\"\" aria-hidden=\"true\"> Nova Thalen</a>";
+}
+
 function nav(prefix, currentPath, currentPage) {
   const links = data.series.map(function (series) {
     const current = series.path === currentPath ? " aria-current=\"page\"" : "";
-    return "        <a href=\"" + esc(prefix + series.path + "/") + "\"" + current + ">" + esc(series.name) + "</a>";
+    return "        <a href=\"" + esc(prefix + series.path + "/") + "\"" + current + ">" + esc(navLabel(series)) + "</a>";
   });
   links.push("        <a href=\"" + esc(prefix + "videos/") + "\"" + (currentPage === "videos" ? " aria-current=\"page\"" : "") + ">Videos</a>");
   links.push("        <a href=\"" + esc(prefix + "about.html") + "\"" + (currentPage === "about" ? " aria-current=\"page\"" : "") + ">About</a>");
@@ -596,7 +607,7 @@ function documentHtml(opts) {
     "<a class=\"skip\" href=\"#content\">Skip to content</a>",
     "<header class=\"site-header\">",
     "  <div class=\"wrap bar\">",
-    "    <a class=\"brand\" href=\"" + esc(prefix + "index.html") + "\">Nova Thalen</a>",
+    "    " + brandLink(prefix),
     "    <button class=\"nav-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"site-nav\">Menu</button>",
     "    <nav id=\"site-nav\" class=\"nav-panel\" aria-label=\"Primary\">",
     nav(prefix, opts.currentPath, opts.currentPage),
@@ -1034,6 +1045,22 @@ function assertSite() {
     if (/£|\$\s?\d|\bprice\b/i.test(html)) throw new Error("Price string in " + rel);
     if (html.includes("bound-to-the-exile-commander.pdf")) throw new Error("Unlisted PDF linked in " + rel);
     if (/(?:href|src)="\/(?!\/)/.test(html)) throw new Error("Root-absolute path in " + rel);
+    const brand = html.match(/<a class="brand"[^>]*>[\s\S]*?<\/a>/);
+    if (!brand) throw new Error("Brand link missing in " + rel);
+    if (!/<img class="brand-avatar"[^>]*>\s*Nova Thalen/.test(brand[0])) {
+      throw new Error("Portrait missing before Nova Thalen in " + rel);
+    }
+    if (!/src="(?:\.\.\/)*brand\/nova-thalen-avatar\.jpg"/.test(brand[0])) {
+      throw new Error("Avatar path missing in " + rel);
+    }
+    const navBlock = html.match(/<nav id="site-nav"[^>]*>[\s\S]*?<\/nav>/);
+    if (!navBlock) throw new Error("Primary nav missing in " + rel);
+    if (!/href="(?:\.\.\/)*nocturne-covenant\/"/.test(navBlock[0])) {
+      throw new Error("Nocturne Covenant nav link missing in " + rel);
+    }
+    if (!html.includes("\"image\": \"https://novathalen.pages.dev/brand/nova-thalen-portrait.jpg\"")) {
+      throw new Error("Person portrait missing in JSON-LD for " + rel);
+    }
     const jsonBlocks = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
     jsonBlocks.forEach(function (block) {
       JSON.parse(block.replace(/<\/?script[^>]*>/g, ""));
@@ -1309,6 +1336,18 @@ function ensureDescribedBy(html, href) {
   );
 }
 
+function stampChrome(html, prefix, currentPath, currentPage) {
+  const brandPattern = /<a class="brand" href="[^"]*">[\s\S]*?<\/a>/;
+  if (!brandPattern.test(html)) throw new Error("Brand link missing while stamping chrome");
+  html = html.replace(brandPattern, brandLink(prefix));
+  const navPattern = /<nav id="site-nav" class="nav-panel" aria-label="Primary">[\s\S]*?<\/nav>/;
+  if (!navPattern.test(html)) throw new Error("Primary nav missing while stamping chrome");
+  return html.replace(
+    navPattern,
+    "<nav id=\"site-nav\" class=\"nav-panel\" aria-label=\"Primary\">\n" + nav(prefix, currentPath, currentPage) + "\n    </nav>"
+  );
+}
+
 function stampPage(rel, opts) {
   const file = path.join(root, rel);
   let html = fs.readFileSync(file, "utf8");
@@ -1324,6 +1363,7 @@ function stampPage(rel, opts) {
   }
   html = ensureDescribedBy(html, opts.describedby);
   html = replaceJsonLd(html, opts.jsonld);
+  if (opts.chrome) html = stampChrome(html, opts.chrome.prefix, opts.chrome.currentPath, opts.chrome.currentPage);
   fs.writeFileSync(file, html.endsWith("\n") ? html : html + "\n");
 }
 
@@ -1333,19 +1373,21 @@ function stampHandwritten() {
     description: COPY.homeDescription,
     jsonld: homeLd()
   };
-  stampPage("index.html", Object.assign({ describedby: "llms.txt" }, home));
+  stampPage("index.html", Object.assign({ describedby: "llms.txt", chrome: { prefix: "", currentPath: "", currentPage: "home" } }, home));
   ["tiktok/index.html", "instagram/index.html", "pinterest/index.html", "youtube/index.html"].forEach(function (rel) {
-    stampPage(rel, Object.assign({ describedby: "../llms.txt" }, home));
+    stampPage(rel, Object.assign({ describedby: "../llms.txt", chrome: { prefix: "../", currentPath: "", currentPage: "home" } }, home));
   });
   stampPage("newsletter/index.html", {
     describedby: "../llms.txt",
-    jsonld: newsletterLd()
+    jsonld: newsletterLd(),
+    chrome: { prefix: "../", currentPath: "", currentPage: "newsletter" }
   });
   stampPage("videos/index.html", {
     title: "Videos · High-heat alien romance clips · Nova Thalen",
     description: "Book trailers and promo clips from Nova Thalen's high-heat spicy alien romance universes. Every published book can be read with Kindle+.",
     describedby: "../llms.txt",
-    jsonld: videosLd()
+    jsonld: videosLd(),
+    chrome: { prefix: "../", currentPath: "", currentPage: "videos" }
   });
   stampPage("privacy.html", {
     title: "Privacy · Nova Thalen email list",
@@ -1359,7 +1401,8 @@ function stampHandwritten() {
         { name: "Nova Thalen", item: siteUrl() + "/" },
         { name: "Privacy", item: siteUrl() + "/privacy.html" }
       ]
-    })
+    }),
+    chrome: { prefix: "", currentPath: "", currentPage: "privacy" }
   });
   stampPage("series.html", {
     describedby: "llms.txt",
@@ -1371,11 +1414,13 @@ function stampHandwritten() {
         { name: "Nova Thalen", item: siteUrl() + "/" },
         { name: "Series", item: siteUrl() + "/series.html" }
       ]
-    })
+    }),
+    chrome: { prefix: "", currentPath: "", currentPage: "series" }
   });
   stampPage("videos.html", {
     describedby: "llms.txt",
-    jsonld: videosLd()
+    jsonld: videosLd(),
+    chrome: { prefix: "", currentPath: "", currentPage: "videos" }
   });
   stampPage("404.html", {
     describedby: "llms.txt",
@@ -1386,7 +1431,8 @@ function stampHandwritten() {
       crumbs: [
         { name: "Nova Thalen", item: siteUrl() + "/" }
       ]
-    })
+    }),
+    chrome: { prefix: "", currentPath: "", currentPage: "missing" }
   });
 }
 
