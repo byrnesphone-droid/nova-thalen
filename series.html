@@ -16,7 +16,8 @@
   (function () {
     var pages = {
       "starlit-mates-universe": "https://novathalen.pages.dev/starlit-mates/",
-      "the-exiled-bonds": "https://novathalen.pages.dev/exiled-bonds/"
+      "the-exiled-bonds": "https://novathalen.pages.dev/exiled-bonds/",
+      "the-nocturne-covenant": "https://novathalen.pages.dev/nocturne-covenant/"
     };
     var slug = new URLSearchParams(location.search).get("s");
     var href = pages[slug];
@@ -54,6 +55,7 @@
         "@id": "https://novathalen.pages.dev/#author",
         "name": "Nova Thalen",
         "url": "https://novathalen.pages.dev/",
+        "image": "https://novathalen.pages.dev/brand/nova-thalen-portrait.jpg",
         "jobTitle": "Author",
         "description": "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Every published book can be read with Kindle+.",
         "sameAs": [
@@ -123,16 +125,23 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="index.html">Nova Thalen</a>
+    <a class="brand" href="index.html"><img class="brand-avatar" src="brand/nova-thalen-avatar.jpg" width="36" height="36" alt="" aria-hidden="true"> Nova Thalen</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" class="nav-panel" aria-label="Primary"></nav>
+    <nav id="site-nav" class="nav-panel" aria-label="Primary">
+        <a href="starlit-mates/">Starlit Mates</a>
+        <a href="exiled-bonds/">The Exiled Bonds</a>
+        <a href="nocturne-covenant/">The Nocturne Covenant</a>
+        <a href="videos/">Videos</a>
+        <a href="about.html">About</a>
+        <a href="newsletter/">Newsletter</a>
+    </nav>
   </div>
 </header>
 <main id="content" tabindex="-1">
   <div class="wrap">
     <p class="reading-line" data-reading-line>Every book can be read with Kindle+</p>
     <div id="series-root"></div>
-    <noscript><p class="notice">This series page loads from the catalogue with JavaScript. Every book can be read with Kindle+.</p></noscript>
+    <noscript><p class="notice">This series page loads from the catalogue with JavaScript. Every book can be read with Kindle+. Open <a href="starlit-mates/">Starlit Mates Universe</a>, <a href="exiled-bonds/">The Exiled Bonds Universe</a> or <a href="nocturne-covenant/">The Nocturne Covenant</a>. Nocturne Covenant Books 1 to 3: <a href="books/claimed-by-the-ash-lord/">Claimed by the Ash Lord</a>, <a href="books/bound-to-the-white-inquisitor/">Bound to the White Inquisitor</a> and <a href="books/oath-of-the-bone-eater/">Oath of the Bone-Eater</a>.</p></noscript>
     <aside class="newsletter newsletter-compact" id="newsletter" aria-labelledby="newsletter-heading">
       <h2 id="newsletter-heading">Stormbound to the Tidewarden</h2>
       <p>Claim <em>Stormbound to the Tidewarden</em>, Nova Thalen's free exclusive ~100-page high-heat, very spicy standalone alien romance novella. Completely independent of all three universes, never sold on Amazon, delivered straight to your inbox, 18+ with a guaranteed happy ending, plus release updates across Starlit Mates, The Exiled Bonds and The Nocturne Covenant.</p>

@@ -24,7 +24,7 @@ const SHOP = {
 const COPY = {
   homeTitle: "Nova Thalen · High-heat spicy alien romance",
   homeDescription: "Nova Thalen writes high-heat, very spicy alien romance for readers 18+. Complete series, fated mates, HEA endings. Read with Kindle+.",
-  homeIntro: "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Expect explicit love scenes, fierce alien heroes, off-world stakes, complete bingeable series and a guaranteed happily-ever-after. Starlit Mates Universe and The Exiled Bonds Universe are complete. The Nocturne Covenant is coming soon. Every published book can be read with Kindle+.",
+  homeIntro: "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Expect explicit love scenes, fierce alien heroes, off-world stakes, complete bingeable series and a guaranteed happily-ever-after. Starlit Mates Universe and The Exiled Bonds Universe are complete. The Nocturne Covenant is Universe 3, a 12-book dark gothic alien romance, with Books 1 to 3 launching. Every published book can be read with Kindle+.",
   aboutTitle: "About Nova Thalen · Spicy alien romance reader guide",
   aboutDescription: "Nova Thalen writes high-heat spicy alien romance for readers 18+. Tropes, heat level, three universes and where to start. Read with Kindle+.",
   series: {
@@ -37,6 +37,11 @@ const COPY = {
       title: "The Exiled Bonds Universe · Spicy fated-mates romance · Nova Thalen",
       description: "The Exiled Bonds Universe by Nova Thalen: a complete six-book high-heat fated-mates alien romance of exile and survival. Read with Kindle+.",
       intro: "The Exiled Bonds Universe is Nova Thalen's complete six-book high-heat fated-mates alien romance on a hostile world. Exiled commanders, outcast warlords, rogue kings, broken sovereigns and silent emperors, each couple to a guaranteed happy ending, with no cliffhanger. Every book is written for adult readers (18+) and can be read with Kindle+."
+    },
+    "the-nocturne-covenant": {
+      title: "The Nocturne Covenant · Dark gothic alien romance · Nova Thalen",
+      description: "The Nocturne Covenant by Nova Thalen: Universe 3, a 12-book dark gothic alien romance. Books 1 to 3 are launching. Read with Kindle+.",
+      intro: "The Nocturne Covenant is Nova Thalen's Universe 3: a 12-book dark gothic alien romance of ash lords, white inquisitors and bone-eaters. Books 1 to 3 launch first, each with a new couple and a guaranteed happy ending. Every book is written for adult readers (18+) and can be read with Kindle+."
     }
   }
 };
@@ -52,7 +57,7 @@ const ABOUT_FAQ = [
   },
   {
     q: "Where should a new reader start, and what is the reading order?",
-    a: "Start with Book 1 of either complete series and read in order. For Starlit Mates Universe, begin with Claimed by The Alien Guardian. For The Exiled Bonds Universe, begin with Bound to the Exile Commander. The Nocturne Covenant is coming soon and opens with Claimed by the Ash Lord."
+    a: "Start with Book 1 of a series and read in order. For Starlit Mates Universe, begin with Claimed by The Alien Guardian. For The Exiled Bonds Universe, begin with Bound to the Exile Commander. For The Nocturne Covenant, begin with Claimed by the Ash Lord."
   },
   {
     q: "Where can the books be read?",
@@ -60,7 +65,7 @@ const ABOUT_FAQ = [
   },
   {
     q: "Are the series complete?",
-    a: "Yes. Starlit Mates Universe is complete at nine books. The Exiled Bonds Universe is complete at six books. The Nocturne Covenant is a coming-soon 12-book dark gothic alien romance."
+    a: "Starlit Mates Universe is complete at nine books. The Exiled Bonds Universe is complete at six books. The Nocturne Covenant is a 12-book dark gothic alien romance. Books 1 to 3 are launching."
   },
   {
     q: "What is Stormbound to the Tidewarden?",
@@ -155,6 +160,14 @@ function isLive(book) {
   return !!(book && book.status === "live" && shopHref("uk", book.asin) && shopHref("us", book.asin));
 }
 
+const LAUNCH_BADGE = "Launching soon on Amazon UK & Amazon US — Read with Kindle+";
+const NOCTURNE_HEAT = "Explicit love scenes, always her choice. For adult readers (18+).";
+
+function hasHeatLine(text) {
+  const value = String(text || "");
+  return value.includes(HEAT) || value.includes(NOCTURNE_HEAT);
+}
+
 function coverAlt(series, book) {
   return book.title + " by Nova Thalen, book " + book.number + " of " + series.name + " cover";
 }
@@ -229,6 +242,7 @@ function personNode() {
     "@id": authorId(),
     name: "Nova Thalen",
     url: siteUrl() + "/",
+    image: "https://novathalen.pages.dev/brand/nova-thalen-portrait.jpg",
     jobTitle: "Author",
     description: "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Every published book can be read with Kindle+.",
     sameAs: [
@@ -458,7 +472,19 @@ function storeButton(book, kind, label, className) {
 }
 
 function storeLinks(book) {
-  if (!isLive(book)) return "<p class=\"soon-badge\">Coming soon on Kindle</p>";
+  if (!isLive(book)) {
+    const badge = book && book.status === "launching" ? LAUNCH_BADGE : "Coming soon on Kindle";
+    return [
+      "<div class=\"launch-note\">",
+      "<p class=\"soon-badge\">" + esc(badge) + "</p>",
+      "<p class=\"card-links\"><a class=\"text-link\" href=\"#newsletter\">Join the newsletter</a></p>",
+      "<div class=\"store-links\">",
+      "<a class=\"store-link\" href=\"" + esc(AUTHOR.uk) + "\" target=\"_blank\" rel=\"noopener\">Amazon UK author page</a>",
+      "<a class=\"store-link\" href=\"" + esc(AUTHOR.us) + "\" target=\"_blank\" rel=\"noopener\">Amazon US author page</a>",
+      "</div>",
+      "</div>"
+    ].join("");
+  }
   return "<div class=\"store-links\">" + storeButton(book, "uk", "Amazon UK", "store-link") + storeButton(book, "us", "Amazon US", "store-link") + "</div>";
 }
 
@@ -470,10 +496,20 @@ function cardStoreLinks(book) {
   ].join("\n              ");
 }
 
+function navLabel(series) {
+  if (series.path === "starlit-mates") return "Starlit Mates";
+  if (series.path === "exiled-bonds") return "The Exiled Bonds";
+  return series.name;
+}
+
+function brandLink(prefix) {
+  return "<a class=\"brand\" href=\"" + esc(prefix + "index.html") + "\"><img class=\"brand-avatar\" src=\"" + esc(prefix + "brand/nova-thalen-avatar.jpg") + "\" width=\"36\" height=\"36\" alt=\"\" aria-hidden=\"true\"> Nova Thalen</a>";
+}
+
 function nav(prefix, currentPath, currentPage) {
   const links = data.series.map(function (series) {
     const current = series.path === currentPath ? " aria-current=\"page\"" : "";
-    return "        <a href=\"" + esc(prefix + series.path + "/") + "\"" + current + ">" + esc(series.name) + "</a>";
+    return "        <a href=\"" + esc(prefix + series.path + "/") + "\"" + current + ">" + esc(navLabel(series)) + "</a>";
   });
   links.push("        <a href=\"" + esc(prefix + "videos/") + "\"" + (currentPage === "videos" ? " aria-current=\"page\"" : "") + ">Videos</a>");
   links.push("        <a href=\"" + esc(prefix + "about.html") + "\"" + (currentPage === "about" ? " aria-current=\"page\"" : "") + ">About</a>");
@@ -571,7 +607,7 @@ function documentHtml(opts) {
     "<a class=\"skip\" href=\"#content\">Skip to content</a>",
     "<header class=\"site-header\">",
     "  <div class=\"wrap bar\">",
-    "    <a class=\"brand\" href=\"" + esc(prefix + "index.html") + "\">Nova Thalen</a>",
+    "    " + brandLink(prefix),
     "    <button class=\"nav-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"site-nav\">Menu</button>",
     "    <nav id=\"site-nav\" class=\"nav-panel\" aria-label=\"Primary\">",
     nav(prefix, opts.currentPath, opts.currentPage),
@@ -627,7 +663,7 @@ function bookMain(series, book, books) {
     "      <div class=\"book-copy\">",
     "        <p class=\"book-kicker\">" + esc(series.name) + " · Book " + Number(book.number) + " of " + Number(planned) + "</p>",
     "        <h1>" + esc(book.title) + "</h1>",
-    "        <p class=\"book-cite\">" + esc(book.title) + " is a high-heat spicy alien romance by Nova Thalen, Book " + Number(book.number) + " of " + Number(planned) + " in the " + esc(series.name) + ", written for adult readers (18+). Every published book can be read with Kindle+.</p>",
+    "        <p class=\"book-cite\">" + esc(book.title) + " is a " + (series.id === "the-nocturne-covenant" ? "dark gothic alien romance" : "high-heat spicy alien romance") + " by Nova Thalen, Book " + Number(book.number) + " of " + Number(planned) + " in " + (/^The\s/.test(series.name) ? esc(series.name) : "the " + esc(series.name)) + ", written for adult readers (18+). Every published book can be read with Kindle+.</p>",
     who.trimEnd(),
     tagline.trimEnd(),
     "        <div class=\"description\">",
@@ -706,8 +742,10 @@ function seriesMain(series) {
 function aboutMain() {
   const starlit = data.series.filter(function (series) { return series.id === "starlit-mates-universe"; })[0];
   const exiled = data.series.filter(function (series) { return series.id === "the-exiled-bonds"; })[0];
+  const nocturne = data.series.filter(function (series) { return series.id === "the-nocturne-covenant"; })[0];
   const starlitFirst = booksInOrder(starlit)[0];
   const exiledFirst = booksInOrder(exiled)[0];
+  const nocturneFirst = booksInOrder(nocturne)[0];
   const tropes = TROPES.map(function (trope) {
     return [
       "        <li class=\"trope-card\">",
@@ -735,7 +773,7 @@ function aboutMain() {
     "    <section class=\"about-section\" aria-labelledby=\"overview-heading\">",
     "      <h2 id=\"overview-heading\">Author and genre overview</h2>",
     "      <p>Nova Thalen is the author of high-heat alien romance. Each novel is written for adult readers aged 18 and over, with passionate, explicit love scenes on the page. The heroes are alien guardians, warlords, princes, commanders, emperors and dark lords. The stories move through rescue, survival and intergalactic stakes, then close on a guaranteed happily-ever-after.</p>",
-    "      <p>Two universes are complete and listed in reading order on this site: the nine-book Starlit Mates Universe and the six-book The Exiled Bonds Universe. The Nocturne Covenant, a coming-soon 12-book dark gothic alien romance, is the third universe. Published books are available on Amazon UK and Amazon US, and every published book can be read with Kindle+.</p>",
+    "      <p>Two universes are complete and listed in reading order on this site: the nine-book Starlit Mates Universe and the six-book The Exiled Bonds Universe. The Nocturne Covenant is Universe 3, a 12-book dark gothic alien romance. Books 1 to 3 are launching. Published books are available on Amazon UK and Amazon US, and every published book can be read with Kindle+.</p>",
     "      <p class=\"author-links\">Nova Thalen on <a href=\"" + esc(AUTHOR.uk) + "\" target=\"_blank\" rel=\"noopener\">Amazon UK</a> and <a href=\"" + esc(AUTHOR.us) + "\" target=\"_blank\" rel=\"noopener\">Amazon US</a>.</p>",
     "    </section>",
     "    <section class=\"about-section\" aria-labelledby=\"tropes-heading\">",
@@ -747,7 +785,7 @@ function aboutMain() {
     "    </section>",
     "    <section class=\"about-section\" aria-labelledby=\"universes-heading\">",
     "      <h2 id=\"universes-heading\">The three universes: where to start</h2>",
-    "      <p>Each universe stands alone. Start with Book 1 of a complete series, or join the newsletter for Nocturne Covenant release alerts.</p>",
+    "      <p>Each universe stands alone. Start with Book 1 of a series and read in order.</p>",
     "      <article class=\"universe-card universe-starlit\">",
     "        <p class=\"universe-kicker\">Universe 1 · 9 books · complete</p>",
     "        <h3>Starlit Mates Universe</h3>",
@@ -763,11 +801,11 @@ function aboutMain() {
     "        <p class=\"card-links\"><a class=\"text-link\" href=\"exiled-bonds/\">Open The Exiled Bonds Universe</a><a class=\"text-link\" href=\"books/" + esc(slugify(exiledFirst.title)) + "/\">Start here: Book 1</a></p>",
     "      </article>",
     "      <article class=\"universe-card universe-nocturne\">",
-    "        <p class=\"universe-kicker\">Universe 3 · 12 books · coming soon</p>",
+    "        <p class=\"universe-kicker\">Universe 3 · 12 books · launching</p>",
     "        <h3>The Nocturne Covenant</h3>",
-    "        <p>A coming-soon 12-book sinister dark gothic alien romance of ancient oaths, shadowed courts and dangerous alien lords. It opens with <em>Claimed by the Ash Lord</em>, <em>Bound to the White Inquisitor</em> and <em>Oath of the Bone-Eater</em>.</p>",
-    "        <p><img src=\"covers/nocturne-01.jpg\" width=\"600\" height=\"960\" alt=\"Claimed by the Ash Lord by Nova Thalen, book 1 of The Nocturne Covenant cover\" loading=\"lazy\" decoding=\"async\"></p>",
-    "        <p class=\"card-links\"><a class=\"text-link\" href=\"newsletter/\">Get Nocturne Covenant release alerts</a></p>",
+    "        <p>Dark gothic alien romance of ash lords, white inquisitors and bone-eaters. Each book follows a new couple. Start with Book 1, <a href=\"books/" + esc(slugify(nocturneFirst.title)) + "/\">" + esc(nocturneFirst.title) + "</a>. Books 1 to 3 are launching: <a href=\"books/claimed-by-the-ash-lord/\">Claimed by the Ash Lord</a>, <a href=\"books/bound-to-the-white-inquisitor/\">Bound to the White Inquisitor</a> and <a href=\"books/oath-of-the-bone-eater/\">Oath of the Bone-Eater</a>.</p>",
+    "        <p><img src=\"" + esc(nocturneFirst.cover) + "\" width=\"" + Number(nocturneFirst.cover_width) + "\" height=\"" + Number(nocturneFirst.cover_height) + "\" alt=\"" + esc(coverAlt(nocturne, nocturneFirst)) + "\" loading=\"lazy\" decoding=\"async\"></p>",
+    "        <p class=\"card-links\"><a class=\"text-link\" href=\"nocturne-covenant/\">Open The Nocturne Covenant</a><a class=\"text-link\" href=\"books/" + esc(slugify(nocturneFirst.title)) + "/\">Start here: Book 1</a></p>",
     "      </article>",
     "    </section>",
     "    <section class=\"about-section about-faq\" aria-labelledby=\"faq-heading\">",
@@ -1007,6 +1045,22 @@ function assertSite() {
     if (/£|\$\s?\d|\bprice\b/i.test(html)) throw new Error("Price string in " + rel);
     if (html.includes("bound-to-the-exile-commander.pdf")) throw new Error("Unlisted PDF linked in " + rel);
     if (/(?:href|src)="\/(?!\/)/.test(html)) throw new Error("Root-absolute path in " + rel);
+    const brand = html.match(/<a class="brand"[^>]*>[\s\S]*?<\/a>/);
+    if (!brand) throw new Error("Brand link missing in " + rel);
+    if (!/<img class="brand-avatar"[^>]*>\s*Nova Thalen/.test(brand[0])) {
+      throw new Error("Portrait missing before Nova Thalen in " + rel);
+    }
+    if (!/src="(?:\.\.\/)*brand\/nova-thalen-avatar\.jpg"/.test(brand[0])) {
+      throw new Error("Avatar path missing in " + rel);
+    }
+    const navBlock = html.match(/<nav id="site-nav"[^>]*>[\s\S]*?<\/nav>/);
+    if (!navBlock) throw new Error("Primary nav missing in " + rel);
+    if (!/href="(?:\.\.\/)*nocturne-covenant\/"/.test(navBlock[0])) {
+      throw new Error("Nocturne Covenant nav link missing in " + rel);
+    }
+    if (!html.includes("\"image\": \"https://novathalen.pages.dev/brand/nova-thalen-portrait.jpg\"")) {
+      throw new Error("Person portrait missing in JSON-LD for " + rel);
+    }
     const jsonBlocks = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
     jsonBlocks.forEach(function (block) {
       JSON.parse(block.replace(/<\/?script[^>]*>/g, ""));
@@ -1029,7 +1083,7 @@ function assertSite() {
     });
     booksInOrder(series).forEach(function (book) {
       const description = (book.description || []).join(" ");
-      if (!description.includes(HEAT)) throw new Error("Heat line missing in catalogue for " + book.title);
+      if (!hasHeatLine(description)) throw new Error("Heat line missing in catalogue for " + book.title);
       const file = path.join(root, "books", slugify(book.title), "index.html");
       const html = fs.readFileSync(file, "utf8");
       bookFiles.push(file);
@@ -1038,7 +1092,9 @@ function assertSite() {
         if (!html.includes(esc(paragraph))) throw new Error("Description drifted for " + book.title);
       });
       if (book.tagline && !html.includes(esc(book.tagline))) throw new Error("Tagline missing " + book.title);
-      if (!html.includes(HEAT)) throw new Error("Heat line missing on page " + book.title);
+      if (!hasHeatLine(html)) throw new Error("Heat line missing on page " + book.title);
+      if (!isLive(book) && !html.includes(esc(LAUNCH_BADGE))) throw new Error("Launch badge missing " + book.title);
+      if (!isLive(book) && !html.includes("href=\"#newsletter\"")) throw new Error("Newsletter launch link missing " + book.title);
       ["uk", "us"].forEach(function (kind) {
         const href = shopHref(kind, book.asin);
         if (href && !html.includes(href)) throw new Error("Shop link missing " + book.title);
@@ -1058,7 +1114,7 @@ function assertSite() {
       if (!html.includes("content=\"" + esc(meta) + "\"")) throw new Error("Meta missing " + book.title + " (" + meta.length + ")");
     });
   });
-  if (bookFiles.length !== 15) throw new Error("Expected 15 book pages, found " + bookFiles.length);
+  if (bookFiles.length !== 18) throw new Error("Expected 18 book pages, found " + bookFiles.length);
 
   const homeHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
   data.series.forEach(function (series) {
@@ -1084,6 +1140,10 @@ function assertSite() {
   if (!sitemap.includes("<lastmod>")) throw new Error("Sitemap missing lastmod");
   if (!sitemap.includes(siteUrl() + "/newsletter/")) throw new Error("Sitemap missing the permanent newsletter URL");
   if (!sitemap.includes(siteUrl() + "/videos/")) throw new Error("Sitemap missing the Videos showcase URL");
+  if (!sitemap.includes(siteUrl() + "/nocturne-covenant/")) throw new Error("Sitemap missing The Nocturne Covenant");
+  if (!sitemap.includes(siteUrl() + "/books/claimed-by-the-ash-lord/")) throw new Error("Sitemap missing Claimed by the Ash Lord");
+  if (!sitemap.includes(siteUrl() + "/books/bound-to-the-white-inquisitor/")) throw new Error("Sitemap missing Bound to the White Inquisitor");
+  if (!sitemap.includes(siteUrl() + "/books/oath-of-the-bone-eater/")) throw new Error("Sitemap missing Oath of the Bone-Eater");
   const videosPage = path.join(root, "videos", "index.html");
   if (!fs.existsSync(videosPage)) throw new Error("Permanent videos page missing");
   const videosHtml = fs.readFileSync(videosPage, "utf8");
@@ -1106,6 +1166,8 @@ function assertSite() {
   if (!aboutHtml.includes("<h1>About Nova Thalen</h1>")) throw new Error("About h1 missing");
   if (!aboutHtml.includes("Signature tropes and heat level")) throw new Error("About tropes missing");
   if (!aboutHtml.includes("The Nocturne Covenant")) throw new Error("About Nocturne section missing");
+  if (!aboutHtml.includes("href=\"nocturne-covenant/\"")) throw new Error("About Nocturne series link missing");
+  if (!aboutHtml.includes("href=\"books/claimed-by-the-ash-lord/\"")) throw new Error("About Nocturne book link missing");
   if (!aboutHtml.includes("Reader FAQ")) throw new Error("About FAQ missing");
   if (!aboutHtml.includes("FAQPage")) throw new Error("About FAQ JSON-LD missing");
   if (!aboutHtml.includes("data-sv-form=\"10325725\"")) throw new Error("Kit form missing on about page");
@@ -1123,6 +1185,14 @@ function assertSite() {
   if (/kindle unlimited|\bKU\b/i.test(llms)) throw new Error("llms.txt uses forbidden Kindle wording");
   const blockedName = new RegExp(["Ja", "son"].join("") + "|" + ["Byr", "nes"].join(""), "i");
   if (blockedName.test(llms)) throw new Error("Forbidden name in llms.txt");
+  [
+    siteUrl() + "/nocturne-covenant/",
+    siteUrl() + "/books/claimed-by-the-ash-lord/",
+    siteUrl() + "/books/bound-to-the-white-inquisitor/",
+    siteUrl() + "/books/oath-of-the-bone-eater/"
+  ].forEach(function (url) {
+    if (!llms.includes(url)) throw new Error("llms.txt missing " + url);
+  });
 
   const robots = fs.readFileSync(path.join(root, "robots.txt"), "utf8");
   if (!robots.includes("Disallow: /share/")) throw new Error("robots.txt must disallow /share/");
@@ -1266,6 +1336,18 @@ function ensureDescribedBy(html, href) {
   );
 }
 
+function stampChrome(html, prefix, currentPath, currentPage) {
+  const brandPattern = /<a class="brand" href="[^"]*">[\s\S]*?<\/a>/;
+  if (!brandPattern.test(html)) throw new Error("Brand link missing while stamping chrome");
+  html = html.replace(brandPattern, brandLink(prefix));
+  const navPattern = /<nav id="site-nav" class="nav-panel" aria-label="Primary">[\s\S]*?<\/nav>/;
+  if (!navPattern.test(html)) throw new Error("Primary nav missing while stamping chrome");
+  return html.replace(
+    navPattern,
+    "<nav id=\"site-nav\" class=\"nav-panel\" aria-label=\"Primary\">\n" + nav(prefix, currentPath, currentPage) + "\n    </nav>"
+  );
+}
+
 function stampPage(rel, opts) {
   const file = path.join(root, rel);
   let html = fs.readFileSync(file, "utf8");
@@ -1281,6 +1363,7 @@ function stampPage(rel, opts) {
   }
   html = ensureDescribedBy(html, opts.describedby);
   html = replaceJsonLd(html, opts.jsonld);
+  if (opts.chrome) html = stampChrome(html, opts.chrome.prefix, opts.chrome.currentPath, opts.chrome.currentPage);
   fs.writeFileSync(file, html.endsWith("\n") ? html : html + "\n");
 }
 
@@ -1290,19 +1373,21 @@ function stampHandwritten() {
     description: COPY.homeDescription,
     jsonld: homeLd()
   };
-  stampPage("index.html", Object.assign({ describedby: "llms.txt" }, home));
+  stampPage("index.html", Object.assign({ describedby: "llms.txt", chrome: { prefix: "", currentPath: "", currentPage: "home" } }, home));
   ["tiktok/index.html", "instagram/index.html", "pinterest/index.html", "youtube/index.html"].forEach(function (rel) {
-    stampPage(rel, Object.assign({ describedby: "../llms.txt" }, home));
+    stampPage(rel, Object.assign({ describedby: "../llms.txt", chrome: { prefix: "../", currentPath: "", currentPage: "home" } }, home));
   });
   stampPage("newsletter/index.html", {
     describedby: "../llms.txt",
-    jsonld: newsletterLd()
+    jsonld: newsletterLd(),
+    chrome: { prefix: "../", currentPath: "", currentPage: "newsletter" }
   });
   stampPage("videos/index.html", {
     title: "Videos · High-heat alien romance clips · Nova Thalen",
     description: "Book trailers and promo clips from Nova Thalen's high-heat spicy alien romance universes. Every published book can be read with Kindle+.",
     describedby: "../llms.txt",
-    jsonld: videosLd()
+    jsonld: videosLd(),
+    chrome: { prefix: "../", currentPath: "", currentPage: "videos" }
   });
   stampPage("privacy.html", {
     title: "Privacy · Nova Thalen email list",
@@ -1316,7 +1401,8 @@ function stampHandwritten() {
         { name: "Nova Thalen", item: siteUrl() + "/" },
         { name: "Privacy", item: siteUrl() + "/privacy.html" }
       ]
-    })
+    }),
+    chrome: { prefix: "", currentPath: "", currentPage: "privacy" }
   });
   stampPage("series.html", {
     describedby: "llms.txt",
@@ -1328,11 +1414,13 @@ function stampHandwritten() {
         { name: "Nova Thalen", item: siteUrl() + "/" },
         { name: "Series", item: siteUrl() + "/series.html" }
       ]
-    })
+    }),
+    chrome: { prefix: "", currentPath: "", currentPage: "series" }
   });
   stampPage("videos.html", {
     describedby: "llms.txt",
-    jsonld: videosLd()
+    jsonld: videosLd(),
+    chrome: { prefix: "", currentPath: "", currentPage: "videos" }
   });
   stampPage("404.html", {
     describedby: "llms.txt",
@@ -1343,7 +1431,8 @@ function stampHandwritten() {
       crumbs: [
         { name: "Nova Thalen", item: siteUrl() + "/" }
       ]
-    })
+    }),
+    chrome: { prefix: "", currentPath: "", currentPage: "missing" }
   });
 }
 
