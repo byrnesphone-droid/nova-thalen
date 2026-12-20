@@ -17,6 +17,8 @@ Canonical, Open Graph and sitemap URLs use `https://novathalen.pages.dev/`. Link
 - Live books show Amazon UK and Amazon US buttons. Shop URLs are accepted only when they match the book's exact Amazon Attribution URL in `data/catalogue.json` (`amazon_uk` / `amazon_us`), including `maas=maas_adg_`.
 - 19 Dec: Amazon Attribution links are live sitewide. Author-page links use `author_page.uk` and `author_page.us`.
 - 19 Dec: The Nocturne Covenant series page `/nocturne-covenant/` and Books 1 to 3 are on the site. ASINs are still empty, with `"status": "launching"`. Those pages show “Launching soon on Amazon UK & Amazon US — Read with Kindle+”, a `#newsletter` link and the Amazon UK and Amazon US author pages. Drop the three ASINs and their Amazon Attribution URLs into `data/catalogue.json`, set `status` to `live`, then run `node scripts/build.js` to turn on the Amazon UK and Amazon US Attribution buttons.
+- 20 Dec: Nocturne Covenant Book 1, *Claimed by the Ash Lord*, is live on Kindle (`B0HWZJZN5D`) with Amazon UK and Amazon US Attribution URLs. Books 2 and 3 stay `"status": "launching"` with empty ASINs.
+- 20 Dec: The Exiled Bonds Complete Series Boxset (Books 1–6) is live on Kindle (`B0HWZF31HL`). It sits on `series.boxset`, not in the six numbered books, so the universe stays a complete 6-book series. Cover: `covers/exiled-boxset.jpg`. Page: `/books/the-exiled-bonds-complete-series-boxset/`.
 - All six Exiled Bonds books are live on Kindle, with covers, full descriptions, and Amazon UK and Amazon US buy links: books 1 to 3 (`B0HTXDCPRF`, `B0HTKDJTJX`, `B0HTQKQ9FP`) and books 4 to 6 (`B0HVVLGG8N`, `B0HVWC7BZP`, `B0HTK9LZMY`). The series header still links to the Nova Thalen author pages on Amazon UK and Amazon US.
 - Cover sizes stay on each book. Starlit books 1 to 3 are 600×900. Starlit books 4 to 9, all six Exiled Bonds covers and the three Nocturne Covenant covers are 600×960. The Stormbound to the Tidewarden illustrated cover is 800×1280.
 - The home page names all three series and colours them from the catalogue accent. The book grid is real HTML. Each card keeps the cover and title linked to that book's page, with Amazon UK and Amazon US links underneath for live books, and "Start here: Book 1" opens the first book. Social copies of the home page render the same cards from `js/site.js`.
@@ -78,13 +80,13 @@ Clips are optional objects in the `videos` array with a matching `series_id`.
 
 Set that book's `asin` to the ten-character Kindle ASIN, store the matching Amazon Attribution URLs in `amazon_uk` and `amazon_us`, and set `status` to `live`. Open the bare `https://www.amazon.co.uk/dp/<ASIN>` and `https://www.amazon.com/dp/<ASIN>` pages and confirm the Kindle edition and the title before changing the status. The Amazon UK and Amazon US buttons then replace "Launching soon on Amazon UK & Amazon US — Read with Kindle+" or "Coming soon on Kindle". Leave `status` as `launching` or `coming_soon` if the ASIN is not known. Do not guess an ASIN. Run `node scripts/build.js` after the change so the book page, the series page, the home grid and the sitemap match.
 
-The Nocturne Covenant books waiting for ASINs are `Claimed by the Ash Lord`, `Bound to the White Inquisitor` and `Oath of the Bone-Eater`.
+The Nocturne Covenant books still waiting for ASINs are `Bound to the White Inquisitor` and `Oath of the Bone-Eater`. `Claimed by the Ash Lord` is live (`B0HWZJZN5D`).
 
 Exiled Bonds books 4, 5 and 6 are live: `Claimed by the Broken Sovereign` (`B0HVVLGG8N`), `Promised to the Silent Emperor` (`B0HVWC7BZP`) and `Sealed by the Last Alliance` (`B0HTK9LZMY`).
 
 ## Still pending
 
-- The Exiled Bonds Complete Series Boxset (books 1 to 6) launches on 20 Dec. Do not add it to the site until an ASIN is confirmed.
+- Nocturne Covenant Books 2 and 3 still need confirmed ASINs before they can go live.
 
 ## Pages
 
@@ -93,6 +95,7 @@ Edit the catalogue, then run `node scripts/build.js`. Do not hand-edit files und
 - `/` lists all three series in reading order. Each book card links to its book page from the cover and title, and live books also show Amazon UK and Amazon US links.
 - `/starlit-mates/`, `/exiled-bonds/` and `/nocturne-covenant/` list that series in reading order. `path` on the series is the folder.
 - `/books/<slug>/` is one page per book: the title as the `h1`, the series name and book number, the cover, the tagline, the full description, Amazon UK and Amazon US buttons, previous and next book, and a link back to the series.
+- `/books/the-exiled-bonds-complete-series-boxset/` is the Complete Series Boxset page. It collects Books 1 to 6 and is not numbered as Book 7.
 - `series.html?s=starlit-mates-universe`, `series.html?s=the-exiled-bonds` and `series.html?s=the-nocturne-covenant` still render for old links. The head script points `<link rel="canonical">` at the matching new series page. Site navigation links to the new series pages.
 - Links, styles, scripts and images inside the site stay relative (`../../covers/...` from a book page). Canonical and Open Graph URLs stay absolute on `https://novathalen.pages.dev/`.
 - `/newsletter/` is the permanent signup page. The address `https://novathalen.pages.dev/newsletter/` is printed in the back of the books and must never change.

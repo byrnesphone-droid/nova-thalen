@@ -161,8 +161,21 @@
       .replace(/^-+|-+$/g, "");
   }
 
+  function itemSlug(item) {
+    if (item && typeof item.slug === "string" && /^[a-z0-9-]+$/.test(item.slug)) return item.slug;
+    return bookSlug(item && item.title);
+  }
+
+  function isBoxset(item) {
+    return !!(item && item.kind === "boxset");
+  }
+
+  function seriesBoxset(series) {
+    return series && series.boxset && isBoxset(series.boxset) ? series.boxset : null;
+  }
+
   function bookHref(book) {
-    return rootRel("books/" + bookSlug(book.title) + "/");
+    return rootRel("books/" + itemSlug(book) + "/");
   }
 
   function bookAnchor(book) {
@@ -178,6 +191,9 @@
   }
 
   function coverAlt(series, book) {
+    if (isBoxset(book)) {
+      return book.title + " by Nova Thalen, complete series boxset of " + series.name + " cover";
+    }
     return book.title + " by Nova Thalen, book " + book.number + " of " + series.name + " cover";
   }
 
@@ -354,6 +370,36 @@
       + "</article></li>";
   }
 
+  function boxsetFeature(site, series, headingTag) {
+    var boxset = seriesBoxset(series);
+    if (!boxset || !isLive(site, boxset)) return "";
+    var src = assetSrc(boxset.cover);
+    var href = bookHref(boxset);
+    var heading = headingTag || "h2";
+    var visual = src
+      ? '<a href="' + esc(href) + '"><img src="' + esc(src) + '" width="' + px(boxset.cover_width, 600) + '" height="' + px(boxset.cover_height, 960) + '" alt="' + esc(coverAlt(series, boxset)) + '" decoding="async"></a>'
+      : "";
+    var tagline = boxset.tagline ? '<p class="book-tagline">' + esc(boxset.tagline) + "</p>" : "";
+    var blurb = boxset.blurb ? '<p class="blurb">' + esc(boxset.blurb) + "</p>" : "";
+    var heat = '<p class="boxset-heat">High-heat alien romance with explicit, on-the-page love scenes for adult readers (18+). Every couple reaches a guaranteed happy ending.</p>';
+    var cta = series.cta ? '<p class="cta-badge">' + esc(series.cta) + "</p>" : "";
+    return '<section class="boxset-feature" aria-labelledby="boxset-heading">'
+      + '<article class="book boxset-banner">'
+      + '<div class="book-cover">' + visual + "</div>"
+      + '<div class="book-copy">'
+      + '<p class="book-kicker">Complete Series Boxset · Books 1 to 6</p>'
+      + "<" + heading + ' id="boxset-heading"><a href="' + esc(href) + '">' + esc(boxset.title) + "</a></" + heading + ">"
+      + tagline
+      + blurb
+      + heat
+      + cta
+      + '<div class="store-links">'
+      + storeLink(shopHref(boxset, "uk"), "Amazon UK", boxset)
+      + storeLink(shopHref(boxset, "us"), "Amazon US", boxset)
+      + "</div>"
+      + "</div></article></section>";
+  }
+
   function seriesCard(site, series, seriesIndex) {
     var books = booksInOrder(series);
     var cta = series.cta ? '<p class="cta-badge">' + esc(series.cta) + "</p>" : "";
@@ -374,6 +420,7 @@
       + seriesOverview(series)
       + note
       + cta
+      + boxsetFeature(site, series, "h3")
       + '<ul class="book-grid">'
       + books.map(function (book, index) {
         return bookCard(site, series, book, seriesIndex === 0 && index < 4);
@@ -541,6 +588,7 @@
       + startLink
       + authorLinks(data.site)
       + "</header>"
+      + boxsetFeature(data.site, series, "h2")
       + '<section class="books" aria-label="Books in reading order">'
       + ordered.map(function (book) { return renderBook(data.site, series, book); }).join("")
       + "</section>"

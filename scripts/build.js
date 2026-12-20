@@ -24,7 +24,7 @@ const SEND_TO_KINDLE = {
 const COPY = {
   homeTitle: "Nova Thalen · High-heat spicy alien romance",
   homeDescription: "Nova Thalen writes high-heat, very spicy alien romance for readers 18+. Complete series, fated mates, HEA endings. Read with Kindle+.",
-  homeIntro: "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Expect explicit love scenes, fierce alien heroes, off-world stakes, complete bingeable series and a guaranteed happily-ever-after. Starlit Mates Universe and The Exiled Bonds Universe are complete. The Nocturne Covenant is Universe 3, a 12-book dark gothic alien romance, with Books 1 to 3 launching. Every published book can be read with Kindle+.",
+  homeIntro: "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Expect explicit love scenes, fierce alien heroes, off-world stakes, complete bingeable series and a guaranteed happily-ever-after. Starlit Mates Universe and The Exiled Bonds Universe are complete. The Nocturne Covenant is Universe 3, a 12-book dark gothic alien romance. Book 1 is live on Kindle. Books 2 and 3 are launching soon. Every published book can be read with Kindle+.",
   aboutTitle: "About Nova Thalen · Spicy alien romance reader guide",
   aboutDescription: "Nova Thalen writes high-heat spicy alien romance for readers 18+. Tropes, heat level, three universes and where to start. Read with Kindle+.",
   series: {
@@ -40,8 +40,8 @@ const COPY = {
     },
     "the-nocturne-covenant": {
       title: "The Nocturne Covenant · Dark gothic alien romance · Nova Thalen",
-      description: "The Nocturne Covenant by Nova Thalen: Universe 3, a 12-book dark gothic alien romance. Books 1 to 3 are launching. Read with Kindle+.",
-      intro: "The Nocturne Covenant is Nova Thalen's Universe 3: a 12-book dark gothic alien romance of ash lords, white inquisitors and bone-eaters. Books 1 to 3 launch first, each with a new couple and a guaranteed happy ending. Every book is written for adult readers (18+) and can be read with Kindle+."
+      description: "The Nocturne Covenant by Nova Thalen: a 12-book dark gothic alien romance. Book 1 is live. Books 2 and 3 launch soon. Read with Kindle+.",
+      intro: "The Nocturne Covenant is Nova Thalen's Universe 3: a 12-book dark gothic alien romance of ash lords, white inquisitors and bone-eaters. Book 1, Claimed by the Ash Lord, is live on Kindle. Books 2 and 3 launch soon, each with a new couple and a guaranteed happy ending. Every book is written for adult readers (18+) and can be read with Kindle+."
     }
   }
 };
@@ -65,7 +65,7 @@ const ABOUT_FAQ = [
   },
   {
     q: "Are the series complete?",
-    a: "Starlit Mates Universe is complete at nine books. The Exiled Bonds Universe is complete at six books. The Nocturne Covenant is a 12-book dark gothic alien romance. Books 1 to 3 are launching."
+    a: "Starlit Mates Universe is complete at nine books. The Exiled Bonds Universe is complete at six books. The Nocturne Covenant is a 12-book dark gothic alien romance. Book 1 is live on Kindle. Books 2 and 3 are launching soon."
   },
   {
     q: "What is Stormbound to the Tidewarden?",
@@ -121,10 +121,30 @@ function slugify(title) {
     .replace(/^-+|-+$/g, "");
 }
 
+function itemSlug(item) {
+  if (item && typeof item.slug === "string" && /^[a-z0-9-]+$/.test(item.slug)) return item.slug;
+  return slugify(item && item.title);
+}
+
+function isBoxset(item) {
+  return !!(item && item.kind === "boxset");
+}
+
+function seriesBoxset(series) {
+  return series && series.boxset && isBoxset(series.boxset) ? series.boxset : null;
+}
+
 function booksInOrder(series) {
   return (series.books || []).slice().sort(function (a, b) {
     return Number(a.number) - Number(b.number);
   });
+}
+
+function liveShopItems(series) {
+  const items = booksInOrder(series).slice();
+  const boxset = seriesBoxset(series);
+  if (boxset) items.push(boxset);
+  return items;
 }
 
 function siteUrl() {
@@ -197,6 +217,9 @@ function hasHeatLine(text) {
 }
 
 function coverAlt(series, book) {
+  if (isBoxset(book)) {
+    return book.title + " by Nova Thalen, complete series boxset of " + series.name + " cover";
+  }
   return book.title + " by Nova Thalen, book " + book.number + " of " + series.name + " cover";
 }
 
@@ -218,6 +241,11 @@ function clipMeta(text) {
 }
 
 function bookMeta(book, series) {
+  if (isBoxset(book)) {
+    return fitMeta([
+      "The Exiled Bonds: Complete Series Boxset (Books 1-6) by Nova Thalen. All six novels in one volume. High-heat spicy alien romance. Read with Kindle+."
+    ], book.title);
+  }
   const blurb = String(book.blurb || "").replace(/\s+/g, " ").trim();
   const seriesBit = series.name + " book " + book.number + ".";
   const heatTail = " High-heat spicy alien romance. Read with Kindle+.";
@@ -257,7 +285,7 @@ function seriesId(series) {
 }
 
 function bookUrl(book) {
-  return siteUrl() + "/books/" + slugify(book.title) + "/";
+  return siteUrl() + "/books/" + itemSlug(book) + "/";
 }
 
 function bookId(book) {
@@ -325,6 +353,7 @@ function bookNode(series, book) {
     isPartOf: { "@id": seriesId(series) },
     url: bookUrl(book)
   };
+  if (isBoxset(book)) delete entry.position;
   if (book.cover) entry.image = siteUrl() + "/" + book.cover;
   if (sameAs.length) entry.sameAs = sameAs;
   return entry;
@@ -348,9 +377,12 @@ function seriesNode(series) {
 }
 
 function seriesParts(series) {
-  return booksInOrder(series).map(function (book) {
+  const parts = booksInOrder(series).map(function (book) {
     return bookNode(series, book);
   });
+  const boxset = seriesBoxset(series);
+  if (boxset) parts.push(bookNode(series, boxset));
+  return parts;
 }
 
 function breadcrumbNode(id, items) {
@@ -666,13 +698,45 @@ function pager(books, index) {
   const next = books[index + 1];
   const links = [];
   if (prev) {
-    links.push("      <a class=\"book-nav-prev\" href=\"../" + esc(slugify(prev.title)) + "/\"><span class=\"book-nav-kicker\">Previous book</span> " + esc(prev.title) + "</a>");
+    links.push("      <a class=\"book-nav-prev\" href=\"../" + esc(itemSlug(prev)) + "/\"><span class=\"book-nav-kicker\">Previous book</span> " + esc(prev.title) + "</a>");
   }
   if (next) {
-    links.push("      <a class=\"book-nav-next\" href=\"../" + esc(slugify(next.title)) + "/\"><span class=\"book-nav-kicker\">Next book</span> " + esc(next.title) + "</a>");
+    links.push("      <a class=\"book-nav-next\" href=\"../" + esc(itemSlug(next)) + "/\"><span class=\"book-nav-kicker\">Next book</span> " + esc(next.title) + "</a>");
   }
   if (!links.length) return "";
   return "    <nav class=\"book-nav\" aria-label=\"Reading order\">\n" + links.join("\n") + "\n    </nav>";
+}
+
+function boxsetPager(series, books) {
+  const first = books[0];
+  const links = [];
+  if (first) {
+    links.push("      <a class=\"book-nav-prev\" href=\"../" + esc(itemSlug(first)) + "/\"><span class=\"book-nav-kicker\">Start here</span> Book 1: " + esc(first.title) + "</a>");
+  }
+  links.push("      <a class=\"book-nav-next\" href=\"../../" + esc(series.path) + "/\"><span class=\"book-nav-kicker\">Series</span> " + esc(series.name) + "</a>");
+  return "    <nav class=\"book-nav\" aria-label=\"Reading order\">\n" + links.join("\n") + "\n    </nav>";
+}
+
+function boxsetFeature(series, boxset, prefix, headingTag) {
+  const href = prefix + "books/" + itemSlug(boxset) + "/";
+  const heading = headingTag || "h2";
+  const heat = "High-heat alien romance with explicit, on-the-page love scenes for adult readers (18+). Every couple reaches a guaranteed happy ending.";
+  return [
+    "    <section class=\"boxset-feature\" aria-labelledby=\"boxset-heading\">",
+    "      <article class=\"book boxset-banner\">",
+    "        <div class=\"book-cover\"><a href=\"" + esc(href) + "\">" + coverImg(series, boxset, prefix, false) + "</a></div>",
+    "        <div class=\"book-copy\">",
+    "          <p class=\"book-kicker\">Complete Series Boxset · Books 1 to 6</p>",
+    "          <" + heading + " id=\"boxset-heading\"><a href=\"" + esc(href) + "\">" + esc(boxset.title) + "</a></" + heading + ">",
+    boxset.tagline ? "          <p class=\"book-tagline\">" + esc(boxset.tagline) + "</p>" : "",
+    boxset.blurb ? "          <p class=\"blurb\">" + esc(boxset.blurb) + "</p>" : "",
+    "          <p class=\"boxset-heat\">" + esc(heat) + "</p>",
+    series.cta ? "          <p class=\"cta-badge\">" + esc(series.cta) + "</p>" : "",
+    "          " + storeLinks(boxset),
+    "        </div>",
+    "      </article>",
+    "    </section>"
+  ].filter(function (line) { return line !== ""; }).join("\n");
 }
 
 function bookMain(series, book, books) {
@@ -686,6 +750,13 @@ function bookMain(series, book, books) {
   const who = book.characters ? "        <p class=\"characters\">" + esc(book.characters) + "</p>\n" : "";
   const tagline = book.tagline ? "        <p class=\"book-tagline\">" + esc(book.tagline) + "</p>\n" : "";
   const cta = series.cta ? "        <p class=\"cta-badge\">" + esc(series.cta) + "</p>\n" : "";
+  const boxset = isBoxset(book);
+  const kicker = boxset
+    ? esc(series.name) + " · Complete Series Boxset · Books 1 to 6"
+    : esc(series.name) + " · Book " + Number(book.number) + " of " + Number(planned);
+  const cite = boxset
+    ? esc(book.title) + " is a high-heat spicy alien romance boxset by Nova Thalen, collecting Books 1 to 6 of " + (/^The\s/.test(series.name) ? esc(series.name) : "the " + esc(series.name)) + " in one volume, written for adult readers (18+). Every published book can be read with Kindle+."
+    : esc(book.title) + " is a " + (series.id === "the-nocturne-covenant" ? "dark gothic alien romance" : "high-heat spicy alien romance") + " by Nova Thalen, Book " + Number(book.number) + " of " + Number(planned) + " in " + (/^The\s/.test(series.name) ? esc(series.name) : "the " + esc(series.name)) + ", written for adult readers (18+). Every published book can be read with Kindle+.";
   return [
     "  <div class=\"wrap\">",
     "    <header class=\"series-intro\">",
@@ -697,9 +768,9 @@ function bookMain(series, book, books) {
     "        " + coverImg(series, book, prefix, false),
     "      </div>",
     "      <div class=\"book-copy\">",
-    "        <p class=\"book-kicker\">" + esc(series.name) + " · Book " + Number(book.number) + " of " + Number(planned) + "</p>",
+    "        <p class=\"book-kicker\">" + kicker + "</p>",
     "        <h1>" + esc(book.title) + "</h1>",
-    "        <p class=\"book-cite\">" + esc(book.title) + " is a " + (series.id === "the-nocturne-covenant" ? "dark gothic alien romance" : "high-heat spicy alien romance") + " by Nova Thalen, Book " + Number(book.number) + " of " + Number(planned) + " in " + (/^The\s/.test(series.name) ? esc(series.name) : "the " + esc(series.name)) + ", written for adult readers (18+). Every published book can be read with Kindle+.</p>",
+    "        <p class=\"book-cite\">" + cite + "</p>",
     who.trimEnd(),
     tagline.trimEnd(),
     "        <div class=\"description\">",
@@ -709,7 +780,7 @@ function bookMain(series, book, books) {
     "        " + storeLinks(book),
     "      </div>",
     "    </article>",
-    pager(books, index),
+    boxset ? boxsetPager(series, books) : pager(books, index),
     newsletter(prefix),
     "  </div>"
   ].filter(function (line) { return line !== ""; }).join("\n");
@@ -718,7 +789,7 @@ function bookMain(series, book, books) {
 function seriesBook(series, book, books, index) {
   const prefix = prefixFor(1);
   const planned = series.book_count_planned || books.length;
-  const href = "../books/" + slugify(book.title) + "/";
+  const href = "../books/" + itemSlug(book) + "/";
   const who = book.characters ? "        <p class=\"characters\">" + esc(book.characters) + "</p>\n" : "";
   const tagline = book.tagline ? "        <p class=\"book-tagline\">" + esc(book.tagline) + "</p>\n" : "";
   const cta = series.cta ? "        <p class=\"cta-badge\">" + esc(series.cta) + "</p>\n" : "";
@@ -751,6 +822,7 @@ function seriesMain(series) {
   const booksHtml = books.map(function (book, index) {
     return seriesBook(series, book, books, index);
   }).join("\n");
+  const boxset = seriesBoxset(series);
   return [
     "  <div class=\"wrap\">",
     "    <header class=\"series-intro\">",
@@ -766,6 +838,7 @@ function seriesMain(series) {
     note.trimEnd(),
     "      <p class=\"author-links\">Nova Thalen on <a href=\"" + esc(AUTHOR.uk) + "\" target=\"_blank\" rel=\"noopener\">Amazon UK</a> and <a href=\"" + esc(AUTHOR.us) + "\" target=\"_blank\" rel=\"noopener\">Amazon US</a>.</p>",
     "    </header>",
+    boxset ? boxsetFeature(series, boxset, prefix, "h2") : "",
     "    <section class=\"books\" aria-label=\"Books in reading order\">",
     booksHtml,
     "    </section>",
@@ -809,7 +882,7 @@ function aboutMain() {
     "    <section class=\"about-section\" aria-labelledby=\"overview-heading\">",
     "      <h2 id=\"overview-heading\">Author and genre overview</h2>",
     "      <p>Nova Thalen is the author of high-heat alien romance. Each novel is written for adult readers aged 18 and over, with passionate, explicit love scenes on the page. The heroes are alien guardians, warlords, princes, commanders, emperors and dark lords. The stories move through rescue, survival and intergalactic stakes, then close on a guaranteed happily-ever-after.</p>",
-    "      <p>Two universes are complete and listed in reading order on this site: the nine-book Starlit Mates Universe and the six-book The Exiled Bonds Universe. The Nocturne Covenant is Universe 3, a 12-book dark gothic alien romance. Books 1 to 3 are launching. Published books are available on Amazon UK and Amazon US, and every published book can be read with Kindle+.</p>",
+    "      <p>Two universes are complete and listed in reading order on this site: the nine-book Starlit Mates Universe and the six-book The Exiled Bonds Universe. The Nocturne Covenant is Universe 3, a 12-book dark gothic alien romance. Book 1 is live on Kindle. Books 2 and 3 are launching soon. Published books are available on Amazon UK and Amazon US, and every published book can be read with Kindle+.</p>",
     "      <p class=\"author-links\">Nova Thalen on <a href=\"" + esc(AUTHOR.uk) + "\" target=\"_blank\" rel=\"noopener\">Amazon UK</a> and <a href=\"" + esc(AUTHOR.us) + "\" target=\"_blank\" rel=\"noopener\">Amazon US</a>.</p>",
     "    </section>",
     "    <section class=\"about-section\" aria-labelledby=\"tropes-heading\">",
@@ -825,23 +898,23 @@ function aboutMain() {
     "      <article class=\"universe-card universe-starlit\">",
     "        <p class=\"universe-kicker\">Universe 1 · 9 books · complete</p>",
     "        <h3>Starlit Mates Universe</h3>",
-    "        <p>Cosmic fated-mates alien romance across distant stars. Human women taken from Earth meet alien guardians, princes, warlords and commanders. Start with Book 1, <a href=\"books/" + esc(slugify(starlitFirst.title)) + "/\">" + esc(starlitFirst.title) + "</a>, and read in order.</p>",
+    "        <p>Cosmic fated-mates alien romance across distant stars. Human women taken from Earth meet alien guardians, princes, warlords and commanders. Start with Book 1, <a href=\"books/" + esc(itemSlug(starlitFirst)) + "/\">" + esc(starlitFirst.title) + "</a>, and read in order.</p>",
     "        <p><img src=\"" + esc(starlitFirst.cover) + "\" width=\"" + Number(starlitFirst.cover_width) + "\" height=\"" + Number(starlitFirst.cover_height) + "\" alt=\"" + esc(coverAlt(starlit, starlitFirst)) + "\" loading=\"lazy\" decoding=\"async\"></p>",
-    "        <p class=\"card-links\"><a class=\"text-link\" href=\"starlit-mates/\">Open Starlit Mates Universe</a><a class=\"text-link\" href=\"books/" + esc(slugify(starlitFirst.title)) + "/\">Start here: Book 1</a></p>",
+    "        <p class=\"card-links\"><a class=\"text-link\" href=\"starlit-mates/\">Open Starlit Mates Universe</a><a class=\"text-link\" href=\"books/" + esc(itemSlug(starlitFirst)) + "/\">Start here: Book 1</a></p>",
     "      </article>",
     "      <article class=\"universe-card universe-exiled\">",
     "        <p class=\"universe-kicker\">Universe 2 · 6 books · complete</p>",
     "        <h3>The Exiled Bonds Universe</h3>",
-    "        <p>Darker, grittier alien romance following exiled commanders, outcast warlords, rogue kings, broken sovereigns and silent emperors. A gold bond mark wakes on each heroine's wrist. Start with Book 1, <a href=\"books/" + esc(slugify(exiledFirst.title)) + "/\">" + esc(exiledFirst.title) + "</a>, and read in order.</p>",
+    "        <p>Darker, grittier alien romance following exiled commanders, outcast warlords, rogue kings, broken sovereigns and silent emperors. A gold bond mark wakes on each heroine's wrist. Start with Book 1, <a href=\"books/" + esc(itemSlug(exiledFirst)) + "/\">" + esc(exiledFirst.title) + "</a>, and read in order. The Complete Series Boxset collects Books 1 to 6 in one volume.</p>",
     "        <p><img src=\"" + esc(exiledFirst.cover) + "\" width=\"" + Number(exiledFirst.cover_width) + "\" height=\"" + Number(exiledFirst.cover_height) + "\" alt=\"" + esc(coverAlt(exiled, exiledFirst)) + "\" loading=\"lazy\" decoding=\"async\"></p>",
-    "        <p class=\"card-links\"><a class=\"text-link\" href=\"exiled-bonds/\">Open The Exiled Bonds Universe</a><a class=\"text-link\" href=\"books/" + esc(slugify(exiledFirst.title)) + "/\">Start here: Book 1</a></p>",
+    "        <p class=\"card-links\"><a class=\"text-link\" href=\"exiled-bonds/\">Open The Exiled Bonds Universe</a><a class=\"text-link\" href=\"books/" + esc(itemSlug(exiledFirst)) + "/\">Start here: Book 1</a><a class=\"text-link\" href=\"books/the-exiled-bonds-complete-series-boxset/\">Complete Series Boxset</a></p>",
     "      </article>",
     "      <article class=\"universe-card universe-nocturne\">",
-    "        <p class=\"universe-kicker\">Universe 3 · 12 books · launching</p>",
+    "        <p class=\"universe-kicker\">Universe 3 · 12 books · Book 1 live</p>",
     "        <h3>The Nocturne Covenant</h3>",
-    "        <p>Dark gothic alien romance of ash lords, white inquisitors and bone-eaters. Each book follows a new couple. Start with Book 1, <a href=\"books/" + esc(slugify(nocturneFirst.title)) + "/\">" + esc(nocturneFirst.title) + "</a>. Books 1 to 3 are launching: <a href=\"books/claimed-by-the-ash-lord/\">Claimed by the Ash Lord</a>, <a href=\"books/bound-to-the-white-inquisitor/\">Bound to the White Inquisitor</a> and <a href=\"books/oath-of-the-bone-eater/\">Oath of the Bone-Eater</a>.</p>",
+    "        <p>Dark gothic alien romance of ash lords, white inquisitors and bone-eaters. Each book follows a new couple. Start with Book 1, <a href=\"books/" + esc(itemSlug(nocturneFirst)) + "/\">" + esc(nocturneFirst.title) + "</a>, now live on Kindle and Kindle+. Books 2 and 3 are launching soon: <a href=\"books/bound-to-the-white-inquisitor/\">Bound to the White Inquisitor</a> and <a href=\"books/oath-of-the-bone-eater/\">Oath of the Bone-Eater</a>.</p>",
     "        <p><img src=\"" + esc(nocturneFirst.cover) + "\" width=\"" + Number(nocturneFirst.cover_width) + "\" height=\"" + Number(nocturneFirst.cover_height) + "\" alt=\"" + esc(coverAlt(nocturne, nocturneFirst)) + "\" loading=\"lazy\" decoding=\"async\"></p>",
-    "        <p class=\"card-links\"><a class=\"text-link\" href=\"nocturne-covenant/\">Open The Nocturne Covenant</a><a class=\"text-link\" href=\"books/" + esc(slugify(nocturneFirst.title)) + "/\">Start here: Book 1</a></p>",
+    "        <p class=\"card-links\"><a class=\"text-link\" href=\"nocturne-covenant/\">Open The Nocturne Covenant</a><a class=\"text-link\" href=\"books/" + esc(itemSlug(nocturneFirst)) + "/\">Start here: Book 1</a></p>",
     "      </article>",
     "    </section>",
     "    <section class=\"about-section about-faq\" aria-labelledby=\"faq-heading\">",
@@ -858,7 +931,7 @@ function homeCard(series, state) {
   const items = books.map(function (book) {
     const eager = state.eagerLeft > 0;
     if (eager) state.eagerLeft -= 1;
-    const href = "books/" + slugify(book.title) + "/";
+    const href = "books/" + itemSlug(book) + "/";
     const tagline = book.tagline ? "<span class=\"book-card-tagline\">" + esc(book.tagline) + "</span>" : "";
     const stores = cardStoreLinks(book);
     return [
@@ -875,10 +948,11 @@ function homeCard(series, state) {
     ].filter(function (line) { return line.trim() !== ""; }).join("\n");
   }).join("\n");
   const first = books.filter(function (book) { return Number(book.number) === 1; })[0] || books[0];
-  const start = first ? "<a class=\"text-link\" href=\"books/" + esc(slugify(first.title)) + "/\">Start here: Book 1</a>" : "";
+  const start = first ? "<a class=\"text-link\" href=\"books/" + esc(itemSlug(first)) + "/\">Start here: Book 1</a>" : "";
   const blurbs = overviewParagraphs(series).map(function (paragraph) {
     return "        <p>" + esc(paragraph) + "</p>";
   }).join("\n");
+  const boxset = seriesBoxset(series);
   return [
     "        <article class=\"series-card\" style=\"--accent:" + accentOf(series) + "\" data-series-id=\"" + esc(series.id) + "\">",
     "          <p class=\"status-label\">" + esc(series.status_label || "") + "</p>",
@@ -889,6 +963,7 @@ function homeCard(series, state) {
     "          </div>",
     series.reading_note ? "          <p class=\"reading-note\">" + esc(series.reading_note) + "</p>" : "",
     series.cta ? "          <p class=\"cta-badge\">" + esc(series.cta) + "</p>" : "",
+    boxset ? boxsetFeature(series, boxset, "", "h3") : "",
     "          <ul class=\"book-grid\">",
     items,
     "          </ul>",
@@ -968,8 +1043,10 @@ function writeSitemap() {
   });
   data.series.forEach(function (series) {
     booksInOrder(series).forEach(function (book) {
-      paths.push("/books/" + slugify(book.title) + "/");
+      paths.push("/books/" + itemSlug(book) + "/");
     });
+    const boxset = seriesBoxset(series);
+    if (boxset) paths.push("/books/" + itemSlug(boxset) + "/");
   });
   const urls = paths.map(function (item) {
     return [
@@ -1154,7 +1231,7 @@ function assertSite() {
     booksInOrder(series).forEach(function (book) {
       const description = (book.description || []).join(" ");
       if (!hasHeatLine(description)) throw new Error("Heat line missing in catalogue for " + book.title);
-      const file = path.join(root, "books", slugify(book.title), "index.html");
+      const file = path.join(root, "books", itemSlug(book), "index.html");
       const html = fs.readFileSync(file, "utf8");
       bookFiles.push(file);
       if (!html.includes("<h1>" + esc(book.title) + "</h1>")) throw new Error("h1 missing " + book.title);
@@ -1200,11 +1277,58 @@ function assertSite() {
   });
   if (bookFiles.length !== 18) throw new Error("Expected 18 book pages, found " + bookFiles.length);
 
+  const boxsetSeries = data.series.filter(function (series) { return series.id === "the-exiled-bonds"; })[0];
+  const liveBoxset = seriesBoxset(boxsetSeries);
+  const boxsetFile = path.join(root, "books", "the-exiled-bonds-complete-series-boxset", "index.html");
+  if (!fs.existsSync(boxsetFile)) throw new Error("Boxset page missing");
+  const boxsetHtml = fs.readFileSync(boxsetFile, "utf8");
+  if (!boxsetHtml.includes("<h1>" + esc(liveBoxset.title) + "</h1>")) throw new Error("Boxset h1 missing");
+  if (/Book 7/.test(boxsetHtml)) throw new Error("Boxset page must not label the boxset as Book 7");
+  if (!boxsetHtml.includes("Complete Series Boxset")) throw new Error("Boxset kicker missing");
+  if (!boxsetHtml.includes("covers/exiled-boxset.jpg") && !boxsetHtml.includes("../../covers/exiled-boxset.jpg")) {
+    throw new Error("Boxset cover missing on boxset page");
+  }
+  (liveBoxset.description || []).forEach(function (paragraph) {
+    if (!boxsetHtml.includes(esc(paragraph))) throw new Error("Boxset description drifted");
+  });
+  if (!hasHeatLine(boxsetHtml)) throw new Error("Heat line missing on boxset page");
+  if (!boxsetHtml.includes("guaranteed happy ending")) throw new Error("Boxset happy-ending notice missing");
+  if (!boxsetHtml.includes("Read with Kindle+")) throw new Error("Boxset Kindle+ line missing");
+  ["uk", "us"].forEach(function (kind) {
+    const href = shopHref(liveBoxset, kind);
+    if (!href || href !== (kind === "uk" ? liveBoxset.amazon_uk : liveBoxset.amazon_us)) {
+      throw new Error("Boxset Attribution URL mismatch " + kind);
+    }
+    if (!href.includes("B0HWZF31HL")) throw new Error("Boxset shop URL ASIN mismatch " + kind);
+    if (!boxsetHtml.includes("href=\"" + esc(href) + "\"")) throw new Error("Boxset shop button missing " + kind);
+    if (!boxsetHtml.includes(href)) throw new Error("Boxset JSON-LD shop link missing " + kind);
+  });
+  if (!boxsetHtml.includes("\"sameAs\"")) throw new Error("Boxset JSON-LD sameAs missing");
+  if (!boxsetHtml.includes("data-sv-form=\"10325725\"")) throw new Error("Kit form missing on boxset page");
+  if (!boxsetHtml.includes("Stormbound to the Tidewarden")) throw new Error("Stormbound offer missing on boxset page");
+  if (!boxsetHtml.includes("src=\"../../covers/stormbound-tidewarden.jpg\"")) throw new Error("Stormbound cover missing on boxset page");
+  const boxsetMeta = bookMeta(liveBoxset, boxsetSeries);
+  if (!boxsetHtml.includes("content=\"" + esc(boxsetMeta) + "\"")) throw new Error("Boxset meta missing");
+
+  const exiledHtml = fs.readFileSync(path.join(root, "exiled-bonds", "index.html"), "utf8");
+  if (!exiledHtml.includes("Complete · 6 books")) throw new Error("Exiled Bonds series must stay labelled as 6 books");
+  if (/Book 7/.test(exiledHtml) || /7 books/.test(exiledHtml)) throw new Error("Exiled Bonds series page miscounts the boxset");
+  if (!exiledHtml.includes("covers/exiled-boxset.jpg") && !exiledHtml.includes("../covers/exiled-boxset.jpg")) {
+    throw new Error("Boxset cover missing on Exiled Bonds series page");
+  }
+  if (!exiledHtml.includes("href=\"../books/the-exiled-bonds-complete-series-boxset/\"")) {
+    throw new Error("Boxset page link missing on Exiled Bonds series page");
+  }
+  ["uk", "us"].forEach(function (kind) {
+    const href = shopHref(liveBoxset, kind);
+    if (!exiledHtml.includes("href=\"" + esc(href) + "\"")) throw new Error("Series boxset shop button missing " + kind);
+  });
+
   const homeHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
   data.series.forEach(function (series) {
     booksInOrder(series).forEach(function (book) {
       if (!isLive(book)) return;
-      const slug = slugify(book.title);
+      const slug = itemSlug(book);
       if (!homeHtml.includes("href=\"books/" + slug + "/\"")) throw new Error("Home book page link missing " + book.title);
       ["uk", "us"].forEach(function (kind) {
         const href = shopHref(book, kind);
@@ -1216,6 +1340,19 @@ function assertSite() {
       });
     });
   });
+  if (!homeHtml.includes("href=\"books/the-exiled-bonds-complete-series-boxset/\"")) {
+    throw new Error("Home boxset page link missing");
+  }
+  if (!homeHtml.includes("covers/exiled-boxset.jpg")) throw new Error("Home boxset cover missing");
+  if (!homeHtml.includes("Complete · 6 books")) throw new Error("Home Exiled Bonds status must stay 6 books");
+  ["uk", "us"].forEach(function (kind) {
+    const href = shopHref(liveBoxset, kind);
+    if (!homeHtml.includes("href=\"" + esc(href) + "\"")) throw new Error("Home boxset Amazon link missing " + kind);
+    if (!href.includes("B0HWZF31HL")) throw new Error("Home boxset ASIN mismatch " + kind);
+  });
+  const ashHtml = fs.readFileSync(path.join(root, "books", "claimed-by-the-ash-lord", "index.html"), "utf8");
+  if (!ashHtml.includes("B0HWZJZN5D")) throw new Error("Claimed by the Ash Lord page missing live ASIN");
+  if (ashHtml.includes(esc(LAUNCH_BADGE))) throw new Error("Claimed by the Ash Lord still shows the launch badge");
   if (/<a class="book-card"/.test(homeHtml)) throw new Error("Home book cards still wrap the whole card in a link");
 
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
@@ -1229,6 +1366,7 @@ function assertSite() {
   if (!sitemap.includes(siteUrl() + "/books/claimed-by-the-ash-lord/")) throw new Error("Sitemap missing Claimed by the Ash Lord");
   if (!sitemap.includes(siteUrl() + "/books/bound-to-the-white-inquisitor/")) throw new Error("Sitemap missing Bound to the White Inquisitor");
   if (!sitemap.includes(siteUrl() + "/books/oath-of-the-bone-eater/")) throw new Error("Sitemap missing Oath of the Bone-Eater");
+  if (!sitemap.includes(siteUrl() + "/books/the-exiled-bonds-complete-series-boxset/")) throw new Error("Sitemap missing The Exiled Bonds Complete Series Boxset");
   const videosPage = path.join(root, "videos", "index.html");
   if (!fs.existsSync(videosPage)) throw new Error("Permanent videos page missing");
   const videosHtml = fs.readFileSync(videosPage, "utf8");
@@ -1294,7 +1432,8 @@ function assertSite() {
     siteUrl() + "/nocturne-covenant/",
     siteUrl() + "/books/claimed-by-the-ash-lord/",
     siteUrl() + "/books/bound-to-the-white-inquisitor/",
-    siteUrl() + "/books/oath-of-the-bone-eater/"
+    siteUrl() + "/books/oath-of-the-bone-eater/",
+    siteUrl() + "/books/the-exiled-bonds-complete-series-boxset/"
   ].forEach(function (url) {
     if (!llms.includes(url)) throw new Error("llms.txt missing " + url);
   });
@@ -1332,7 +1471,7 @@ function checkCopyLengths() {
     }
   });
   data.series.forEach(function (series) {
-    booksInOrder(series).forEach(function (book) {
+    liveShopItems(series).forEach(function (book) {
       const meta = bookMeta(book, series);
       if (new RegExp("\\b" + "fr" + "ee" + "\\b", "i").test(meta)) throw new Error("Meta contains offer wording: " + book.title);
     });
@@ -1574,7 +1713,7 @@ function generate() {
   const seenAsins = new Set();
   const seenShop = new Set();
   data.series.forEach(function (series) {
-    booksInOrder(series).forEach(function (book) {
+    liveShopItems(series).forEach(function (book) {
       if (book.status === "live") {
         if (typeof book.asin !== "string" || !/^[A-Z0-9]{10}$/.test(book.asin)) {
           throw new Error("Live book ASIN missing for " + book.title);
@@ -1596,15 +1735,43 @@ function generate() {
       }
     });
   });
-  if (seenAsins.size !== 15) throw new Error("Expected 15 live Attribution ASINs, found " + seenAsins.size);
+  if (seenAsins.size !== 17) throw new Error("Expected 17 live Attribution ASINs, found " + seenAsins.size);
+  const ashLord = booksInOrder(data.series.filter(function (series) { return series.id === "the-nocturne-covenant"; })[0]).filter(function (book) { return book.title === "Claimed by the Ash Lord"; })[0];
+  if (!ashLord || ashLord.status !== "live" || ashLord.asin !== "B0HWZJZN5D") throw new Error("Claimed by the Ash Lord must be live with ASIN B0HWZJZN5D");
+  if (ashLord.amazon_us !== "https://www.amazon.com/dp/B0HWZJZN5D?maas=maas_adg_BC4B86FD724AECE45725CFC605D6BCC3_afap_abs&ref_=aa_maas&tag=maas") {
+    throw new Error("Claimed by the Ash Lord US Attribution URL mismatch");
+  }
+  if (ashLord.amazon_uk !== "https://www.amazon.co.uk/dp/B0HWZJZN5D?maas=maas_adg_5E368E791EC70D9EF9EC67418D0257C3_afap_abs&ref_=aa_maas&tag=maas") {
+    throw new Error("Claimed by the Ash Lord UK Attribution URL mismatch");
+  }
+  const nocturneLaunching = booksInOrder(data.series.filter(function (series) { return series.id === "the-nocturne-covenant"; })[0]).filter(function (book) {
+    return book.title === "Bound to the White Inquisitor" || book.title === "Oath of the Bone-Eater";
+  });
+  nocturneLaunching.forEach(function (book) {
+    if (book.status !== "launching" || book.asin) throw new Error(book.title + " must stay launching with an empty ASIN");
+  });
+  const exiledSeries = data.series.filter(function (series) { return series.id === "the-exiled-bonds"; })[0];
+  if (!exiledSeries || booksInOrder(exiledSeries).length !== 6) throw new Error("The Exiled Bonds Universe must stay a complete 6-book series");
+  if (exiledSeries.book_count_planned !== 6) throw new Error("The Exiled Bonds Universe planned count must stay 6");
+  const boxset = seriesBoxset(exiledSeries);
+  if (!boxset) throw new Error("Exiled Bonds boxset missing from the catalogue");
+  if (boxset.asin !== "B0HWZF31HL") throw new Error("Boxset ASIN mismatch");
+  if (boxset.amazon_us !== "https://www.amazon.com/dp/B0HWZF31HL?maas=maas_adg_71C4EA6CF902EDE9FCA8B5649BE47D65_afap_abs&ref_=aa_maas&tag=maas") {
+    throw new Error("Boxset US Attribution URL mismatch");
+  }
+  if (boxset.amazon_uk !== "https://www.amazon.co.uk/dp/B0HWZF31HL?maas=maas_adg_5DE46179294D9407A79871809339B2C7_afap_abs&ref_=aa_maas&tag=maas") {
+    throw new Error("Boxset UK Attribution URL mismatch");
+  }
+  if (itemSlug(boxset) !== "the-exiled-bonds-complete-series-boxset") throw new Error("Boxset slug mismatch");
+  if (boxset.cover !== "covers/exiled-boxset.jpg") throw new Error("Boxset cover path mismatch");
   if (!fs.existsSync(path.join(root, STORMBOUND_COVER))) throw new Error("Stormbound cover file missing");
   checkCopyLengths();
   const slugs = new Set();
   data.series.forEach(function (series) {
     if (!/^[a-z0-9-]+$/.test(series.path || "")) throw new Error("Series path missing for " + series.id);
     if (!COPY.series[series.id]) throw new Error("SEO copy missing for " + series.id);
-    booksInOrder(series).forEach(function (book) {
-      const slug = slugify(book.title);
+    liveShopItems(series).forEach(function (book) {
+      const slug = itemSlug(book);
       if (!slug || slugs.has(slug)) throw new Error("Bad or duplicate slug for " + book.title);
       slugs.add(slug);
       if (!/^covers\/[a-z0-9._-]+$/i.test(book.cover || "")) throw new Error("Cover path for " + book.title);
@@ -1632,7 +1799,7 @@ function generate() {
       main: seriesMain(series)
     }));
     books.forEach(function (book) {
-      const slug = slugify(book.title);
+      const slug = itemSlug(book);
       write("books/" + slug + "/index.html", documentHtml({
         prefix: prefixFor(2),
         title: book.title + " · " + shortName(series) + " Book " + book.number + " · Nova Thalen",
@@ -1646,6 +1813,22 @@ function generate() {
         main: bookMain(series, book, books)
       }));
     });
+    const boxset = seriesBoxset(series);
+    if (boxset) {
+      const slug = itemSlug(boxset);
+      write("books/" + slug + "/index.html", documentHtml({
+        prefix: prefixFor(2),
+        title: boxset.title + " · Nova Thalen",
+        description: bookMeta(boxset, series),
+        canonical: siteUrl() + "/books/" + slug + "/",
+        image: siteUrl() + "/" + boxset.cover,
+        imageAlt: coverAlt(series, boxset),
+        currentPath: series.path,
+        bodyAttr: "data-page=\"book\" data-base=\"../../\" data-series=\"" + esc(series.id) + "\" style=\"--accent:" + accentOf(series) + "\"",
+        jsonld: [bookPageLd(series, boxset)],
+        main: bookMain(series, boxset, books)
+      }));
+    }
   });
 
   write("about.html", documentHtml({
@@ -1668,7 +1851,7 @@ function generate() {
   writeSitemap();
   ensureGoogleTag();
   assertSite();
-  console.log("Generated " + slugs.size + " book pages and " + data.series.length + " series pages.");
+  console.log("Generated " + slugs.size + " book and boxset pages and " + data.series.length + " series pages.");
 }
 
 if (require.main === module) generate();
