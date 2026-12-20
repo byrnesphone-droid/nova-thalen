@@ -216,8 +216,27 @@
       "series_blurb": [
         "Exiled commanders, outcast warriors and stranded humans on a harsh, hostile world, with no fleet, no crown and no power left to lean on. The Exiled Bonds Universe is a complete six-book fated-mates alien romance saga, a universe all its own: a gold bond mark wakes on each heroine's wrist, every book follows a new couple to a guaranteed happy ending, and the couples cross paths as the story builds to a finale with no cliffhanger. High-heat alien romance with explicit, on-the-page love scenes for adult readers (18+)."
       ],
-      "reading_note": "All six books are on Kindle. Books 1 to 3 follow survival and trust. Books 4 to 6 follow authority and belonging.",
+      "reading_note": "All six books are on Kindle. Books 1 to 3 follow survival and trust. Books 4 to 6 follow authority and belonging. The Complete Series Boxset collects Books 1 to 6 in one volume.",
       "book_count_planned": 6,
+      "boxset": {
+        "kind": "boxset",
+        "slug": "the-exiled-bonds-complete-series-boxset",
+        "title": "The Exiled Bonds: Complete Series Boxset (Books 1–6)",
+        "asin": "B0HWZF31HL",
+        "status": "live",
+        "tagline": "All six standalone novels in one volume, from the first crash to the last alliance.",
+        "blurb": "The complete Exiled Bonds Universe in one volume: six standalone fated-mates novels, each with a guaranteed happy ending.",
+        "description": [
+          "The Exiled Bonds: Complete Series Boxset (Books 1–6) collects all six standalone novels of The Exiled Bonds Universe in one volume: Bound to the Exile Commander, Taken by the Outcast Warlord, Chosen by the Rogue King, Claimed by the Broken Sovereign, Promised to the Silent Emperor and Sealed by the Last Alliance.",
+          "Exiled commanders, outcast warlords, rogue kings, broken sovereigns and silent emperors meet stranded humans on a harsh, hostile world, with no fleet, no crown and no power left to lean on. A gold bond mark wakes on each heroine's wrist, every book follows a new couple, and the couples cross paths as the saga builds to a finale with no cliffhanger.",
+          "High-heat alien romance with explicit, on-the-page love scenes for adult readers (18+). Every couple reaches a guaranteed happy ending. Read with Kindle+."
+        ],
+        "cover": "covers/exiled-boxset.jpg",
+        "cover_width": 600,
+        "cover_height": 960,
+        "amazon_us": "https://www.amazon.com/dp/B0HWZF31HL?maas=maas_adg_71C4EA6CF902EDE9FCA8B5649BE47D65_afap_abs&ref_=aa_maas&tag=maas",
+        "amazon_uk": "https://www.amazon.co.uk/dp/B0HWZF31HL?maas=maas_adg_5DE46179294D9407A79871809339B2C7_afap_abs&ref_=aa_maas&tag=maas"
+      },
       "books": [
         {
           "number": 1,
@@ -343,21 +362,21 @@
       "accent": "#C45B6A",
       "accent_label": "crimson",
       "cta": "Read with Kindle+",
-      "status_label": "Launching · Books 1 to 3 of 12",
-      "intro": "Twelve books. Dark gothic alien romance. Books 1 to 3 launch first, each with a new couple.",
+      "status_label": "Book 1 live · Books 2 and 3 launching",
+      "intro": "Twelve books. Dark gothic alien romance. Book 1 is live on Kindle. Books 2 and 3 launch soon, each with a new couple.",
       "series_blurb": [
-        "The Nocturne Covenant is Universe 3: a 12-book dark gothic alien romance of black rain, obsidian spires, white towers and bone catacombs. Each book follows a new couple to a guaranteed happy ending. Books 1 to 3 launch first: Claimed by the Ash Lord, Bound to the White Inquisitor and Oath of the Bone-Eater. Explicit love scenes, always the heroine's choice, for adult readers (18+)."
+        "The Nocturne Covenant is Universe 3: a 12-book dark gothic alien romance of black rain, obsidian spires, white towers and bone catacombs. Each book follows a new couple to a guaranteed happy ending. Book 1, Claimed by the Ash Lord, is live on Kindle. Books 2 and 3, Bound to the White Inquisitor and Oath of the Bone-Eater, launch soon. Explicit love scenes, always the heroine's choice, for adult readers (18+)."
       ],
-      "reading_note": "Start with Book 1, Claimed by the Ash Lord. Books 1 to 3 are launching on Amazon UK and Amazon US. Each book follows a new couple.",
+      "reading_note": "Start with Book 1, Claimed by the Ash Lord, now live on Kindle and Kindle+. Books 2 and 3 are launching soon on Amazon UK and Amazon US. Each book follows a new couple.",
       "book_count_planned": 12,
       "books": [
         {
           "number": 1,
           "title": "Claimed by the Ash Lord",
-          "asin": null,
-          "amazon_uk": null,
-          "amazon_us": null,
-          "status": "launching",
+          "asin": "B0HWZJZN5D",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0HWZJZN5D?maas=maas_adg_5E368E791EC70D9EF9EC67418D0257C3_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_us": "https://www.amazon.com/dp/B0HWZJZN5D?maas=maas_adg_BC4B86FD724AECE45725CFC605D6BCC3_afap_abs&ref_=aa_maas&tag=maas",
+          "status": "live",
           "characters": "Rowan Harrow and Malrick Khorr",
           "tagline": "She robbed his vault to save her sister. He caught her in the dark, and now his brand binds her to him.",
           "blurb": "She robbed his vault to save her sister. He caught her in the dark, and now his brand binds her to him.",
@@ -421,7 +440,7 @@
           "cover_height": 960
         }
       ],
-      "series_overview": "The Nocturne Covenant is Universe 3: a 12-book dark gothic alien romance of black rain, obsidian spires, white towers and bone catacombs. Each book follows a new couple to a guaranteed happy ending. Books 1 to 3 launch first: Claimed by the Ash Lord, Bound to the White Inquisitor and Oath of the Bone-Eater. Explicit love scenes, always the heroine's choice, for adult readers (18+)."
+      "series_overview": "The Nocturne Covenant is Universe 3: a 12-book dark gothic alien romance of black rain, obsidian spires, white towers and bone catacombs. Each book follows a new couple to a guaranteed happy ending. Book 1, Claimed by the Ash Lord, is live on Kindle. Books 2 and 3, Bound to the White Inquisitor and Oath of the Bone-Eater, launch soon. Explicit love scenes, always the heroine's choice, for adult readers (18+)."
     }
   ],
   "videos": [
