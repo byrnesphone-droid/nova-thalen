@@ -75,4 +75,4 @@ Disallow: /share/
 Disallow: /nova-thalen/gift/
 Disallow: /gift/
 
-Sitemap: https://novathalen.pages.dev/sitemap.xml
+Sitemap: https://novathalen.com/sitemap.xml

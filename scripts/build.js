@@ -10,6 +10,8 @@ const HEAT = "High-heat alien romance with explicit, on-the-page love scenes for
 const PINTEREST = '<meta name="p:domain_verify" content="dbd2a5829ba622d18f3f0f6a228bacfb"/>';
 const GOOGLE = '<meta name="google-site-verification" content="4rJYakTUr5Buo8Gz2JLIPSJkHgJexrd5lgK71B_ZRfs" />';
 const MARK = "Generated from data/catalogue.json by scripts/build.js";
+const SITE_ORIGIN = "https://novathalen.com";
+const LEGACY_ORIGIN_HOST = ["novathalen", "pages", "dev"].join(".");
 
 const AUTHOR = {
   uk: "https://www.amazon.co.uk/stores/Nova-Thalen/author/B0G645351C?maas=maas_adg_C3FBB777977FA1781438AC08582E6F33_afap_abs&ref_=aa_maas&tag=maas",
@@ -148,7 +150,9 @@ function liveShopItems(series) {
 }
 
 function siteUrl() {
-  return String(data.site.url || "").replace(/\/$/, "");
+  const url = String(data.site.url || "").replace(/\/$/, "");
+  if (url !== SITE_ORIGIN) throw new Error("site.url must be " + SITE_ORIGIN);
+  return SITE_ORIGIN;
 }
 
 function prefixFor(depth) {
@@ -298,7 +302,7 @@ function personNode() {
     "@id": authorId(),
     name: "Nova Thalen",
     url: siteUrl() + "/",
-    image: "https://novathalen.pages.dev/brand/nova-thalen-portrait.jpg",
+    image: siteUrl() + "/brand/nova-thalen-portrait.jpg",
     jobTitle: "Author",
     description: "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Every published book can be read with Kindle+.",
     sameAs: [
@@ -1093,6 +1097,30 @@ function walkHtml(dir, out) {
   return out;
 }
 
+function walkServedText(dir, out) {
+  fs.readdirSync(dir).forEach(function (name) {
+    if (name === ".git" || name === "node_modules") return;
+    const full = path.join(dir, name);
+    const stat = fs.statSync(full);
+    if (stat.isDirectory()) walkServedText(full, out);
+    else if (/\.(html|xml|txt)$/i.test(name)) out.push(full);
+  });
+  return out;
+}
+
+function assertCanonicalOrigin() {
+  ["robots.txt", "sitemap.xml", "llms.txt"].forEach(function (name) {
+    if (!fs.existsSync(path.join(root, name))) throw new Error(name + " missing");
+  });
+  walkServedText(root, []).forEach(function (file) {
+    const text = fs.readFileSync(file, "utf8");
+    const rel = path.relative(root, file);
+    if (text.includes(LEGACY_ORIGIN_HOST)) {
+      throw new Error("Legacy Pages origin in " + rel);
+    }
+  });
+}
+
 function ensureGoogleTag() {
   walkHtml(root, []).forEach(function (file) {
     let html = fs.readFileSync(file, "utf8");
@@ -1226,7 +1254,7 @@ function assertSite() {
     if (!/href="(?:\.\.\/)*nocturne-covenant\/"/.test(navBlock[0])) {
       throw new Error("Nocturne Covenant nav link missing in " + rel);
     }
-    if (!html.includes("\"image\": \"https://novathalen.pages.dev/brand/nova-thalen-portrait.jpg\"")) {
+    if (!html.includes("\"image\": \"" + siteUrl() + "/brand/nova-thalen-portrait.jpg\"")) {
       throw new Error("Person portrait missing in JSON-LD for " + rel);
     }
     assertTaggedAmazonUrls(html, rel);
@@ -1525,7 +1553,8 @@ function assertSite() {
   if (!robots.includes("Disallow: /share/")) throw new Error("robots.txt must disallow /share/");
   if (!robots.includes("Disallow: /gift/")) throw new Error("robots.txt must disallow /gift/");
   if (!robots.includes("Disallow: /nova-thalen/gift/")) throw new Error("robots.txt must disallow /nova-thalen/gift/");
-  if (!robots.includes("Sitemap: https://novathalen.pages.dev/sitemap.xml")) throw new Error("robots.txt sitemap missing");
+  if (!robots.includes("Sitemap: " + siteUrl() + "/sitemap.xml")) throw new Error("robots.txt sitemap missing");
+  assertCanonicalOrigin();
   ["*", "GPTBot", "ChatGPT-User", "OAI-SearchBot", "PerplexityBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "Applebot-Extended", "GrokBot", "xAI-Grok"].forEach(function (agent) {
     if (!robots.includes("User-agent: " + agent)) throw new Error("robots.txt missing " + agent);
     const block = robots.split("User-agent: " + agent)[1] || "";
