@@ -588,7 +588,7 @@ function kitForm() {
     "          <ul class=\"formkit-alert formkit-alert-error\" data-element=\"errors\" data-group=\"alert\"></ul>",
     "          <div data-element=\"fields\" data-stacked=\"false\" class=\"seva-fields formkit-fields\">",
     "            <div class=\"formkit-field\"><input class=\"formkit-input\" name=\"email_address\" aria-label=\"Email Address\" placeholder=\"Email Address\" required type=\"email\"></div>",
-    "            <button data-element=\"submit\" class=\"formkit-submit\"><span>Send Me the Free Spicy Novella</span></button>",
+    "            <button data-element=\"submit\" class=\"formkit-submit\"><span>Get the FREE novella</span></button>",
     "          </div>",
     "        </div>",
     "      </form>"
@@ -609,6 +609,20 @@ function newsletter(prefix) {
     kitForm(),
     "      <p class=\"consent\">Your address is never sold, and you can unsubscribe any time with one click. Read the <a href=\"" + esc(prefix + "privacy.html") + "\">privacy page</a>.</p>",
     "    </aside>"
+  ].join("\n");
+}
+
+const NOVELLA_NUDGE_HEADING = "Want a FREE high-heat alien romance novella?";
+const NOVELLA_NUDGE_COPY = "Join Nova Thalen’s newsletter and get <em>Stormbound to the Tidewarden</em>—a steamy, storm-locked forced-proximity standalone starring a fierce aquatic alien guardian—sent straight to your inbox.";
+const NOVELLA_CTA = "Get the FREE novella";
+
+function novellaNudge() {
+  return [
+    "    <section class=\"novella-nudge\" aria-labelledby=\"novella-nudge-heading\">",
+    "      <h2 id=\"novella-nudge-heading\">" + NOVELLA_NUDGE_HEADING + "</h2>",
+    "      <p>" + NOVELLA_NUDGE_COPY + "</p>",
+    "      <a class=\"novella-nudge-cta\" href=\"#newsletter\">" + NOVELLA_CTA + "</a>",
+    "    </section>"
   ].join("\n");
 }
 
@@ -780,6 +794,7 @@ function bookMain(series, book, books) {
     "        " + storeLinks(book),
     "      </div>",
     "    </article>",
+    novellaNudge(),
     boxset ? boxsetPager(series, books) : pager(books, index),
     newsletter(prefix),
     "  </div>"
@@ -1095,6 +1110,18 @@ function newsletterBlocks(html) {
   return html.match(/<(?:aside|section)\b[^>]*(?:id="newsletter"|class="[^"]*newsletter[^"]*")[^>]*>[\s\S]*?<\/(?:aside|section)>/gi) || [];
 }
 
+function novellaNudgeBlocks(html) {
+  return html.match(/<section\b[^>]*class="[^"]*novella-nudge[^"]*"[^>]*>[\s\S]*?<\/section>/gi) || [];
+}
+
+function isHomeOfferPage(rel) {
+  return rel === "index.html"
+    || rel === path.join("tiktok", "index.html")
+    || rel === path.join("instagram", "index.html")
+    || rel === path.join("pinterest", "index.html")
+    || rel === path.join("youtube", "index.html");
+}
+
 function stormboundCoverSrc(rel) {
   const depth = rel.split(/[\\/]/).length - 1;
   return (depth > 0 ? "../".repeat(depth) : "") + STORMBOUND_COVER;
@@ -1111,7 +1138,8 @@ function assertSignupCover(html, rel) {
     if (!block.includes('src="' + src + '"')) throw new Error("Stormbound cover missing from signup block in " + rel);
     if (!block.includes('width="800"') || !block.includes('height="1280"')) throw new Error("Stormbound cover size missing in " + rel);
     if (!block.includes(STORMBOUND_ALT)) throw new Error("Stormbound cover alt missing in " + rel);
-    if (!block.includes('loading="lazy"') || !block.includes('decoding="async"')) throw new Error("Stormbound cover loading attributes missing in " + rel);
+    if (!block.includes('decoding="async"')) throw new Error("Stormbound cover loading attributes missing in " + rel);
+    if (!isHomeOfferPage(rel) && !block.includes('loading="lazy"')) throw new Error("Stormbound cover loading attributes missing in " + rel);
   });
 }
 
@@ -1137,7 +1165,7 @@ function assertOfferWording(html, rel) {
     return;
   }
 
-  const blocks = newsletterBlocks(html);
+  const blocks = newsletterBlocks(html).concat(novellaNudgeBlocks(html));
   blocks.forEach(function (block) {
     if (freeRe.test(block) && !/Stormbound to the Tidewarden/.test(block)) {
       throw new Error("Free wording outside the Stormbound offer in " + rel);
@@ -1261,9 +1289,13 @@ function assertSite() {
         if (!html.includes("href=\"" + esc(AUTHOR.us) + "\"")) throw new Error("Launching US author page missing " + book.title);
       }
       if (!html.includes("data-sv-form=\"10325725\"")) throw new Error("Kit form missing " + book.title);
-      if (!html.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing " + book.title);
+      if (!html.includes("Get the FREE novella")) throw new Error("Novella button missing " + book.title);
       if (!html.includes("Stormbound to the Tidewarden")) throw new Error("Stormbound offer missing " + book.title);
       if (!html.includes("src=\"../../" + STORMBOUND_COVER + "\"")) throw new Error("Stormbound cover missing " + book.title);
+      if (!html.includes(NOVELLA_NUDGE_HEADING)) throw new Error("Novella nudge heading missing " + book.title);
+      if (!html.includes("Join Nova Thalen’s newsletter and get <em>Stormbound to the Tidewarden</em>")) throw new Error("Novella nudge copy missing " + book.title);
+      if (!html.includes("href=\"#newsletter\"")) throw new Error("Novella nudge jump missing " + book.title);
+      if ((html.match(/data-sv-form="10325725"/g) || []).length !== 1) throw new Error("Duplicate Kit form on " + book.title);
       const blocks = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
       if (blocks.length < 1) throw new Error("JSON-LD missing " + book.title);
       if (!html.includes("\"@graph\"")) throw new Error("JSON-LD graph missing " + book.title);
@@ -1305,6 +1337,8 @@ function assertSite() {
   });
   if (!boxsetHtml.includes("\"sameAs\"")) throw new Error("Boxset JSON-LD sameAs missing");
   if (!boxsetHtml.includes("data-sv-form=\"10325725\"")) throw new Error("Kit form missing on boxset page");
+  if (!boxsetHtml.includes("Get the FREE novella")) throw new Error("Novella button missing on boxset page");
+  if (!boxsetHtml.includes(NOVELLA_NUDGE_HEADING)) throw new Error("Novella nudge heading missing on boxset page");
   if (!boxsetHtml.includes("Stormbound to the Tidewarden")) throw new Error("Stormbound offer missing on boxset page");
   if (!boxsetHtml.includes("src=\"../../covers/stormbound-tidewarden.jpg\"")) throw new Error("Stormbound cover missing on boxset page");
   const boxsetMeta = bookMeta(liveBoxset, boxsetSeries);
@@ -1345,6 +1379,31 @@ function assertSite() {
   }
   if (!homeHtml.includes("covers/exiled-boxset.jpg")) throw new Error("Home boxset cover missing");
   if (!homeHtml.includes("Complete · 6 books")) throw new Error("Home Exiled Bonds status must stay 6 books");
+  [
+    "FREE SUBSCRIBER-EXCLUSIVE ALIEN ROMANCE NOVELLA",
+    "Trapped in a glowing sea cavern with a fierce alien guardian—and he refuses to let her drown.",
+    "When a violent storm splits marine scientist Imogen Beckett’s survey boat off the Glassmere reef, a seven-foot bioluminescent Tidewarden drags her from the wreck into his hidden sea cave. Now they are stormbound together in the dark—and the guarded alien protector who swore to keep humans out is discovering she is the one storm he cannot outlast.",
+    "High-heat standalone alien romance • Forced proximity • Fierce alien protector • Bioluminescent ocean world • Guaranteed HEA",
+    "Get the FREE novella",
+    "Instant download by email. Exclusive to Nova Thalen’s newsletter—not sold anywhere else. Unsubscribe any time.",
+    "covers/stormbound-tidewarden.jpg",
+    "data-sv-form=\"10325725\"",
+    "https://app.kit.com/forms/10325725/subscriptions",
+    "data-uid=\"7e925cb4a5\"",
+    "https://f.convertkit.com/ckjs/ck.5.js",
+    "name=\"email_address\""
+  ].forEach(function (needle) {
+    if (!homeHtml.includes(needle)) throw new Error("Home novella offer missing: " + needle);
+  });
+  if ((homeHtml.match(/data-sv-form="10325725"/g) || []).length !== 1) throw new Error("Home page must keep a single Kit form");
+  if (!homeHtml.includes("id=\"newsletter\"")) throw new Error("Home #newsletter missing");
+  ["tiktok/index.html", "instagram/index.html", "pinterest/index.html", "youtube/index.html"].forEach(function (rel) {
+    const html = fs.readFileSync(path.join(root, rel), "utf8");
+    if (!html.includes("FREE SUBSCRIBER-EXCLUSIVE ALIEN ROMANCE NOVELLA")) throw new Error("Social copy novella kicker missing " + rel);
+    if (!html.includes("Get the FREE novella")) throw new Error("Social copy CTA missing " + rel);
+    if (!html.includes("../covers/stormbound-tidewarden.jpg")) throw new Error("Social copy cover missing " + rel);
+    if ((html.match(/data-sv-form="10325725"/g) || []).length !== 1) throw new Error("Social copy must keep a single Kit form " + rel);
+  });
   ["uk", "us"].forEach(function (kind) {
     const href = shopHref(liveBoxset, kind);
     if (!homeHtml.includes("href=\"" + esc(href) + "\"")) throw new Error("Home boxset Amazon link missing " + kind);
@@ -1380,6 +1439,24 @@ function assertSite() {
   if (!newsletterHtml.includes("ck.5.js")) throw new Error("Kit script missing on newsletter page");
   if (!newsletterHtml.includes('data-uid="7e925cb4a5"')) throw new Error("Kit form missing on newsletter page");
   if (!newsletterHtml.includes('data-sv-form="10325725"')) throw new Error("Kit form id missing on newsletter page");
+  if (!newsletterHtml.includes("https://app.kit.com/forms/10325725/subscriptions")) throw new Error("Kit action missing on newsletter page");
+  if (!newsletterHtml.includes('name="email_address"')) throw new Error("Kit email field missing on newsletter page");
+  [
+    "FREE NEWSLETTER-EXCLUSIVE NOVELLA BY NOVA THALEN",
+    "Claim <em>Stormbound to the Tidewarden</em> FREE when you join Nova Thalen’s reader list",
+    "Shipwrecked in an alien storm, human researcher Imogen Beckett wakes inside a warm, coral-lit cavern at the mercy of Malkai—a scarred, fiercely protective Tidewarden whose skin glows in the dark. With the sea raging outside for two days, their wary truce burns straight into something neither of them can walk away from.",
+    "Storm-locked forced proximity:",
+    "One shipwrecked marine scientist, one guarded alien guardian, and two days trapped together in a bioluminescent sea cave.",
+    "Fierce, touch-starved alien protector:",
+    "Seven feet of lethal reef warrior with glowing lumenlines—and an unexpected devotion once she earns his trust.",
+    "High-heat standalone with a guaranteed HEA:",
+    "Steamy, emotional alien romance you can devour in one sitting, written exclusively for subscribers.",
+    "Enter your email for instant delivery of your FREE copy. Expect new-release alerts and subscriber extras from Nova Thalen—zero spam, and you can unsubscribe any time with one click.",
+    "Get the FREE novella",
+    "../covers/stormbound-tidewarden.jpg"
+  ].forEach(function (needle) {
+    if (!newsletterHtml.includes(needle)) throw new Error("Newsletter landing copy missing: " + needle);
+  });
   const giftDir = path.join(root, "gift", "stormbound-to-the-tidewarden");
   const giftPage = path.join(giftDir, "index.html");
   if (!fs.existsSync(giftPage)) throw new Error("Unlisted subscriber gift page missing");
@@ -1400,7 +1477,7 @@ function assertSite() {
   });
   if (!videosHtml.includes("Stormbound to the Tidewarden")) throw new Error("Stormbound offer missing on videos page");
   if (!videosHtml.includes('data-sv-form="10325725"')) throw new Error("Kit form missing on videos page");
-  if (!videosHtml.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing on videos page");
+  if (!videosHtml.includes("Get the FREE novella")) throw new Error("Novella button missing on videos page");
   if (!videosHtml.includes('src="../' + STORMBOUND_COVER + '"')) throw new Error("Stormbound cover missing on videos page");
 
   const aboutHtml = fs.readFileSync(path.join(root, "about.html"), "utf8");
@@ -1413,7 +1490,7 @@ function assertSite() {
   if (!aboutHtml.includes("Reader FAQ")) throw new Error("About FAQ missing");
   if (!aboutHtml.includes("FAQPage")) throw new Error("About FAQ JSON-LD missing");
   if (!aboutHtml.includes("data-sv-form=\"10325725\"")) throw new Error("Kit form missing on about page");
-  if (!aboutHtml.includes("Send Me the Free Spicy Novella")) throw new Error("Novella button missing on about page");
+  if (!aboutHtml.includes("Get the FREE novella")) throw new Error("Novella button missing on about page");
   if (!aboutHtml.includes("src=\"" + STORMBOUND_COVER + "\"")) throw new Error("Stormbound cover missing on about page");
   ABOUT_FAQ.forEach(function (item) {
     if (!aboutHtml.includes(esc(item.q))) throw new Error("About FAQ question missing: " + item.q);

@@ -239,6 +239,257 @@ a:hover {
   text-align: center;
 }
 
+.hero-compact {
+  padding: 1.5rem 0 0.25rem;
+}
+
+.home-novella.newsletter {
+  margin: 0;
+  padding: 0.7rem 0 0.85rem;
+  border: 0;
+  border-bottom: 1px solid rgba(232, 193, 90, 0.28);
+  background:
+    radial-gradient(90% 80% at 8% 0%, rgba(44, 230, 224, 0.12), transparent 52%),
+    radial-gradient(70% 70% at 100% 0%, rgba(232, 193, 90, 0.12), transparent 48%),
+    #0c0818;
+}
+
+.home-novella-grid {
+  display: grid;
+  grid-template-columns: 6.15rem minmax(0, 1fr);
+  gap: 0.4rem 0.7rem;
+  align-items: start;
+}
+
+.home-novella-cover {
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 8;
+  object-fit: contain;
+  object-position: center;
+  background: #050d1a;
+  border: 1px solid rgba(183, 233, 238, 0.28);
+  box-shadow:
+    0 10px 22px rgba(5, 13, 26, 0.5),
+    0 0 18px rgba(44, 230, 224, 0.16);
+}
+
+.home-novella-copy {
+  display: contents;
+}
+
+.home-novella-kicker {
+  grid-column: 2;
+  margin: 0;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+  line-height: 1.3;
+}
+
+.home-novella h1 {
+  grid-column: 2;
+  margin: 0;
+  font-size: clamp(0.98rem, 4.1vw, 1.28rem);
+  line-height: 1.22;
+}
+
+.home-novella-hook,
+.home-novella-tropes,
+.home-novella .formkit-form,
+.home-novella-reassure,
+.home-novella .offer-link {
+  grid-column: 1 / -1;
+}
+
+.home-novella-hook {
+  margin: 0.15rem 0 0;
+  color: var(--soft);
+  font-size: 0.84rem;
+  line-height: 1.38;
+}
+
+.home-novella-tropes {
+  margin: 0;
+  color: var(--paper);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.home-novella .formkit-form {
+  max-width: none;
+  margin: 0.1rem 0 0;
+}
+
+.home-novella .formkit-fields {
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.home-novella .formkit-field,
+.home-novella .formkit-submit {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.home-novella .formkit-input {
+  min-height: 44px;
+}
+
+.home-novella .formkit-submit {
+  min-height: 46px;
+}
+
+.home-novella-reassure {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.home-novella .offer-link {
+  margin: 0;
+}
+
+.home-novella .offer-link a {
+  font-size: 0.86rem;
+}
+
+.novella-nudge {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.35rem 0 0.35rem;
+  padding: 0.95rem 1rem 1rem;
+  border: 1px solid rgba(232, 193, 90, 0.45);
+  background:
+    radial-gradient(90% 90% at 100% 0%, rgba(232, 193, 90, 0.12), transparent 58%),
+    #100a18;
+}
+
+.novella-nudge h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+}
+
+.novella-nudge p {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--soft);
+}
+
+.novella-nudge-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 18rem);
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.novella-nudge-cta:hover,
+.novella-nudge-cta:focus-visible {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (min-width: 800px) {
+  .home-novella.newsletter {
+    padding: 1.05rem 0 1.15rem;
+  }
+
+  .home-novella-grid {
+    grid-template-columns: minmax(9.5rem, 12.25rem) minmax(0, 1fr);
+    gap: 0.45rem 1.35rem;
+  }
+
+  .home-novella-cover {
+    grid-row: 1 / span 8;
+    align-self: center;
+  }
+
+  .home-novella-copy {
+    display: grid;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .home-novella-kicker,
+  .home-novella h1,
+  .home-novella-hook,
+  .home-novella-tropes,
+  .home-novella .formkit-form,
+  .home-novella-reassure,
+  .home-novella .offer-link {
+    grid-column: auto;
+  }
+
+  .home-novella-kicker {
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+  }
+
+  .home-novella h1 {
+    font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  }
+
+  .home-novella-hook {
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .home-novella-tropes {
+    font-size: 0.88rem;
+  }
+
+  .home-novella .formkit-fields {
+    flex-direction: row;
+  }
+
+  .home-novella .formkit-field {
+    flex: 1 1 14rem;
+    width: auto;
+  }
+
+  .home-novella .formkit-submit {
+    flex: 0 1 14.5rem;
+    width: auto;
+  }
+
+  .home-novella-reassure {
+    font-size: 0.9rem;
+  }
+
+  .novella-nudge {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1.1rem;
+  }
+
+  .novella-nudge h2,
+  .novella-nudge p {
+    grid-column: 1;
+  }
+
+  .novella-nudge-cta {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: auto;
+    min-width: 13.5rem;
+  }
+}
+
 .wordmark {
   width: min(100%, 36rem);
   height: auto;
@@ -1381,7 +1632,7 @@ body[data-page="newsletter"] {
 }
 
 body[data-page="newsletter"] .nl-hero {
-  padding: 1.15rem 0 1.6rem;
+  padding: 0.7rem 0 0.85rem;
 }
 
 body[data-page="newsletter"] .nl-hero-grid {
@@ -1404,16 +1655,20 @@ body[data-page="newsletter"] .nl-kicker-center {
 }
 
 body[data-page="newsletter"] .nl-hero h1 {
-  margin: 0 0 0.65rem;
-  font-size: clamp(1.55rem, 6.4vw, 2.55rem);
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.22rem, 5.2vw, 2.15rem);
   line-height: 1.18;
 }
 
+body[data-page="newsletter"] .nl-hero h1 em {
+  font-style: italic;
+}
+
 body[data-page="newsletter"] .nl-subhead {
-  margin: 0 0 0.95rem;
+  margin: 0 0 0.55rem;
   color: var(--soft);
-  font-size: 1.02rem;
-  line-height: 1.5;
+  font-size: 0.92rem;
+  line-height: 1.4;
 }
 
 body[data-page="newsletter"] .nl-signup.newsletter {
@@ -1530,6 +1785,26 @@ body[data-page="newsletter"] .nl-tropes li {
   color: #f2fafc;
   font-size: 0.86rem;
   line-height: 1.35;
+}
+
+body[data-page="newsletter"] .nl-tropes-block {
+  padding: 0.85rem 0 0.2rem;
+}
+
+body[data-page="newsletter"] .nl-tropes-feature {
+  display: grid;
+  gap: 0.65rem;
+  justify-content: stretch;
+}
+
+body[data-page="newsletter"] .nl-tropes-feature li {
+  padding: 0.75rem 0.85rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+body[data-page="newsletter"] .nl-tropes-feature strong {
+  color: var(--paper);
 }
 
 body[data-page="newsletter"] .nl-universe {
@@ -1709,26 +1984,47 @@ body[data-page="newsletter"] #newsletter-email {
 @media (max-width: 799px) {
   body[data-page="newsletter"] .nl-hero-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+    align-items: start;
     justify-items: stretch;
   }
 
   body[data-page="newsletter"] .nl-hero-copy,
-  body[data-page="newsletter"] .nl-hero-grid > img[src$="stormbound-tidewarden.jpg"],
   body[data-page="newsletter"] .nl-signup {
     grid-column: 1;
   }
 
   body[data-page="newsletter"] .nl-hero-grid > img[src$="stormbound-tidewarden.jpg"] {
-    width: min(100%, 16rem);
+    grid-column: 1;
+    width: min(100%, 8.75rem);
+    margin: 0 auto;
   }
 
   body[data-page="newsletter"] .nl-hero h1 {
-    font-size: clamp(1.45rem, 7vw, 1.9rem);
+    font-size: clamp(1.12rem, 5.4vw, 1.45rem);
   }
 
   body[data-page="newsletter"] .nl-subhead {
     margin-bottom: 0;
+    font-size: 0.84rem;
+  }
+
+  body[data-page="newsletter"] .nl-signup.newsletter {
+    padding: 0.7rem 0.65rem 0.65rem;
+  }
+
+  body[data-page="newsletter"] .nl-signup .formkit-input {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  body[data-page="newsletter"] .nl-signup .formkit-submit {
+    min-height: 46px;
     font-size: 0.95rem;
+  }
+
+  body[data-page="newsletter"] .nl-signup .consent {
+    font-size: 0.78rem;
   }
 
   body[data-page="newsletter"] .nl-tropes li {
@@ -1738,7 +2034,7 @@ body[data-page="newsletter"] #newsletter-email {
 
 @media (min-width: 800px) {
   body[data-page="newsletter"] .nl-hero {
-    padding: 2rem 0 2.2rem;
+    padding: 1.15rem 0 1.25rem;
   }
 
   body[data-page="newsletter"] .nl-hero-grid {
@@ -2050,6 +2346,9 @@ body[data-page="gift"] .gift-universe-links a:focus-visible {
   .status-label,
   .newsletter,
   .newsletter-cover,
+  .home-novella-cover,
+  .novella-nudge,
+  .novella-nudge-cta,
   .newsletter .formkit-input,
   .newsletter .formkit-submit,
   .nl-hero-grid > img[src$="stormbound-tidewarden.jpg"],
