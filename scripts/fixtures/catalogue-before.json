@@ -1,0 +1,44 @@
+{
+  "series": [
+    {
+      "id": "series-one",
+      "path": "series-one",
+      "name": "Series One",
+      "books": [
+        {
+          "title": "Already Live Book",
+          "status": "live",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0TESTLIVE1",
+          "amazon_us": "https://www.amazon.com/dp/B0TESTLIVE1"
+        },
+        {
+          "title": "Soon To Be Live",
+          "status": "launching",
+          "amazon_uk": null,
+          "amazon_us": null
+        }
+      ]
+    },
+    {
+      "id": "series-two",
+      "path": "series-two",
+      "name": "Series Two",
+      "books": [
+        {
+          "title": "Coming Soon Book",
+          "status": "coming_soon",
+          "amazon_uk": null,
+          "amazon_us": null
+        }
+      ],
+      "boxset": {
+        "kind": "boxset",
+        "slug": "series-two-boxset",
+        "title": "Series Two Boxset",
+        "status": "coming_soon",
+        "amazon_uk": null,
+        "amazon_us": null
+      }
+    }
+  ]
+}

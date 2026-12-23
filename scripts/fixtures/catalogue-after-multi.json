@@ -1,0 +1,50 @@
+{
+  "series": [
+    {
+      "id": "series-one",
+      "path": "series-one",
+      "name": "Series One",
+      "books": [
+        {
+          "title": "Already Live Book",
+          "status": "live",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0TESTLIVE1",
+          "amazon_us": "https://www.amazon.com/dp/B0TESTLIVE1"
+        },
+        {
+          "title": "Soon To Be Live",
+          "status": "live",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0TESTLIVE2",
+          "amazon_us": "https://www.amazon.com/dp/B0TESTLIVE2"
+        }
+      ]
+    },
+    {
+      "id": "future-series",
+      "path": "future-series",
+      "name": "Future Series",
+      "books": [
+        {
+          "title": "Coming Soon Book",
+          "status": "live",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0TESTLIVE3",
+          "amazon_us": "https://www.amazon.com/dp/B0TESTLIVE3"
+        },
+        {
+          "title": "Brand New Future Book",
+          "status": "live",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0TESTLIVE4",
+          "amazon_us": "https://www.amazon.com/dp/B0TESTLIVE4"
+        }
+      ],
+      "boxset": {
+        "kind": "boxset",
+        "slug": "series-two-boxset",
+        "title": "Series Two Boxset",
+        "status": "live",
+        "amazon_uk": "https://www.amazon.co.uk/dp/B0TESTLIVE5",
+        "amazon_us": "https://www.amazon.com/dp/B0TESTLIVE5"
+      }
+    }
+  ]
+}

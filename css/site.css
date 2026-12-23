@@ -2363,3 +2363,63 @@ body[data-page="gift"] .gift-universe-links a:focus-visible {
     border: 1px solid ButtonText;
   }
 }
+
+.push-alerts {
+  margin: 1.15rem 0 0;
+  padding: 0.85rem 0 0;
+  max-width: 40rem;
+}
+
+.push-alerts [hidden] {
+  display: none !important;
+}
+
+.push-alerts-footer {
+  margin: 0.35rem 0 0.15rem;
+  padding: 0;
+}
+
+.push-alerts-line,
+.push-alerts-help,
+.push-alerts-on {
+  margin: 0 0 0.45rem;
+  color: var(--soft);
+  font-size: 0.98rem;
+}
+
+.push-alerts-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(232, 193, 90, 0.55);
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.push-alerts-button:hover,
+.push-alerts-button:focus-visible {
+  background: rgba(232, 193, 90, 0.12);
+}
+
+.push-alerts-off {
+  margin-left: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (forced-colors: active) {
+  .push-alerts-button {
+    border: 1px solid ButtonText;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "nova-thalen-push-send",
+  "private": true,
+  "description": "Local sender for Nova Thalen browser release alerts. Not shipped as a site dependency.",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}
