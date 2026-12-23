@@ -1,4 +1,5 @@
-/* Optional browser release alerts. Hidden unless the live host or ?pushdebug=1. */
+/* Optional browser release alerts. Hidden unless the live host or ?pushdebug=1.
+   On the live host the opt-in stays hidden unless /api/push-health reports ok and kv. */
 (function () {
   "use strict";
 
@@ -25,6 +26,59 @@
 
   function featureEnabled() {
     return liveHost() || debugEnabled();
+  }
+
+  var HEALTH_KEY = "nova-thalen-push-health";
+
+  function readHealthCache() {
+    try {
+      var cached = sessionStorage.getItem(HEALTH_KEY);
+      if (cached === "1") return true;
+      if (cached === "0") return false;
+    } catch (error) {
+      return null;
+    }
+    return null;
+  }
+
+  function writeHealthCache(ok) {
+    try {
+      sessionStorage.setItem(HEALTH_KEY, ok ? "1" : "0");
+    } catch (error) {
+      /* Ignore a blocked sessionStorage. */
+    }
+  }
+
+  function backendReady() {
+    if (debugEnabled()) return Promise.resolve(true);
+    var cached = readHealthCache();
+    if (cached !== null) return Promise.resolve(cached);
+
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = setTimeout(function () {
+      if (controller) controller.abort();
+    }, 3000);
+
+    return fetch("/api/push-health", {
+      method: "GET",
+      cache: "no-store",
+      credentials: "same-origin",
+      signal: controller ? controller.signal : undefined
+    }).then(function (response) {
+      var type = (response.headers.get("content-type") || "").toLowerCase();
+      if (!response.ok || type.indexOf("application/json") === -1) return false;
+      return response.json().then(function (data) {
+        return !!(data && data.ok === true && data.kv === true);
+      }).catch(function () {
+        return false;
+      });
+    }).catch(function () {
+      return false;
+    }).then(function (ok) {
+      clearTimeout(timer);
+      writeHealthCache(ok);
+      return ok;
+    });
   }
 
   function isIos() {
@@ -259,8 +313,7 @@
     });
   }
 
-  function boot() {
-    if (!featureEnabled()) return;
+  function startUi() {
     if (isIos() && !isStandalone()) {
       mountWidgets();
       widgets.forEach(bind);
@@ -291,6 +344,15 @@
     }).catch(function () {
       state.mode = "idle";
       render();
+    });
+  }
+
+  function boot() {
+    if (!featureEnabled()) return;
+    backendReady().then(function (ok) {
+      if (ok) startUi();
+    }).catch(function () {
+      /* Stay hidden if the health check fails. */
     });
   }
 

@@ -4,7 +4,7 @@ Optional Web Push alerts for new Nova Thalen book releases. No paid push service
 
 Alerts are sent only when a new book or boxset in `data/catalogue.json` becomes live. Every subscriber gets every release alert. There is no series picker.
 
-The GitHub Pages mirror and localhost hide the opt-in unless the address includes `?pushdebug=1`. Live alerts run only on `https://novathalen.com`.
+The GitHub Pages mirror and localhost hide the opt-in unless the address includes `?pushdebug=1`. On `https://novathalen.com` the button also stays hidden unless `/api/push-health` returns JSON with `ok: true` and `kv: true`, so a zip deploy without Functions or a missing KV binding never shows a broken control. That health result is cached in `sessionStorage` for the visit. Live alerts run only on `https://novathalen.com`.
 
 ## One-time Cloudflare setup
 
