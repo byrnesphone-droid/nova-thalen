@@ -202,7 +202,40 @@
           "amazon_uk": "https://www.amazon.co.uk/dp/B0GN4RQGGN?maas=maas_adg_A612F126450EF37D2D9CBC1457441E83_afap_abs&ref_=aa_maas&tag=maas"
         }
       ],
-      "series_overview": "Human women taken from Earth. Alien Guardians, princes, warlords and commanders who were never meant to love them. The Starlit Mates Universe is a complete nine-book alien romance saga, a universe all its own, where ruling Houses, war and ancient bond lore collide with forbidden desire, and every bond becomes a fight over who has the right to choose. High-heat alien romance with explicit, on-the-page love scenes for adult readers (18+), from first capture to final reckoning."
+      "series_overview": "Human women taken from Earth. Alien Guardians, princes, warlords and commanders who were never meant to love them. The Starlit Mates Universe is a complete nine-book alien romance saga, a universe all its own, where ruling Houses, war and ancient bond lore collide with forbidden desire, and every bond becomes a fight over who has the right to choose. High-heat alien romance with explicit, on-the-page love scenes for adult readers (18+), from first capture to final reckoning.",
+      "contentNotes": {
+        "summary": "Spice level & content notes — Starlit Mates Universe",
+        "modifier": "starlit",
+        "items": [
+          {
+            "label": "Audience & heat",
+            "text": "Adult (18+). High-heat alien romance with explicit, on-the-page love scenes."
+          },
+          {
+            "label": "Series arc & ending",
+            "parts": [
+              {
+                "text": "Complete 9-book saga designed to be read in order from Book 1 ("
+              },
+              {
+                "link": "book1",
+                "em": true
+              },
+              {
+                "text": "). Guaranteed happily ever after (HEA) endings."
+              }
+            ]
+          },
+          {
+            "label": "Core tropes",
+            "text": "Human women taken from Earth, Guardians, princes, warlords, commanders and fleet leaders, forbidden desire, ancient bond lore, and ruling House politics."
+          },
+          {
+            "label": "Content notes",
+            "text": "Abduction from Earth, captivity and unequal power dynamics, galactic warfare, political intrigue, and fights over autonomy and the right to choose a bond."
+          }
+        ]
+      }
     },
     {
       "id": "the-exiled-bonds",
@@ -353,7 +386,40 @@
           "amazon_uk": "https://www.amazon.co.uk/dp/B0HTK9LZMY?maas=maas_adg_05FBE5D7B5771D5D4BC0C0EEDC977AEF_afap_abs&ref_=aa_maas&tag=maas"
         }
       ],
-      "series_overview": "Exiled commanders, outcast warriors and stranded humans on a harsh, hostile world, with no fleet, no crown and no power left to lean on. The Exiled Bonds Universe is a complete six-book fated-mates alien romance saga, a universe all its own: a gold bond mark wakes on each heroine's wrist, every book follows a new couple to a guaranteed happy ending, and the couples cross paths as the story builds to a finale with no cliffhanger. High-heat alien romance with explicit, on-the-page love scenes for adult readers (18+)."
+      "series_overview": "Exiled commanders, outcast warriors and stranded humans on a harsh, hostile world, with no fleet, no crown and no power left to lean on. The Exiled Bonds Universe is a complete six-book fated-mates alien romance saga, a universe all its own: a gold bond mark wakes on each heroine's wrist, every book follows a new couple to a guaranteed happy ending, and the couples cross paths as the story builds to a finale with no cliffhanger. High-heat alien romance with explicit, on-the-page love scenes for adult readers (18+).",
+      "contentNotes": {
+        "summary": "Spice level & content notes — The Exiled Bonds Universe",
+        "modifier": "exiled",
+        "items": [
+          {
+            "label": "Audience & heat",
+            "text": "Adult (18+). High-heat fated-mates alien romance with explicit, on-the-page love scenes."
+          },
+          {
+            "label": "Series arc & ending",
+            "parts": [
+              {
+                "text": "Complete 6-book saga (also collected in the "
+              },
+              {
+                "link": "boxset",
+                "label": "Books 1–6 Complete Series Boxset"
+              },
+              {
+                "text": "). One new couple per book, crossing paths through Books 1–3 (survival and trust) and Books 4–6 (authority and belonging) to a full conclusion with no cliffhanger and a guaranteed happily ever after (HEA) for every couple."
+              }
+            ]
+          },
+          {
+            "label": "Core tropes",
+            "text": "Gold wrist bond marks, exiled commanders, outcast warriors, scarred alien giants, forced proximity, and stranded human heroines keeping their agency."
+          },
+          {
+            "label": "Content notes",
+            "text": "Crash landings and sabotage, harsh hostile environments, extreme winter cold, camp rationing and survival stakes, exile, and combat injuries."
+          }
+        ]
+      }
     },
     {
       "id": "the-nocturne-covenant",
@@ -440,7 +506,40 @@
           "cover_height": 960
         }
       ],
-      "series_overview": "The Nocturne Covenant is Universe 3: a 12-book dark gothic alien romance of black rain, obsidian spires, white towers and bone catacombs. Each book follows a new couple to a guaranteed happy ending. Book 1, Claimed by the Ash Lord, is live on Kindle. Books 2 and 3, Bound to the White Inquisitor and Oath of the Bone-Eater, launch soon. Explicit love scenes, always the heroine's choice, for adult readers (18+)."
+      "series_overview": "The Nocturne Covenant is Universe 3: a 12-book dark gothic alien romance of black rain, obsidian spires, white towers and bone catacombs. Each book follows a new couple to a guaranteed happy ending. Book 1, Claimed by the Ash Lord, is live on Kindle. Books 2 and 3, Bound to the White Inquisitor and Oath of the Bone-Eater, launch soon. Explicit love scenes, always the heroine's choice, for adult readers (18+).",
+      "contentNotes": {
+        "summary": "Spice level & content notes — The Nocturne Covenant",
+        "modifier": "nocturne",
+        "items": [
+          {
+            "label": "Audience & heat",
+            "text": "Adult (18+). Dark gothic alien romance with explicit, on-the-page love scenes—wanting him is always the heroine's choice, and she can always say no."
+          },
+          {
+            "label": "Series arc & ending",
+            "parts": [
+              {
+                "text": "12-book universe where each book follows a new couple to a guaranteed happily ever after (HEA). Start with Book 1, "
+              },
+              {
+                "link": "book1",
+                "em": true
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Core tropes",
+            "text": "Cold, cultured, horned alien antiheroes, captor-and-thief forced proximity, magical Vow-Brands and seals, relic heists, betrayal, and heroines who name their own terms."
+          },
+          {
+            "label": "Content notes",
+            "text": "Captivity and magical tethering (including Book 1's ten-pace Vow-Brand and Book 2's throat-burning truth seal), family debt coercion, locked wards, betrayal, and dark gothic settings (black rain, obsidian spires, white towers and bone catacombs)."
+          }
+        ]
+      }
     }
   ],
   "videos": [
