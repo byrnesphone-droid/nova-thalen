@@ -1,0 +1,9 @@
+# Local Pages Functions for Nova Thalen.
+# Production KV is bound in the Cloudflare dashboard, not here.
+# A placeholder namespace id would break `wrangler pages deploy`, and once
+# pages_build_output_dir is set this file becomes the source of truth for
+# bindings. Bind PUSH_SUBS in the dashboard (see PUSH.md). For local KV:
+#   npx wrangler pages dev . --kv PUSH_SUBS
+name = "novathalen"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-23"

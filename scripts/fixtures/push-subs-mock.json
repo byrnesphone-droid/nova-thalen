@@ -1,0 +1,31 @@
+{
+  "keys": [
+    {
+      "name": "sub:mock-one",
+      "value": {
+        "endpoint": "https://push.example.test/reader-one",
+        "keys": { "p256dh": "mock-p256dh-reader-one-key", "auth": "mock-auth-one" },
+        "createdAt": "2026-12-23T00:00:00.000Z",
+        "updatedAt": "2026-12-23T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "sub:mock-two",
+      "value": {
+        "endpoint": "https://push.example.test/reader-two",
+        "keys": { "p256dh": "mock-p256dh-reader-two-key", "auth": "mock-auth-two" },
+        "createdAt": "2026-12-23T00:00:00.000Z",
+        "updatedAt": "2026-12-23T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "sub:mock-three",
+      "value": {
+        "endpoint": "https://push.example.test/reader-three",
+        "keys": { "p256dh": "mock-p256dh-reader-three-key", "auth": "mock-auth-three" },
+        "createdAt": "2026-12-23T00:00:00.000Z",
+        "updatedAt": "2026-12-23T00:00:00.000Z"
+      }
+    }
+  ]
+}

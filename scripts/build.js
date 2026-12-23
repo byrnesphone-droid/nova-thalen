@@ -705,6 +705,7 @@ function documentHtml(opts) {
     "</main>",
     footer(prefix),
     "<script src=\"" + esc(prefix + "js/site.js") + "\"></script>",
+    "<script src=\"" + esc(prefix + "js/push.js") + "\"></script>",
     "</body>",
     "</html>",
     ""
@@ -1134,6 +1135,29 @@ function ensureGoogleTag() {
   });
 }
 
+function isGiftPage(rel) {
+  return rel === path.join("gift", "stormbound-to-the-tidewarden", "index.html");
+}
+
+function pushScriptSrc(rel) {
+  const depth = rel.split(/[\\/]/).length - 1;
+  return (depth > 0 ? "../".repeat(depth) : "") + "js/push.js";
+}
+
+function ensurePushScript() {
+  walkHtml(root, []).forEach(function (file) {
+    const rel = path.relative(root, file);
+    if (isGiftPage(rel)) return;
+    let html = fs.readFileSync(file, "utf8");
+    const src = pushScriptSrc(rel);
+    if (html.includes('src="' + src + '"')) return;
+    const siteTag = html.match(/<script src="(?:\.\.\/)*js\/site\.js"><\/script>/);
+    if (!siteTag) throw new Error("site.js missing while adding push.js in " + rel);
+    html = html.replace(siteTag[0], siteTag[0] + "\n<script src=\"" + src + "\"></script>");
+    fs.writeFileSync(file, html.endsWith("\n") ? html : html + "\n");
+  });
+}
+
 function newsletterBlocks(html) {
   return html.match(/<(?:aside|section)\b[^>]*(?:id="newsletter"|class="[^"]*newsletter[^"]*")[^>]*>[\s\S]*?<\/(?:aside|section)>/gi) || [];
 }
@@ -1446,6 +1470,7 @@ function assertSite() {
   ["series.html?s=", "/tiktok", "/instagram", "/pinterest", "/youtube", "/share/", "/gift/"].forEach(function (banned) {
     if (sitemap.includes(banned)) throw new Error("Sitemap contains " + banned);
   });
+  if (sitemap.includes("/api/") || sitemap.includes("sw.js")) throw new Error("Sitemap must not list /api/ or sw.js");
   if (!sitemap.includes("<lastmod>")) throw new Error("Sitemap missing lastmod");
   if (!sitemap.includes(siteUrl() + "/newsletter/")) throw new Error("Sitemap missing the permanent newsletter URL");
   if (!sitemap.includes(siteUrl() + "/videos/")) throw new Error("Sitemap missing the Videos showcase URL");
@@ -1530,6 +1555,7 @@ function assertSite() {
   if (llms.includes("share/") || llms.includes("bound-to-the-exile-commander.pdf") || llms.includes("gift/")) {
     throw new Error("llms.txt mentions unlisted share material");
   }
+  if (llms.includes("/api/") || llms.includes("sw.js")) throw new Error("llms.txt must not list /api/ or sw.js");
   if (/kindle unlimited|\bKU\b/i.test(llms)) throw new Error("llms.txt uses forbidden Kindle wording");
   const blockedName = new RegExp(["Ja", "son"].join("") + "|" + ["Byr", "nes"].join(""), "i");
   if (blockedName.test(llms)) throw new Error("Forbidden name in llms.txt");
@@ -1565,6 +1591,39 @@ function assertSite() {
     if (!next.includes("Disallow: /gift/") || !next.includes("Disallow: /nova-thalen/gift/")) {
       throw new Error("robots.txt gift disallow missing for " + agent);
     }
+    if (!next.includes("Disallow: /api/")) throw new Error("robots.txt api disallow missing for " + agent);
+  });
+
+  if (!fs.existsSync(path.join(root, "sw.js"))) throw new Error("sw.js missing at repo root");
+  const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+  if (!sw.includes("Nova Thalen — New Release")) throw new Error("sw.js default title missing");
+  if (!sw.includes("/brand/nova-thalen-avatar.jpg")) throw new Error("sw.js icon missing");
+  if (!fs.existsSync(path.join(root, "js", "push.js"))) throw new Error("js/push.js missing");
+
+  const privateKeyHint = /BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY|VAPID_PRIVATE_KEY\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{20,}/;
+  function walkAll(dir, out) {
+    fs.readdirSync(dir).forEach(function (name) {
+      if (name === ".git" || name === "node_modules") return;
+      const full = path.join(dir, name);
+      const stat = fs.statSync(full);
+      if (stat.isDirectory()) walkAll(full, out);
+      else out.push(full);
+    });
+    return out;
+  }
+  walkAll(root, []).forEach(function (file) {
+    const rel = path.relative(root, file);
+    if (/\.(?:jpg|jpeg|png|gif|webp|mp4|epub|pdf|woff2?)$/i.test(rel)) return;
+    const text = fs.readFileSync(file, "utf8");
+    if (privateKeyHint.test(text)) throw new Error("Private-key-looking string in " + rel);
+  });
+
+  walkHtml(root, []).forEach(function (file) {
+    const rel = path.relative(root, file);
+    if (isGiftPage(rel)) return;
+    const html = fs.readFileSync(file, "utf8");
+    const src = pushScriptSrc(rel);
+    if (!html.includes('src="' + src + '"')) throw new Error("push.js missing in " + rel);
   });
 }
 
@@ -1956,6 +2015,7 @@ function generate() {
   stampHandwritten();
   writeSitemap();
   ensureGoogleTag();
+  ensurePushScript();
   assertSite();
   console.log("Generated " + slugs.size + " book and boxset pages and " + data.series.length + " series pages.");
 }
