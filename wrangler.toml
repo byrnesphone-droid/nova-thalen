@@ -1,9 +1,15 @@
-# Local Pages Functions for Nova Thalen.
-# Production KV is bound in the Cloudflare dashboard, not here.
-# A placeholder namespace id would break `wrangler pages deploy`, and once
-# pages_build_output_dir is set this file becomes the source of truth for
-# bindings. Bind PUSH_SUBS in the dashboard (see PUSH.md). For local KV:
-#   npx wrangler pages dev . --kv PUSH_SUBS
+# Pages Functions config for Nova Thalen.
+# pages_build_output_dir makes this file the source of truth for bindings and vars.
+# PUSH_SUBS and the public VAPID values live here. VAPID_PRIVATE_KEY is a Pages secret.
+# Local dev: npx wrangler pages dev .
 name = "novathalen"
 pages_build_output_dir = "."
 compatibility_date = "2026-12-23"
+
+[[kv_namespaces]]
+binding = "PUSH_SUBS"
+id = "72c0f621db044bbc888bb12776dc916d"
+
+[vars]
+VAPID_PUBLIC_KEY = "BNoHMeOyuGjb_Nl1BUiOfjEld6JDs3I_eblkn9sZJbI7Guzzz6TRJ3KepZ6x3JeB9In6_3QVMhoifFFJo2morNI"
+VAPID_SUBJECT = "mailto:novathalenauthor@gmail.com"

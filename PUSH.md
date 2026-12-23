@@ -1,6 +1,6 @@
 # Browser release alerts
 
-Optional Web Push alerts for new Nova Thalen book releases. No paid push service. The VAPID public key is in `sw.js` and `js/push.js`. The private key stays in Cloudflare encrypted environment variables and in GitHub Actions secrets. Never commit the private key.
+Optional Web Push alerts for new Nova Thalen book releases. No paid push service. The VAPID public key is in `sw.js`, `js/push.js` and `wrangler.toml`. The private key stays in a Cloudflare Pages encrypted secret and in GitHub Actions secrets. Never commit the private key.
 
 Alerts are sent only when a new book or boxset in `data/catalogue.json` becomes live. Every subscriber gets every release alert. There is no series picker.
 
@@ -14,18 +14,14 @@ Dashboard drag-and-drop zip uploads ignore `functions/`. Deploy with Wrangler so
 npx wrangler pages deploy . --project-name novathalen --branch main
 ```
 
-1. In the Cloudflare dashboard, open **Workers & Pages**.
-2. Create a KV namespace named `PUSH_SUBS`.
-3. Open the Pages project `novathalen` → **Settings** → **Functions** (or **Bindings**) → **KV namespace bindings**.
-4. Bind variable name `PUSH_SUBS` to that namespace for **Production**. Add the same binding for Preview if you want preview deploys to store subscriptions.
-5. Open **Settings** → **Variables and Secrets** for Production and add encrypted values:
-   - `VAPID_PUBLIC_KEY` = `BNoHMeOyuGjb_Nl1BUiOfjEld6JDs3I_eblkn9sZJbI7Guzzz6TRJ3KepZ6x3JeB9In6_3QVMhoifFFJo2morNI`
-   - `VAPID_PRIVATE_KEY` = the private key that matches that public key (secret, not stored in this repo)
-   - `VAPID_SUBJECT` = `mailto:novathalenauthor@gmail.com`
-6. Redeploy with the Wrangler command above so Functions and the `PUSH_SUBS` binding are both active.
-7. Check `https://novathalen.com/api/push-health`. It should return `{"ok":true,"kv":true}`.
+Because `wrangler.toml` sets `pages_build_output_dir`, that file is the source of truth for bindings and vars. A dashboard KV binding is dropped on the next Wrangler deploy unless the same binding is in `wrangler.toml`.
 
-`wrangler.toml` names the Pages project and the output directory. It does **not** contain a KV namespace id. A placeholder id would fail deploys, and a Wrangler config with `pages_build_output_dir` becomes the source of truth for bindings. Keep the `PUSH_SUBS` binding in the dashboard. If you later paste the real namespace id into `wrangler.toml`, use the live id from the dashboard, never a placeholder.
+1. In the Cloudflare dashboard, open **Workers & Pages**.
+2. Create a KV namespace named `PUSH_SUBS` if it does not already exist. Production uses namespace id `72c0f621db044bbc888bb12776dc916d`, which is committed in `wrangler.toml` as binding `PUSH_SUBS`.
+3. Keep `VAPID_PUBLIC_KEY` and `VAPID_SUBJECT` in `wrangler.toml` `[vars]`. Do not put `VAPID_PRIVATE_KEY` in that file.
+4. Open the Pages project `novathalen` → **Settings** → **Variables and Secrets** and add encrypted `VAPID_PRIVATE_KEY` for Production. That is the only Pages secret required for Functions.
+5. Redeploy with the Wrangler command above so Functions, the `PUSH_SUBS` binding and the public VAPID vars are all active.
+6. Check `https://novathalen.com/api/push-health`. It should return `{"ok":true,"kv":true}`.
 
 Cloudflare Pages already skips `functions/` and `node_modules/` on upload. Pages does not honour `.assetsignore`. `functions/_middleware.js` returns 404 for `/scripts/`, `/wrangler.toml`, `/package.json` and similar paths on the live host. GitHub Pages still publishes the repository as files; those sender files contain no secrets.
 
@@ -44,15 +40,17 @@ Add these repository secrets under **Settings → Secrets and variables → Acti
 
 `.github/workflows/deploy-and-alert.yml` runs on push to `main` and on `workflow_dispatch`. It builds the site, deploys with Wrangler, then runs `scripts/release-alerts.mjs`. If `CF_API_TOKEN` or `CF_ACCOUNT_ID` is missing, the workflow skips deploy and alerts with a notice instead of failing.
 
+Until those GitHub Actions secrets are set, deploys and release alerts are run manually from the box via `/workspace/nova_thalen_deploy/deploy_and_alert.sh`.
+
 The first alert run seeds `sent:<slug>` for every book and boxset that is already live, and sends nothing. Later runs alert only when a catalogue item becomes live, including boxsets and any future series added to `data/catalogue.json`. A book never alerts twice. If several titles go live in one push, subscribers get one combined alert.
 
 ## Local check
 
 ```bash
-npx wrangler pages dev . --kv PUSH_SUBS
+npx wrangler pages dev .
 ```
 
-Open `http://127.0.0.1:8788/?pushdebug=1`. Local Functions accept `Origin` from localhost as well as `https://novathalen.com` and `https://www.novathalen.com`.
+Wrangler reads `wrangler.toml` and simulates the `PUSH_SUBS` KV binding locally. Open `http://127.0.0.1:8788/?pushdebug=1`. Local Functions accept `Origin` from localhost as well as `https://novathalen.com` and `https://www.novathalen.com`. `/api/push-health` should return `{"ok":true,"kv":true}`.
 
 ## Manual fallback send
 
@@ -64,7 +62,7 @@ npm install
 cd ..
 export CF_ACCOUNT_ID=...
 export CF_API_TOKEN=...
-export PUSH_SUBS_NAMESPACE_ID=...
+export PUSH_SUBS_NAMESPACE_ID=72c0f621db044bbc888bb12776dc916d
 export VAPID_PUBLIC_KEY=BNoHMeOyuGjb_Nl1BUiOfjEld6JDs3I_eblkn9sZJbI7Guzzz6TRJ3KepZ6x3JeB9In6_3QVMhoifFFJo2morNI
 export VAPID_PRIVATE_KEY=...
 export VAPID_SUBJECT=mailto:novathalenauthor@gmail.com
