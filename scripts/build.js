@@ -271,6 +271,95 @@ function overviewParagraphs(series) {
   return Array.isArray(series.series_blurb) ? series.series_blurb.filter(Boolean) : [];
 }
 
+const NOTES_MODIFIER = {
+  "starlit-mates-universe": "starlit",
+  "the-exiled-bonds": "exiled",
+  "the-nocturne-covenant": "nocturne"
+};
+
+function notesModifier(series) {
+  const notes = series && series.contentNotes ? series.contentNotes : {};
+  const modifier = notes.modifier || NOTES_MODIFIER[series && series.id];
+  if (!/^(starlit|exiled|nocturne)$/.test(modifier || "")) {
+    throw new Error("Content notes modifier missing for " + (series && series.id));
+  }
+  return modifier;
+}
+
+function notesLinkTarget(series, key) {
+  if (key === "book1") {
+    const books = booksInOrder(series);
+    const first = books.filter(function (book) { return Number(book.number) === 1; })[0] || books[0];
+    return first ? { slug: itemSlug(first), title: first.title } : null;
+  }
+  if (key === "boxset") {
+    const boxset = seriesBoxset(series);
+    return boxset ? { slug: itemSlug(boxset), title: "Books 1–6 Complete Series Boxset" } : null;
+  }
+  return null;
+}
+
+function notesPartText(series, part) {
+  if (typeof part === "string") return part;
+  if (part && part.link) {
+    const target = notesLinkTarget(series, part.link);
+    if (!target) throw new Error("Content notes link missing " + part.link + " for " + series.id);
+    return part.label || target.title;
+  }
+  return part && part.text ? String(part.text) : "";
+}
+
+function notesItemText(series, item) {
+  if (Array.isArray(item.parts)) {
+    return item.parts.map(function (part) { return notesPartText(series, part); }).join("");
+  }
+  return String(item.text || "");
+}
+
+function contentNotesPlain(series) {
+  const notes = series && series.contentNotes;
+  if (!notes || !Array.isArray(notes.items)) return "";
+  return notes.items.map(function (item) {
+    return item.label + ": " + notesItemText(series, item);
+  }).join(" ");
+}
+
+function renderNotesPart(series, part, prefix) {
+  if (typeof part === "string") return esc(part);
+  if (part && part.link) {
+    const target = notesLinkTarget(series, part.link);
+    if (!target) throw new Error("Content notes link missing " + part.link + " for " + series.id);
+    const label = esc(part.label || target.title);
+    const href = esc((prefix || "") + "books/" + target.slug + "/");
+    const linked = "<a href=\"" + href + "\">" + label + "</a>";
+    return part.em ? "<em>" + linked + "</em>" : linked;
+  }
+  const text = esc(part && part.text ? part.text : "");
+  return part && part.em ? "<em>" + text + "</em>" : text;
+}
+
+function contentNotesHtml(series, prefix, indent) {
+  const notes = series && series.contentNotes;
+  if (!notes || !Array.isArray(notes.items) || !notes.items.length) return "";
+  const pad = indent || "";
+  const items = notes.items.map(function (item) {
+    const body = Array.isArray(item.parts)
+      ? item.parts.map(function (part) { return renderNotesPart(series, part, prefix); }).join("")
+      : esc(item.text || "");
+    return pad + "    <li><strong>" + esc(item.label) + ":</strong> " + body + "</li>";
+  }).join("\n");
+  return [
+    pad + "<details class=\"nt-notes nt-notes--" + notesModifier(series) + "\">",
+    pad + "  <summary>" + esc(notes.summary) + "</summary>",
+    pad + "  <div class=\"nt-notes__body\">",
+    pad + "    <ul>",
+    items,
+    pad + "    </ul>",
+    pad + "  </div>",
+    pad + "</details>"
+  ].join("\n");
+}
+
 function jsonScript(obj) {
   const json = JSON.stringify(obj, null, 2).replace(/</g, "\\u003c");
   return "  <script type=\"application/ld+json\">\n" + json.replace(/^/gm, "  ") + "\n  </script>";
@@ -363,8 +452,8 @@ function bookNode(series, book) {
   return entry;
 }
 
-function seriesNode(series) {
-  return {
+function seriesNode(series, withNotes) {
+  const node = {
     "@type": "BookSeries",
     "@id": seriesId(series),
     name: series.name,
@@ -378,6 +467,12 @@ function seriesNode(series) {
       return { "@id": bookId(book) };
     })
   };
+  if (withNotes && series.contentNotes) {
+    const plain = contentNotesPlain(series);
+    if (plain) node.description = String(node.description || "") + " " + plain;
+    node.contentRating = "Adult (18+)";
+  }
+  return node;
 }
 
 function seriesParts(series) {
@@ -499,7 +594,7 @@ function seriesPageLd(series) {
       inLanguage: data.site.language || "en-GB",
       breadcrumb: { "@id": url + "#breadcrumb" }
     },
-    seriesNode(series)
+    seriesNode(series, true)
   ].concat(seriesParts(series)).concat([
     breadcrumbNode(url + "#breadcrumb", [
       { name: "Nova Thalen", item: siteUrl() + "/" },
@@ -855,6 +950,7 @@ function seriesMain(series) {
     "      <div class=\"series-blurb\">",
     blurbs,
     "      </div>",
+    contentNotesHtml(series, prefix, "      "),
     note.trimEnd(),
     "      <p class=\"author-links\">Nova Thalen on <a href=\"" + esc(AUTHOR.uk) + "\" target=\"_blank\" rel=\"noopener\">Amazon UK</a> and <a href=\"" + esc(AUTHOR.us) + "\" target=\"_blank\" rel=\"noopener\">Amazon US</a>.</p>",
     "    </header>",
@@ -981,6 +1077,7 @@ function homeCard(series, state) {
     "          <div class=\"series-blurb\">",
     blurbs,
     "          </div>",
+    contentNotesHtml(series, "", "          "),
     series.reading_note ? "          <p class=\"reading-note\">" + esc(series.reading_note) + "</p>" : "",
     series.cta ? "          <p class=\"cta-badge\">" + esc(series.cta) + "</p>" : "",
     boxset ? boxsetFeature(series, boxset, "", "h3") : "",
@@ -1243,6 +1340,70 @@ function assertNoNestedAnchors(html, rel) {
     if (/\/>$/.test(tag)) return;
     if (depth > 0) throw new Error("Nested anchor in " + rel);
     depth += 1;
+  });
+}
+
+function notesBlocks(html) {
+  return html.match(/<details class="nt-notes[^"]*"[\s\S]*?<\/details>/g) || [];
+}
+
+function seriesCardHtml(html, seriesId) {
+  const marker = "data-series-id=\"" + seriesId + "\"";
+  const start = html.indexOf(marker);
+  if (start < 0) return "";
+  const from = html.lastIndexOf("<article", start);
+  const next = html.indexOf("<article class=\"series-card\"", start + marker.length);
+  return html.slice(from < 0 ? start : from, next < 0 ? html.length : next);
+}
+
+function assertNotesBlock(html, series, rel) {
+  const blocks = notesBlocks(html);
+  if (blocks.length !== 1) throw new Error("Expected one nt-notes block in " + rel + ", found " + blocks.length);
+  const modifier = notesModifier(series);
+  if (!blocks[0].includes("nt-notes--" + modifier)) {
+    throw new Error("nt-notes modifier missing in " + rel);
+  }
+  if (!blocks[0].includes("18+")) throw new Error("nt-notes missing 18+ in " + rel);
+  if (!blocks[0].includes(esc(series.contentNotes.summary))) {
+    throw new Error("nt-notes summary missing in " + rel);
+  }
+  if (/<details[\s\S]*<details/i.test(blocks[0])) throw new Error("Nested details in " + rel);
+  if (/<p\b[^>]*>[\s\S]*<ul\b/i.test(blocks[0])) throw new Error("ul nested in p in " + rel);
+}
+
+function assertContentNotes() {
+  const homeHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  data.series.forEach(function (series) {
+    const card = seriesCardHtml(homeHtml, series.id);
+    if (!card) throw new Error("Home series card missing " + series.id);
+    assertNotesBlock(card, series, "index.html " + series.id);
+    const seriesHtml = fs.readFileSync(path.join(root, series.path, "index.html"), "utf8");
+    assertNotesBlock(seriesHtml, series, series.path + "/index.html");
+    if (!seriesHtml.includes("\"contentRating\": \"Adult (18+)\"")) {
+      throw new Error("Series JSON-LD contentRating missing " + series.path);
+    }
+    const plain = contentNotesPlain(series);
+    if (!seriesHtml.includes(plain.replace(/</g, "\\u003c"))) {
+      throw new Error("Series JSON-LD content notes missing " + series.path);
+    }
+    booksInOrder(series).forEach(function (book) {
+      const html = fs.readFileSync(path.join(root, "books", itemSlug(book), "index.html"), "utf8");
+      if (html.includes("nt-notes")) throw new Error("nt-notes must not appear on book page " + book.title);
+    });
+    const boxset = seriesBoxset(series);
+    if (boxset) {
+      const html = fs.readFileSync(path.join(root, "books", itemSlug(boxset), "index.html"), "utf8");
+      if (html.includes("nt-notes")) throw new Error("nt-notes must not appear on boxset page");
+    }
+  });
+  const llms = fs.readFileSync(path.join(root, "llms.txt"), "utf8");
+  data.series.forEach(function (series) {
+    series.contentNotes.items.forEach(function (item) {
+      const line = item.label + ": " + notesItemText(series, item);
+      if (!llms.includes(line) && !llms.includes(item.label + ":")) {
+        throw new Error("llms.txt missing content notes for " + series.name);
+      }
+    });
   });
 }
 
@@ -1599,6 +1760,7 @@ function assertSite() {
   if (!sw.includes("Nova Thalen — New Release")) throw new Error("sw.js default title missing");
   if (!sw.includes("/brand/nova-thalen-avatar.jpg")) throw new Error("sw.js icon missing");
   if (!fs.existsSync(path.join(root, "js", "push.js"))) throw new Error("js/push.js missing");
+  assertContentNotes();
 
   const privateKeyHint = /BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY|VAPID_PRIVATE_KEY\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{20,}/;
   function walkAll(dir, out) {
@@ -1935,6 +2097,11 @@ function generate() {
   data.series.forEach(function (series) {
     if (!/^[a-z0-9-]+$/.test(series.path || "")) throw new Error("Series path missing for " + series.id);
     if (!COPY.series[series.id]) throw new Error("SEO copy missing for " + series.id);
+    if (!series.contentNotes || !Array.isArray(series.contentNotes.items) || series.contentNotes.items.length !== 4) {
+      throw new Error("contentNotes missing for " + series.id);
+    }
+    notesModifier(series);
+    contentNotesPlain(series);
     liveShopItems(series).forEach(function (book) {
       const slug = itemSlug(book);
       if (!slug || slugs.has(slug)) throw new Error("Bad or duplicate slug for " + book.title);

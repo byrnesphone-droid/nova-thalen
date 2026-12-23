@@ -659,6 +659,128 @@ a:hover {
   font-weight: 600;
 }
 
+.nt-notes {
+  --notes-accent: var(--accent, #7BA3FF);
+  max-width: 42rem;
+  margin: 0.85rem 0 1rem;
+  border: 1px solid color-mix(in srgb, var(--notes-accent) 62%, transparent);
+  border-left: 4px solid var(--notes-accent);
+  background:
+    linear-gradient(105deg, color-mix(in srgb, var(--notes-accent) 16%, #100a18), #100a18 16rem),
+    #100a18;
+}
+
+.nt-notes--starlit { --notes-accent: #7BA3FF; }
+.nt-notes--exiled { --notes-accent: #E08A4A; }
+.nt-notes--nocturne { --notes-accent: #C45B6A; }
+
+.nt-notes summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  padding: 0.7rem 0.9rem;
+  color: var(--paper);
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.nt-notes summary::-webkit-details-marker {
+  display: none;
+}
+
+.nt-notes summary::marker {
+  content: "";
+}
+
+.nt-notes summary::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--notes-accent);
+  border-bottom: 2px solid var(--notes-accent);
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+
+.nt-notes[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.nt-notes summary:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.nt-notes__body {
+  padding: 0 0.9rem 0.85rem 2.15rem;
+}
+
+.nt-notes__body ul {
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+}
+
+.nt-notes__body li {
+  margin: 0 0 0.55rem;
+  color: var(--soft);
+}
+
+.nt-notes__body li:last-child {
+  margin-bottom: 0;
+}
+
+.nt-notes__body strong {
+  color: var(--paper);
+}
+
+.nt-notes__body a {
+  color: color-mix(in srgb, var(--notes-accent) 55%, var(--paper));
+  font-weight: 700;
+}
+
+.nt-notes__body a:hover,
+.nt-notes__body a:focus-visible {
+  color: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-notes summary::before {
+    transition: none;
+  }
+}
+
+@media print {
+  .nt-notes,
+  .nt-notes[open] {
+    break-inside: avoid;
+    background: #fff;
+    color: #111;
+    border-color: #333;
+  }
+
+  .nt-notes summary,
+  .nt-notes__body,
+  .nt-notes__body li,
+  .nt-notes__body strong,
+  .nt-notes__body a {
+    color: #111;
+  }
+
+  .nt-notes::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+
+  .nt-notes > .nt-notes__body,
+  .nt-notes:not([open]) > .nt-notes__body {
+    display: block !important;
+  }
+}
+
 .characters {
   margin: 0 0 0.35rem;
   color: var(--accent);
@@ -2359,7 +2481,9 @@ body[data-page="gift"] .gift-universe-links a:focus-visible {
   .gift-hero-grid > img[src$="stormbound-tidewarden.jpg"],
   .gift-download,
   .gift-card,
-  .gift-universe-links a {
+  .gift-universe-links a,
+  .nt-notes,
+  .nt-notes summary {
     border: 1px solid ButtonText;
   }
 }

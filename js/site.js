@@ -115,6 +115,62 @@
     return paragraphs(series.series_blurb, "series-blurb");
   }
 
+  function notesModifier(series) {
+    var notes = series && series.contentNotes ? series.contentNotes : {};
+    if (notes.modifier === "starlit" || notes.modifier === "exiled" || notes.modifier === "nocturne") {
+      return notes.modifier;
+    }
+    if (series && series.id === "starlit-mates-universe") return "starlit";
+    if (series && series.id === "the-exiled-bonds") return "exiled";
+    if (series && series.id === "the-nocturne-covenant") return "nocturne";
+    return "";
+  }
+
+  function notesLinkTarget(series, key) {
+    if (key === "book1") {
+      var books = booksInOrder(series);
+      var first = null;
+      books.forEach(function (book) {
+        if (!first && Number(book.number) === 1) first = book;
+      });
+      if (!first) first = books[0];
+      return first ? { href: bookHref(first), title: first.title } : null;
+    }
+    if (key === "boxset") {
+      var boxset = seriesBoxset(series);
+      return boxset ? { href: bookHref(boxset), title: "Books 1–6 Complete Series Boxset" } : null;
+    }
+    return null;
+  }
+
+  function renderNotesPart(series, part) {
+    if (typeof part === "string") return esc(part);
+    if (part && part.link) {
+      var target = notesLinkTarget(series, part.link);
+      if (!target) return "";
+      var linked = '<a href="' + esc(target.href) + '">' + esc(part.label || target.title) + "</a>";
+      return part.em ? "<em>" + linked + "</em>" : linked;
+    }
+    var text = esc(part && part.text ? part.text : "");
+    return part && part.em ? "<em>" + text + "</em>" : text;
+  }
+
+  function contentNotesHtml(series) {
+    var notes = series && series.contentNotes;
+    var modifier = notesModifier(series);
+    if (!notes || !Array.isArray(notes.items) || !notes.items.length || !modifier) return "";
+    var items = notes.items.map(function (item) {
+      var body = Array.isArray(item.parts)
+        ? item.parts.map(function (part) { return renderNotesPart(series, part); }).join("")
+        : esc(item.text || "");
+      return "<li><strong>" + esc(item.label) + ":</strong> " + body + "</li>";
+    }).join("");
+    return '<details class="nt-notes nt-notes--' + modifier + '">'
+      + "<summary>" + esc(notes.summary) + "</summary>"
+      + '<div class="nt-notes__body"><ul>' + items + "</ul></div>"
+      + "</details>";
+  }
+
   function paragraphs(items, className) {
     if (!Array.isArray(items)) return "";
     var html = items.filter(function (item) { return item; }).map(function (item) {
@@ -418,6 +474,7 @@
       + '<h2><a href="' + esc(seriesHref(series)) + '">' + esc(series.name) + "</a></h2>"
       + intro
       + seriesOverview(series)
+      + contentNotesHtml(series)
       + note
       + cta
       + boxsetFeature(site, series, "h3")
@@ -584,6 +641,7 @@
       + "<h1>" + esc(series.name) + "</h1>"
       + intro
       + seriesOverview(series)
+      + contentNotesHtml(series)
       + note
       + startLink
       + authorLinks(data.site)
