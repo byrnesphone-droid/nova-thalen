@@ -26,7 +26,7 @@ const SEND_TO_KINDLE = {
 const COPY = {
   homeTitle: "Nova Thalen · High-heat spicy alien romance",
   homeDescription: "Nova Thalen writes high-heat, very spicy alien romance for readers 18+. Complete series, fated mates, HEA endings. Read with Kindle+.",
-  homeIntro: "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Expect explicit love scenes, fierce alien heroes, off-world stakes, complete bingeable series and a guaranteed happily-ever-after. Starlit Mates Universe and The Exiled Bonds Universe are complete. The Nocturne Covenant is Universe 3, a 12-book dark gothic alien romance. Book 1 is live on Kindle. Books 2 and 3 are launching soon. Every published book can be read with Kindle+.",
+  homeIntro: "Nova Thalen writes high-heat, very spicy alien romance and sci-fi romance for adult readers (18+). Expect explicit love scenes, fierce alien heroes, off-world stakes, complete bingeable series and a guaranteed happily-ever-after. Starlit Mates Universe and The Exiled Bonds Universe are complete. The Nocturne Covenant is Universe 3, a 12-book dark gothic alien romance. Books 1 to 3 are live on Kindle. Every published book can be read with Kindle+.",
   aboutTitle: "About Nova Thalen · Spicy alien romance reader guide",
   aboutDescription: "Nova Thalen writes high-heat spicy alien romance for readers 18+. Tropes, heat level, three universes and where to start. Read with Kindle+.",
   series: {
@@ -42,8 +42,8 @@ const COPY = {
     },
     "the-nocturne-covenant": {
       title: "The Nocturne Covenant · Dark gothic alien romance · Nova Thalen",
-      description: "The Nocturne Covenant by Nova Thalen: a 12-book dark gothic alien romance. Book 1 is live. Books 2 and 3 launch soon. Read with Kindle+.",
-      intro: "The Nocturne Covenant is Nova Thalen's Universe 3: a 12-book dark gothic alien romance of ash lords, white inquisitors and bone-eaters. Book 1, Claimed by the Ash Lord, is live on Kindle. Books 2 and 3 launch soon, each with a new couple and a guaranteed happy ending. Every book is written for adult readers (18+) and can be read with Kindle+."
+      description: "The Nocturne Covenant by Nova Thalen: a 12-book dark gothic alien romance. Books 1 to 3 are live. Each is a new couple. Read with Kindle+.",
+      intro: "The Nocturne Covenant is Nova Thalen's Universe 3: a 12-book dark gothic alien romance of ash lords, white inquisitors and bone-eaters. Books 1 to 3 are live on Kindle, each with a new couple and a guaranteed happy ending. Every book is written for adult readers (18+) and can be read with Kindle+."
     }
   }
 };
@@ -67,7 +67,7 @@ const ABOUT_FAQ = [
   },
   {
     q: "Are the series complete?",
-    a: "Starlit Mates Universe is complete at nine books. The Exiled Bonds Universe is complete at six books. The Nocturne Covenant is a 12-book dark gothic alien romance. Book 1 is live on Kindle. Books 2 and 3 are launching soon."
+    a: "Starlit Mates Universe is complete at nine books. The Exiled Bonds Universe is complete at six books. The Nocturne Covenant is a 12-book dark gothic alien romance. Books 1 to 3 are live on Kindle."
   },
   {
     q: "What is Stormbound to the Tidewarden?",
@@ -998,7 +998,7 @@ function aboutMain() {
     "    <section class=\"about-section\" aria-labelledby=\"overview-heading\">",
     "      <h2 id=\"overview-heading\">Author and genre overview</h2>",
     "      <p>Nova Thalen is the author of high-heat alien romance. Each novel is written for adult readers aged 18 and over, with passionate, explicit love scenes on the page. The heroes are alien guardians, warlords, princes, commanders, emperors and dark lords. The stories move through rescue, survival and intergalactic stakes, then close on a guaranteed happily-ever-after.</p>",
-    "      <p>Two universes are complete and listed in reading order on this site: the nine-book Starlit Mates Universe and the six-book The Exiled Bonds Universe. The Nocturne Covenant is Universe 3, a 12-book dark gothic alien romance. Book 1 is live on Kindle. Books 2 and 3 are launching soon. Published books are available on Amazon UK and Amazon US, and every published book can be read with Kindle+.</p>",
+    "      <p>Two universes are complete and listed in reading order on this site: the nine-book Starlit Mates Universe and the six-book The Exiled Bonds Universe. The Nocturne Covenant is Universe 3, a 12-book dark gothic alien romance. Books 1 to 3 are live on Kindle. Published books are available on Amazon UK and Amazon US, and every published book can be read with Kindle+.</p>",
     "      <p class=\"author-links\">Nova Thalen on <a href=\"" + esc(AUTHOR.uk) + "\" target=\"_blank\" rel=\"noopener\">Amazon UK</a> and <a href=\"" + esc(AUTHOR.us) + "\" target=\"_blank\" rel=\"noopener\">Amazon US</a>.</p>",
     "    </section>",
     "    <section class=\"about-section\" aria-labelledby=\"tropes-heading\">",
@@ -1026,9 +1026,9 @@ function aboutMain() {
     "        <p class=\"card-links\"><a class=\"text-link\" href=\"exiled-bonds/\">Open The Exiled Bonds Universe</a><a class=\"text-link\" href=\"books/" + esc(itemSlug(exiledFirst)) + "/\">Start here: Book 1</a><a class=\"text-link\" href=\"books/the-exiled-bonds-complete-series-boxset/\">Complete Series Boxset</a></p>",
     "      </article>",
     "      <article class=\"universe-card universe-nocturne\">",
-    "        <p class=\"universe-kicker\">Universe 3 · 12 books · Book 1 live</p>",
+    "        <p class=\"universe-kicker\">Universe 3 · 12 books · Books 1–3 live</p>",
     "        <h3>The Nocturne Covenant</h3>",
-    "        <p>Dark gothic alien romance of ash lords, white inquisitors and bone-eaters. Each book follows a new couple. Start with Book 1, <a href=\"books/" + esc(itemSlug(nocturneFirst)) + "/\">" + esc(nocturneFirst.title) + "</a>, now live on Kindle and Kindle+. Books 2 and 3 are launching soon: <a href=\"books/bound-to-the-white-inquisitor/\">Bound to the White Inquisitor</a> and <a href=\"books/oath-of-the-bone-eater/\">Oath of the Bone-Eater</a>.</p>",
+    "        <p>Dark gothic alien romance of ash lords, white inquisitors and bone-eaters. Each book follows a new couple. Start with Book 1, <a href=\"books/" + esc(itemSlug(nocturneFirst)) + "/\">" + esc(nocturneFirst.title) + "</a>, then continue with <a href=\"books/bound-to-the-white-inquisitor/\">Bound to the White Inquisitor</a> and <a href=\"books/oath-of-the-bone-eater/\">Oath of the Bone-Eater</a>. Books 1 to 3 are live on Kindle and Kindle+.</p>",
     "        <p><img src=\"" + esc(nocturneFirst.cover) + "\" width=\"" + Number(nocturneFirst.cover_width) + "\" height=\"" + Number(nocturneFirst.cover_height) + "\" alt=\"" + esc(coverAlt(nocturne, nocturneFirst)) + "\" loading=\"lazy\" decoding=\"async\"></p>",
     "        <p class=\"card-links\"><a class=\"text-link\" href=\"nocturne-covenant/\">Open The Nocturne Covenant</a><a class=\"text-link\" href=\"books/" + esc(itemSlug(nocturneFirst)) + "/\">Start here: Book 1</a></p>",
     "      </article>",
@@ -1625,6 +1625,12 @@ function assertSite() {
   const ashHtml = fs.readFileSync(path.join(root, "books", "claimed-by-the-ash-lord", "index.html"), "utf8");
   if (!ashHtml.includes("B0HWZJZN5D")) throw new Error("Claimed by the Ash Lord page missing live ASIN");
   if (ashHtml.includes(esc(LAUNCH_BADGE))) throw new Error("Claimed by the Ash Lord still shows the launch badge");
+  const inquisitorHtml = fs.readFileSync(path.join(root, "books", "bound-to-the-white-inquisitor", "index.html"), "utf8");
+  if (!inquisitorHtml.includes("B0HXYNNHCV")) throw new Error("Bound to the White Inquisitor page missing live ASIN");
+  if (inquisitorHtml.includes(esc(LAUNCH_BADGE))) throw new Error("Bound to the White Inquisitor still shows the launch badge");
+  const boneHtml = fs.readFileSync(path.join(root, "books", "oath-of-the-bone-eater", "index.html"), "utf8");
+  if (!boneHtml.includes("B0HXY9V8V7")) throw new Error("Oath of the Bone-Eater page missing live ASIN");
+  if (boneHtml.includes(esc(LAUNCH_BADGE))) throw new Error("Oath of the Bone-Eater still shows the launch badge");
   if (/<a class="book-card"/.test(homeHtml)) throw new Error("Home book cards still wrap the whole card in a link");
 
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
@@ -1701,6 +1707,8 @@ function assertSite() {
   if (!aboutHtml.includes("The Nocturne Covenant")) throw new Error("About Nocturne section missing");
   if (!aboutHtml.includes("href=\"nocturne-covenant/\"")) throw new Error("About Nocturne series link missing");
   if (!aboutHtml.includes("href=\"books/claimed-by-the-ash-lord/\"")) throw new Error("About Nocturne book link missing");
+  if (!aboutHtml.includes("href=\"books/bound-to-the-white-inquisitor/\"")) throw new Error("About Nocturne Book 2 link missing");
+  if (!aboutHtml.includes("href=\"books/oath-of-the-bone-eater/\"")) throw new Error("About Nocturne Book 3 link missing");
   if (!aboutHtml.includes("Reader FAQ")) throw new Error("About FAQ missing");
   if (!aboutHtml.includes("FAQPage")) throw new Error("About FAQ JSON-LD missing");
   if (!aboutHtml.includes("data-sv-form=\"10325725\"")) throw new Error("Kit form missing on about page");
@@ -2062,7 +2070,7 @@ function generate() {
       }
     });
   });
-  if (seenAsins.size !== 17) throw new Error("Expected 17 live Attribution ASINs, found " + seenAsins.size);
+  if (seenAsins.size !== 19) throw new Error("Expected 19 live Attribution ASINs, found " + seenAsins.size);
   const ashLord = booksInOrder(data.series.filter(function (series) { return series.id === "the-nocturne-covenant"; })[0]).filter(function (book) { return book.title === "Claimed by the Ash Lord"; })[0];
   if (!ashLord || ashLord.status !== "live" || ashLord.asin !== "B0HWZJZN5D") throw new Error("Claimed by the Ash Lord must be live with ASIN B0HWZJZN5D");
   if (ashLord.amazon_us !== "https://www.amazon.com/dp/B0HWZJZN5D?maas=maas_adg_BC4B86FD724AECE45725CFC605D6BCC3_afap_abs&ref_=aa_maas&tag=maas") {
@@ -2071,12 +2079,23 @@ function generate() {
   if (ashLord.amazon_uk !== "https://www.amazon.co.uk/dp/B0HWZJZN5D?maas=maas_adg_5E368E791EC70D9EF9EC67418D0257C3_afap_abs&ref_=aa_maas&tag=maas") {
     throw new Error("Claimed by the Ash Lord UK Attribution URL mismatch");
   }
-  const nocturneLaunching = booksInOrder(data.series.filter(function (series) { return series.id === "the-nocturne-covenant"; })[0]).filter(function (book) {
-    return book.title === "Bound to the White Inquisitor" || book.title === "Oath of the Bone-Eater";
-  });
-  nocturneLaunching.forEach(function (book) {
-    if (book.status !== "launching" || book.asin) throw new Error(book.title + " must stay launching with an empty ASIN");
-  });
+  const nocturneSeries = data.series.filter(function (series) { return series.id === "the-nocturne-covenant"; })[0];
+  const inquisitor = booksInOrder(nocturneSeries).filter(function (book) { return book.title === "Bound to the White Inquisitor"; })[0];
+  if (!inquisitor || inquisitor.status !== "live" || inquisitor.asin !== "B0HXYNNHCV") throw new Error("Bound to the White Inquisitor must be live with ASIN B0HXYNNHCV");
+  if (inquisitor.amazon_us !== "https://www.amazon.com/dp/B0HXYNNHCV?maas=maas_adg_FCA79613246A9FB978F07BEB45B21324_afap_abs&ref_=aa_maas&tag=maas") {
+    throw new Error("Bound to the White Inquisitor US Attribution URL mismatch");
+  }
+  if (inquisitor.amazon_uk !== "https://www.amazon.co.uk/dp/B0HXYNNHCV?maas=maas_adg_11F4244FDDE18454078FB8F872322501_afap_abs&ref_=aa_maas&tag=maas") {
+    throw new Error("Bound to the White Inquisitor UK Attribution URL mismatch");
+  }
+  const boneEater = booksInOrder(nocturneSeries).filter(function (book) { return book.title === "Oath of the Bone-Eater"; })[0];
+  if (!boneEater || boneEater.status !== "live" || boneEater.asin !== "B0HXY9V8V7") throw new Error("Oath of the Bone-Eater must be live with ASIN B0HXY9V8V7");
+  if (boneEater.amazon_us !== "https://www.amazon.com/dp/B0HXY9V8V7?maas=maas_adg_78F6F2E0FDE75FB59A3FEBFC161D6AFB_afap_abs&ref_=aa_maas&tag=maas") {
+    throw new Error("Oath of the Bone-Eater US Attribution URL mismatch");
+  }
+  if (boneEater.amazon_uk !== "https://www.amazon.co.uk/dp/B0HXY9V8V7?maas=maas_adg_B4AFC9B4A8F8D368408CFD23E9F08DAA_afap_abs&ref_=aa_maas&tag=maas") {
+    throw new Error("Oath of the Bone-Eater UK Attribution URL mismatch");
+  }
   const exiledSeries = data.series.filter(function (series) { return series.id === "the-exiled-bonds"; })[0];
   if (!exiledSeries || booksInOrder(exiledSeries).length !== 6) throw new Error("The Exiled Bonds Universe must stay a complete 6-book series");
   if (exiledSeries.book_count_planned !== 6) throw new Error("The Exiled Bonds Universe planned count must stay 6");
