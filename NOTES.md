@@ -19,6 +19,7 @@ Canonical, Open Graph and sitemap URLs use `https://novathalen.com/`. Links, sty
 - 19 Dec: Amazon Attribution links are live sitewide. Author-page links use `author_page.uk` and `author_page.us`.
 - 19 Dec: The Nocturne Covenant series page `/nocturne-covenant/` and Books 1 to 3 are on the site. ASINs are still empty, with `"status": "launching"`. Those pages show “Launching soon on Amazon UK & Amazon US — Read with Kindle+”, a `#newsletter` link and the Amazon UK and Amazon US author pages. Drop the three ASINs and their Amazon Attribution URLs into `data/catalogue.json`, set `status` to `live`, then run `node scripts/build.js` to turn on the Amazon UK and Amazon US Attribution buttons.
 - 20 Dec: Nocturne Covenant Book 1, *Claimed by the Ash Lord*, is live on Kindle (`B0HWZJZN5D`) with Amazon UK and Amazon US Attribution URLs. Books 2 and 3 stay `"status": "launching"` with empty ASINs.
+- 28 Dec 2026: Books 2 & 3 flipped to live.
 - 20 Dec: The Exiled Bonds Complete Series Boxset (Books 1–6) is live on Kindle (`B0HWZF31HL`). It sits on `series.boxset`, not in the six numbered books, so the universe stays a complete 6-book series. Cover: `covers/exiled-boxset.jpg`. Page: `/books/the-exiled-bonds-complete-series-boxset/`.
 - All six Exiled Bonds books are live on Kindle, with covers, full descriptions, and Amazon UK and Amazon US buy links: books 1 to 3 (`B0HTXDCPRF`, `B0HTKDJTJX`, `B0HTQKQ9FP`) and books 4 to 6 (`B0HVVLGG8N`, `B0HVWC7BZP`, `B0HTK9LZMY`). The series header still links to the Nova Thalen author pages on Amazon UK and Amazon US.
 - Cover sizes stay on each book. Starlit books 1 to 3 are 600×900. Starlit books 4 to 9, all six Exiled Bonds covers and the three Nocturne Covenant covers are 600×960. The Stormbound to the Tidewarden illustrated cover is 800×1280.
@@ -84,13 +85,13 @@ Clips are optional objects in the `videos` array with a matching `series_id`.
 
 Set that book's `asin` to the ten-character Kindle ASIN, store the matching Amazon Attribution URLs in `amazon_uk` and `amazon_us`, and set `status` to `live`. Open the bare `https://www.amazon.co.uk/dp/<ASIN>` and `https://www.amazon.com/dp/<ASIN>` pages and confirm the Kindle edition and the title before changing the status. The Amazon UK and Amazon US buttons then replace "Launching soon on Amazon UK & Amazon US — Read with Kindle+" or "Coming soon on Kindle". Leave `status` as `launching` or `coming_soon` if the ASIN is not known. Do not guess an ASIN. Run `node scripts/build.js` after the change so the book page, the series page, the home grid and the sitemap match.
 
-The Nocturne Covenant books still waiting for ASINs are `Bound to the White Inquisitor` and `Oath of the Bone-Eater`. `Claimed by the Ash Lord` is live (`B0HWZJZN5D`).
+The Nocturne Covenant Books 1 to 3 are live: `Claimed by the Ash Lord` (`B0HWZJZN5D`), `Bound to the White Inquisitor` (`B0HXYNNHCV`) and `Oath of the Bone-Eater` (`B0HXY9V8V7`).
 
 Exiled Bonds books 4, 5 and 6 are live: `Claimed by the Broken Sovereign` (`B0HVVLGG8N`), `Promised to the Silent Emperor` (`B0HVWC7BZP`) and `Sealed by the Last Alliance` (`B0HTK9LZMY`).
 
 ## Still pending
 
-- Nocturne Covenant Books 2 and 3 still need confirmed ASINs before they can go live.
+- Nocturne Covenant Books 4 to 12 still need confirmed ASINs before they can go live. Books 4 and 5 are due Sunday 3 January 2027, and Book 6 is due Sunday 10 January 2027.
 
 ## Pages
 

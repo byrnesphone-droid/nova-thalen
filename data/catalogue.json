@@ -428,12 +428,12 @@
       "accent": "#C45B6A",
       "accent_label": "crimson",
       "cta": "Read with Kindle+",
-      "status_label": "Book 1 live · Books 2 and 3 launching",
-      "intro": "Twelve books. Dark gothic alien romance. Book 1 is live on Kindle. Books 2 and 3 launch soon, each with a new couple.",
+      "status_label": "Books 1–3 live · 12-book series",
+      "intro": "Twelve books. Dark gothic alien romance. Books 1 to 3 are live on Kindle, each with a new couple.",
       "series_blurb": [
-        "The Nocturne Covenant is Universe 3: a 12-book dark gothic alien romance of black rain, obsidian spires, white towers and bone catacombs. Each book follows a new couple to a guaranteed happy ending. Book 1, Claimed by the Ash Lord, is live on Kindle. Books 2 and 3, Bound to the White Inquisitor and Oath of the Bone-Eater, launch soon. Explicit love scenes, always the heroine's choice, for adult readers (18+)."
+        "The Nocturne Covenant is Universe 3: a 12-book dark gothic alien romance of black rain, obsidian spires, white towers and bone catacombs. Each book follows a new couple to a guaranteed happy ending. Books 1 to 3, Claimed by the Ash Lord, Bound to the White Inquisitor and Oath of the Bone-Eater, are live on Kindle. Explicit love scenes, always the heroine's choice, for adult readers (18+)."
       ],
-      "reading_note": "Start with Book 1, Claimed by the Ash Lord, now live on Kindle and Kindle+. Books 2 and 3 are launching soon on Amazon UK and Amazon US. Each book follows a new couple.",
+      "reading_note": "Start with Book 1, Claimed by the Ash Lord, and read in order. Books 1 to 3 are live on Kindle and Kindle+. Each book follows a new couple.",
       "book_count_planned": 12,
       "books": [
         {
@@ -462,10 +462,10 @@
         {
           "number": 2,
           "title": "Bound to the White Inquisitor",
-          "asin": null,
-          "amazon_uk": null,
-          "amazon_us": null,
-          "status": "launching",
+          "asin": "B0HXYNNHCV",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0HXYNNHCV?maas=maas_adg_11F4244FDDE18454078FB8F872322501_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_us": "https://www.amazon.com/dp/B0HXYNNHCV?maas=maas_adg_FCA79613246A9FB978F07BEB45B21324_afap_abs&ref_=aa_maas&tag=maas",
+          "status": "live",
           "characters": "Nerys Vance and Cassian Aurel",
           "tagline": "His inquisitors welded her ward shut. His seal burns her throat if she lies. But she has seen the secret killing him.",
           "blurb": "His inquisitors welded her ward shut. His seal burns her throat if she lies. But she has seen the secret killing him.",
@@ -485,10 +485,10 @@
         {
           "number": 3,
           "title": "Oath of the Bone-Eater",
-          "asin": null,
-          "amazon_uk": null,
-          "amazon_us": null,
-          "status": "launching",
+          "asin": "B0HXY9V8V7",
+          "amazon_uk": "https://www.amazon.co.uk/dp/B0HXY9V8V7?maas=maas_adg_B4AFC9B4A8F8D368408CFD23E9F08DAA_afap_abs&ref_=aa_maas&tag=maas",
+          "amazon_us": "https://www.amazon.com/dp/B0HXY9V8V7?maas=maas_adg_78F6F2E0FDE75FB59A3FEBFC161D6AFB_afap_abs&ref_=aa_maas&tag=maas",
+          "status": "live",
           "characters": "Brynna Locke and Voryn Drak",
           "tagline": "She sold maps to both sides of a war. Now the Bone-Eater needs the one map she never sold.",
           "blurb": "She sold maps to both sides of a war. Now the Bone-Eater needs the one map she never sold.",
@@ -506,7 +506,7 @@
           "cover_height": 960
         }
       ],
-      "series_overview": "The Nocturne Covenant is Universe 3: a 12-book dark gothic alien romance of black rain, obsidian spires, white towers and bone catacombs. Each book follows a new couple to a guaranteed happy ending. Book 1, Claimed by the Ash Lord, is live on Kindle. Books 2 and 3, Bound to the White Inquisitor and Oath of the Bone-Eater, launch soon. Explicit love scenes, always the heroine's choice, for adult readers (18+).",
+      "series_overview": "The Nocturne Covenant is Universe 3: a 12-book dark gothic alien romance of black rain, obsidian spires, white towers and bone catacombs. Each book follows a new couple to a guaranteed happy ending. Books 1 to 3, Claimed by the Ash Lord, Bound to the White Inquisitor and Oath of the Bone-Eater, are live on Kindle. Explicit love scenes, always the heroine's choice, for adult readers (18+).",
       "contentNotes": {
         "summary": "Spice level & content notes — The Nocturne Covenant",
         "modifier": "nocturne",

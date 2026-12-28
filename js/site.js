@@ -557,7 +557,7 @@
       }).length;
       if (n === 1) heading.textContent = complete === 1 ? "One complete series" : "One series";
       else if (complete === n && n === 2) heading.textContent = "Two complete series";
-      else if (complete === 2 && n === 3) heading.textContent = "Two complete series and one launching";
+      else if (complete === 2 && n === 3) heading.textContent = "Two complete series and one in progress";
       else heading.textContent = "Series in reading order";
     }
     if (!el) return;
