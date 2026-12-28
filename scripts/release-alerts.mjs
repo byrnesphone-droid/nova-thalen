@@ -166,13 +166,13 @@ async function hasSent(store, slug) {
   return value != null;
 }
 
-async function markSent(store, slug) {
+export async function markSent(store, slug) {
   const key = "sent:" + slug;
   if (store.sent) {
     store.sent.add(key);
     saveSentFile(store.sentFile, store.sent);
-    return;
   }
+  if (!store.remote) return;
   await putRemoteValue(store.remote, key, JSON.stringify({ slug: slug, sentAt: new Date().toISOString() }));
 }
 
